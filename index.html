@@ -1,4 +1,4 @@
-<!-- LINGUAI-VERSAO-30 · concluir o nível e subir · live -->
+<!-- LINGUAI-VERSAO-32 · payprocess + 30 minutos de teste · live -->
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -551,6 +551,12 @@ body.em-login #ecra{padding-top:34px;padding-bottom:40px;}
 .pg-nota-pais{font-size:12.5px;color:var(--texto-suave);line-height:1.5;margin-bottom:14px;}
 .pg-moeda{font-size:12.5px;color:var(--texto-suave);line-height:1.5;margin-bottom:20px;padding:11px 13px;background:var(--branco);border:1.5px solid var(--linha);border-radius:var(--r-sm);}
 .pg-nota{text-align:center;font-size:12.5px;color:var(--texto-suave);padding:14px 10px 2px;line-height:1.5;}
+.pg-quadro{opacity:0;}
+.pg-quadro-mb{display:block;margin:0 auto;}
+.pg-dica{font-size:12px;line-height:1.45;color:var(--texto-suave);margin-top:6px;min-height:16px;}
+.pg-dica-ok{color:var(--teal);font-weight:600;}
+.metodo-alvo{border-color:var(--teal);box-shadow:0 0 0 3px rgba(22,184,166,.12);}
+.metodo-apagado{opacity:.42;}
 
 /* ── Assistente ───────────────────────────────────────── */
 #asstFio{min-height:44vh;max-height:56vh;overflow-y:auto;padding-bottom:8px;}
@@ -830,7 +836,7 @@ const RESERVA = {
   exemplos_sub:'Diálogos curtos para veres como soa antes de arriscares ao vivo.',
   escolher_tema:'Escolher outro tema',
   // Planos
-  plano_gratuito:'Estás no plano gratuito', minutos_acabaram:'Os teus 20 minutos terminaram',
+  plano_gratuito:'Estás no plano gratuito', minutos_acabaram:'Os teus 30 minutos terminaram',
   restam_te:'Restam-te', escolhe_plano:'Escolhe um plano abaixo para continuares a praticar.',
   assina_onde:'Assina de qualquer parte do mundo. Estuda onde estiveres, a qualquer hora.',
   assinar:'Assinar plano', plano_ativo:'Plano ativo', mais_escolhido:'Mais escolhido',
@@ -2366,7 +2372,7 @@ const Entrada = {
    MÓDULO: PLANOS + PAGAMENTO
    As credenciais da MozPayment ficam no Bubble, nunca aqui.
    ══════════════════════════════════════════════════════════ */
-const MINUTOS_GRATIS = 20;
+const MINUTOS_GRATIS = 30;
 
 const PLANOS = [
   {id:'semanal',  nome:'Plano Semanal',  periodo:'por semana',    valor:150, preco:'MZN 150',
@@ -2446,21 +2452,37 @@ const Planos = {
   }
 };
 
-/* ── Pagamento ──────────────────────────────────────────── */
+/* ── Pagamento ──────────────────────────────────────────────
+   Há dois caminhos para o M-Pesa e o e-Mola. Muda só esta palavra:
+
+     via: 'checkout'  → gateway NOVO  (payprocess + página PaySuite no iframe)
+     via: 'direto'    → integração ANTIGA (pedido no telemóvel) — em standby
+
+   O cartão (Visa/Mastercard) não muda: segue sempre o seu caminho.
+   ──────────────────────────────────────────────────────── MUDAR-AQUI */
+const PAGAMENTO = {
+  via: 'checkout',
+  quadro: {largura:400, altura:450}
+};
+
 const Pagamento = {
-  plano:null, fundo:null,
+  plano:null, fundo:null, vigia:null, reinicio:null, codigo:'',
 
   abrir(plano){
     this.plano = plano;
+    this.codigo = '';
     this.fundo = document.createElement('div');
     this.fundo.className = 'folha-fundo';
     document.body.appendChild(this.fundo);
-    this.escolherMetodo();
+    this.pedirDados();
     this.fundo.onclick = e => { if(e.target === this.fundo) this.fechar(); };
   },
 
-  fechar(){ this.pararVigia();
-    if(this.reinicio){ clearTimeout(this.reinicio); this.reinicio = null; } if(this.fundo){ this.fundo.remove(); this.fundo = null; } },
+  fechar(){
+    this.pararVigia();
+    if(this.reinicio){ clearTimeout(this.reinicio); this.reinicio = null; }
+    if(this.fundo){ this.fundo.remove(); this.fundo = null; }
+  },
 
   folha(dentro){ this.fundo.innerHTML = '<div class="folha">' + dentro + '</div>'; },
 
@@ -2482,10 +2504,31 @@ const Pagamento = {
     if(v) v.onclick = voltarPara;
   },
 
-  escolherMetodo(){
+  /* Qual a operadora do número escrito */
+  operadorDe(numero){
+    const p = String(numero || '').slice(0,2);
+    if(['84','85'].includes(p)) return 'mpesa';
+    if(['86','87','88'].includes(p)) return 'emola';
+    return '';
+  },
+
+  /* ── Ecrã 1: o número vem primeiro, só depois a escolha ── */
+  pedirDados(){
+    const nome = (Estado.utilizador && Estado.utilizador.nome) || '';
     this.folha(
       this.topo(this.plano.nome, this.plano.preco + ' · ' + this.plano.periodo, false) +
-      `<p style="font-size:13px;color:var(--texto-suave);margin-bottom:14px;">Como queres pagar? <b>${this.plano.preco}</b> em meticais.</p>
+      `<div class="pg-nota-pais">Para M-Pesa ou e-Mola precisas de um número moçambicano. Se estás noutro país, paga com cartão.</div>
+
+       <label class="rotulo">O teu número</label>
+       <input id="pgNumero" class="campo" type="tel" inputmode="numeric" maxlength="9" placeholder="84XXXXXXX">
+       <div id="pgDica" class="pg-dica"></div>
+
+       <label class="rotulo" style="margin-top:12px;">Nome</label>
+       <input id="pgNome" class="campo" type="text" placeholder="O teu nome" value="${nome}">
+
+       <div id="pgErro" class="pg-erro" style="display:none;"></div>
+
+       <p style="font-size:13px;color:var(--texto-suave);margin:20px 0 10px;">Agora escolhe como queres pagar <b>${this.plano.preco}</b>:</p>
        <div style="display:flex;flex-direction:column;gap:10px;">
        ${METODOS.map(m => `
          <button class="metodo" data-metodo="${m.id}">
@@ -2499,76 +2542,119 @@ const Pagamento = {
        </div>`);
 
     this.ligarTopo();
+
+    /* À medida que escreve, dizemos-lhe qual a operadora */
+    const campo = document.getElementById('pgNumero');
+    const dica = document.getElementById('pgDica');
+    const realcar = () => {
+      const num = campo.value.replace(/\D/g,'');
+      const op = this.operadorDe(num);
+      this.fundo.querySelectorAll('[data-metodo]').forEach(b => {
+        const m = METODOS.find(x => x.id === b.dataset.metodo);
+        b.classList.toggle('metodo-alvo', !!op && m.id === op);
+        b.classList.toggle('metodo-apagado', !!op && m.tipo === 'telefone' && m.id !== op);
+      });
+      if(num.length < 2){ dica.textContent = ''; dica.className = 'pg-dica'; return; }
+      if(op === 'mpesa'){ dica.textContent = 'Número Vodacom — paga com M-Pesa.'; dica.className = 'pg-dica pg-dica-ok'; }
+      else if(op === 'emola'){ dica.textContent = 'Número Movitel — paga com e-Mola.'; dica.className = 'pg-dica pg-dica-ok'; }
+      else { dica.textContent = 'Começa por 84, 85 (M-Pesa) ou 86, 87, 88 (e-Mola).'; dica.className = 'pg-dica'; }
+    };
+    campo.oninput = realcar;
+    realcar();
+
     this.fundo.querySelectorAll('[data-metodo]').forEach(b => {
       b.onclick = () => {
         const m = METODOS.find(x => x.id === b.dataset.metodo);
-        m.tipo === 'telefone' ? this.pedirNumero(m) : this.cartao();
+        if(m.tipo === 'cartao') return this.cartao();
+        const dados = this.lerDados(m);
+        if(!dados) return;
+        if(PAGAMENTO.via === 'checkout') this.abrirCheckout(m, dados);
+        else this.cobrarDireto(m, dados, b);
       };
     });
   },
 
-  pedirNumero(metodo){
-    const nome = (Estado.utilizador && Estado.utilizador.nome) || '';
-    this.folha(
-      this.topo(metodo.nome, this.plano.preco, true) +
-      `<div class="pg-nota-pais">Precisas de um número moçambicano. Se estás noutro país, usa o cartão.</div>
-       <label class="rotulo">Número ${metodo.nome}</label>
-       <input id="pgNumero" class="campo" type="tel" inputmode="numeric" maxlength="9"
-              placeholder="${metodo.id === 'mpesa' ? '84XXXXXXX' : '86XXXXXXX'}">
-       <label class="rotulo" style="margin-top:14px;">Nome</label>
-       <input id="pgNome" class="campo" type="text" placeholder="O teu nome" value="${nome}">
-       <div id="pgErro" class="pg-erro" style="display:none;"></div>
-       <button class="btn" id="pgPagar" style="margin-top:18px;">Pagar ${this.plano.preco}</button>
-       <p style="font-size:12px;color:var(--texto-suave);text-align:center;margin-top:12px;line-height:1.5;">
-         Vais receber um pedido de confirmação no telemóvel.</p>`);
+  /* Lê e valida o número e o nome. Devolve null se algo faltar. */
+  lerDados(metodo){
+    const erro = document.getElementById('pgErro');
+    const falhar = m => { erro.textContent = m; erro.style.display = 'block'; erro.scrollIntoView({block:'nearest'}); return null; };
+    erro.style.display = 'none';
 
-    this.ligarTopo(() => this.escolherMetodo());
-    document.getElementById('pgPagar').onclick = e => this.cobrar(metodo, e.currentTarget);
-  },
-
-  async cobrar(metodo, botao){
     const numero = document.getElementById('pgNumero').value.replace(/\D/g,'');
     const nome = document.getElementById('pgNome').value.trim();
-    const erro = document.getElementById('pgErro');
-    const falhar = m => { erro.textContent = m; erro.style.display = 'block'; };
-    erro.style.display = 'none';
 
     if(numero.length !== 9) return falhar('O número tem de ter 9 dígitos.');
     const validos = metodo.id === 'mpesa' ? ['84','85'] : ['86','87','88'];
     if(!validos.includes(numero.slice(0,2))){
       const lista = validos.slice(0,-1).join(', ') + ' ou ' + validos[validos.length-1];
-      return falhar('Um número ' + metodo.nome + ' começa por ' + lista + '.');
+      return falhar('Um número ' + metodo.nome + ' começa por ' + lista + '. Escolhe o outro método ou corrige o número.');
     }
     if(!nome) return falhar('Escreve o teu nome.');
+    return {numero, nome};
+  },
 
-    botao.disabled = true;
-    botao.innerHTML = 'Confirma o pagamento no teu telemóvel <span class="pontos"><i></i><i></i><i></i></span>';
+  /* ── Caminho NOVO: payprocess devolve a página de pagamento ── */
+  async abrirCheckout(metodo, dados){
+    this.folha(this.topo(metodo.nome, this.plano.preco, true) +
+      '<div class="carregar" style="padding:52px 0;">A abrir o pagamento<span class="pontos"><i></i><i></i><i></i></span></div>');
+    this.ligarTopo(() => this.pedirDados());
 
     try{
-      // O Bubble cobra, lê a resposta da MozPayment e ativa o plano.
-      // O telemóvel só pede — nunca confirma.
-      const r = await Rede.correr(metodo.id === 'mpesa' ? 'pagar_mpesa' : 'pagar_emola', {
-        plano:  this.plano.id,
-        numero,
-        cliente: nome
+      // O Bubble é que guarda o token e o código da carteira. A app só pede.
+      const r = await Rede.correr('pagar_checkout', {
+        plano:   this.plano.id,
+        metodo:  metodo.id,          // mpesa | emola
+        numero:  dados.numero,
+        cliente: dados.nome
       });
 
-      if(Number(r.cod) === 200) return this.sucesso(r.transacao || '');
+      const url = r.url || r.link || r.checkout || '';
+      if(!url) throw new Error(r.detalhe || r.mensagem || 'não recebi o endereço de pagamento');
 
-      botao.disabled = false;
-      botao.textContent = 'Pagar ' + this.plano.preco;
+      // O código que vem depois de /checkout/ é o mesmo que o webhook devolve em "reason"
+      const codigo = r.codigo || (String(url).match(/\/checkout\/([A-Za-z0-9._-]+)/) || [])[1] || '';
+      this.codigo = codigo;
+      try{ if(codigo) localStorage.setItem('linguai:checkout', JSON.stringify({codigo, plano:this.plano.id, em:Date.now()})); }catch(e){}
+
+      this.mostrarQuadro(url, metodo.nome,
+        'Confirma o pagamento no teu telemóvel.<br><b>Vais pagar ' + this.plano.preco + ' (meticais).</b>');
+
+    }catch(e){
+      this.folha(this.topo(metodo.nome, this.plano.preco, true) +
+        '<div class="pg-erro" style="display:block;">Não consegui abrir o pagamento. ' + e.message + '</div>' +
+        '<button class="btn btn-calmo" id="pgOutra" style="margin-top:14px;">Tentar outra vez</button>');
+      this.ligarTopo(() => this.pedirDados());
+      const o = document.getElementById('pgOutra');
+      if(o) o.onclick = () => this.pedirDados();
+    }
+  },
+
+  /* ── Caminho ANTIGO: pedido direto no telemóvel (standby) ── */
+  async cobrarDireto(metodo, dados, botao){
+    botao.disabled = true;
+    const antes = botao.innerHTML;
+    botao.innerHTML = 'Confirma no teu telemóvel <span class="pontos"><i></i><i></i><i></i></span>';
+    const erro = document.getElementById('pgErro');
+    const falhar = m => { erro.textContent = m; erro.style.display = 'block'; botao.disabled = false; botao.innerHTML = antes; };
+
+    try{
+      const r = await Rede.correr(metodo.id === 'mpesa' ? 'pagar_mpesa' : 'pagar_emola', {
+        plano:   this.plano.id,
+        numero:  dados.numero,
+        cliente: dados.nome
+      });
+      if(Number(r.cod) === 200) return this.sucesso(r.transacao || '');
       falhar(r.detalhe || r.mensagem || 'O pagamento não foi aceite.');
     }catch(e){
-      botao.disabled = false;
-      botao.textContent = 'Pagar ' + this.plano.preco;
       falhar('Não consegui contactar o pagamento. Verifica a ligação e tenta outra vez.');
     }
   },
 
+  /* ── Cartão: igual ao que já estava ── */
   async cartao(){
     this.folha(this.topo('Cartão', this.plano.preco, true) +
       '<div class="carregar" style="padding:52px 0;">A abrir o pagamento seguro<span class="pontos"><i></i><i></i><i></i></span></div>');
-    this.ligarTopo(() => this.escolherMetodo());
+    this.ligarTopo(() => this.pedirDados());
 
     try{
       const r = await Rede.correr('pagar_cartao', {
@@ -2581,58 +2667,64 @@ const Pagamento = {
       const url = r.url || r.link || r.checkout;
       if(!url) throw new Error(r.mensagem || 'não recebi o endereço de pagamento');
 
-      this.folha(this.topo('Pagamento seguro', this.plano.preco, true) +
-        `<div class="pg-caixa">
-           <div class="pg-carregando" id="pgCarregando">
-             <span class="pontos"><i></i><i></i><i></i></span>
-             <span>A abrir a página do banco…</span>
-           </div>
-           <iframe id="pgFrame" src="${url}" class="pg-quadro" title="Pagamento"
-                   allow="payment" loading="eager" style="opacity:0;"></iframe>
-         </div>
-         <div class="pg-nota" id="pgNota">Preenche os dados do cartão acima para concluir.<br>
-           <b>Vais pagar ${this.plano.preco} (meticais).</b> Cartões estrangeiros são convertidos pelo teu banco.</div>`);
-
-      this.ligarTopo(() => { this.pararVigia(); this.escolherMetodo(); });
-
-      const frame = document.getElementById('pgFrame');
-      frame.onload = () => {
-        const aviso = document.getElementById('pgCarregando');
-        if(aviso) aviso.remove();
-        frame.style.opacity = '1';
-      };
-      // Rede lenta: mostra assim mesmo ao fim de 6 segundos
-      setTimeout(() => {
-        const aviso = document.getElementById('pgCarregando');
-        if(aviso){ aviso.remove(); frame.style.opacity = '1'; }
-      }, 6000);
-
-      // Depois de algum tempo, a mensagem passa a explicar a espera
-      setTimeout(() => {
-        const n = document.getElementById('pgNota');
-        if(n) n.textContent = 'Assim que o banco confirmar, libertamos o teu plano.';
-      }, 20000);
-
-      this.vigiar();
+      this.codigo = r.codigo || '';
+      this.mostrarQuadro(url, 'Pagamento seguro',
+        'Preenche os dados do cartão acima para concluir.<br><b>Vais pagar ' + this.plano.preco +
+        ' (meticais).</b> Cartões estrangeiros são convertidos pelo teu banco.', true);
 
     }catch(e){
       this.folha(this.topo('Cartão', this.plano.preco, true) +
         '<div class="pg-erro" style="display:block;">Não consegui abrir o pagamento. ' + e.message + '</div>');
-      this.ligarTopo(() => this.escolherMetodo());
+      this.ligarTopo(() => this.pedirDados());
     }
   },
 
-  // Vai perguntando ao Bubble se o pagamento já entrou
+  /* ── O iframe da página de pagamento ── */
+  mostrarQuadro(url, titulo, nota, alto){
+    const q = PAGAMENTO.quadro;
+    const medida = alto ? '' : `style="width:${q.largura}px;height:${q.altura}px;max-width:100%;"`;
+
+    this.folha(this.topo(titulo, this.plano.preco, true) +
+      `<div class="pg-caixa" ${alto ? '' : `style="width:${q.largura}px;max-width:100%;margin:0 auto;"`}>
+         <div class="pg-carregando" id="pgCarregando">
+           <span class="pontos"><i></i><i></i><i></i></span>
+           <span>A abrir a página de pagamento…</span>
+         </div>
+         <iframe id="pgFrame" src="${url}" class="pg-quadro${alto ? '' : ' pg-quadro-mb'}" ${medida}
+                 title="Pagamento" allow="payment" loading="eager"></iframe>
+       </div>
+       <div class="pg-nota" id="pgNota">${nota}</div>`);
+
+    this.ligarTopo(() => { this.pararVigia(); this.pedirDados(); });
+
+    const frame = document.getElementById('pgFrame');
+    const revelar = () => {
+      const aviso = document.getElementById('pgCarregando');
+      if(aviso){ aviso.remove(); frame.style.opacity = '1'; }
+    };
+    frame.onload = revelar;
+    setTimeout(revelar, 6000);                      // rede lenta: mostra à mesma
+
+    setTimeout(() => {
+      const n = document.getElementById('pgNota');
+      if(n) n.innerHTML = 'Assim que o pagamento entrar, esta janela fecha sozinha e o plano fica ativo.';
+    }, 20000);
+
+    this.vigiar();
+  },
+
+  /* Vai perguntando ao Bubble se o webhook já confirmou este código */
   vigiar(){
     this.pararVigia();
     let tentativas = 0;
     this.vigia = setInterval(async () => {
       tentativas++;
-      if(tentativas > 60){ this.pararVigia(); return; }   // desiste ao fim de ~3 min
+      if(tentativas > 80){ this.pararVigia(); return; }      // desiste ao fim de ~4 min
       try{
-        const r = await Rede.correr('estado_pagamento', {plano:this.plano.id});
+        const r = await Rede.correr('estado_pagamento', {plano:this.plano.id, codigo:this.codigo || ''});
         if(r && (r.estado === 'completed' || r.estado === 'pago')){
           this.pararVigia();
+          try{ localStorage.removeItem('linguai:checkout'); }catch(e){}
           this.sucesso(r.transacao || '');
         }
       }catch(err){}
@@ -2641,8 +2733,8 @@ const Pagamento = {
 
   pararVigia(){ if(this.vigia){ clearInterval(this.vigia); this.vigia = null; } },
 
-
   sucesso(transacao){
+    try{ localStorage.removeItem('linguai:checkout'); }catch(e){}
     this.folha(`
       <div style="text-align:center;padding:26px 6px 10px;">
         <div style="width:62px;height:62px;margin:0 auto 18px;border-radius:50%;background:rgba(22,184,166,.12);display:flex;align-items:center;justify-content:center;">
@@ -2654,10 +2746,28 @@ const Pagamento = {
       </div>
       <button class="btn" id="pgFim" style="margin-top:14px;">Continuar a aprender</button>`);
 
-    // A confirmação já chegou: recarregar a app para tudo aparecer atualizado
+    // A confirmação chegou: recarregar a app para o plano valer em todo o lado
     const recarregar = () => { try{ location.reload(); }catch(e){} };
-    this.reinicio = setTimeout(recarregar, 4000);
+    this.reinicio = setTimeout(recarregar, 3000);
     document.getElementById('pgFim').onclick = recarregar;
+  },
+
+  /* Se a app fechou a meio de um pagamento, perguntamos uma vez se entrou */
+  async retomar(){
+    let guardado = null;
+    try{ guardado = JSON.parse(localStorage.getItem('linguai:checkout') || 'null'); }catch(e){}
+    if(!guardado || !guardado.codigo) return;
+    if(Date.now() - (guardado.em || 0) > 2*60*60*1000){      // mais de 2 horas: esquece
+      try{ localStorage.removeItem('linguai:checkout'); }catch(e){}
+      return;
+    }
+    try{
+      const r = await Rede.correr('estado_pagamento', {plano:guardado.plano || '', codigo:guardado.codigo});
+      if(r && (r.estado === 'completed' || r.estado === 'pago')){
+        try{ localStorage.removeItem('linguai:checkout'); }catch(e){}
+        location.reload();
+      }
+    }catch(e){}
   }
 };
 
@@ -6263,6 +6373,7 @@ const Nucleo = {
     Interface.vigiar();
     Vigia.comecar();
     Avisos.iniciar();
+    Pagamento.retomar();        // se fechou a app a meio de um pagamento
   }
 };
 
