@@ -1,6 +1,7 @@
-/* Lingu.AI — service worker
-   Guarda a casca da app, para abrir depressa e funcionar offline. */
-const CACHE = 'linguai-v2';
+/* Lingu.AI — service worker (v3)
+   Guarda a casca da app, para abrir depressa e funcionar offline.
+   Mudar o nome do CACHE obriga todos os telemóveis a largar a versão antiga. */
+const CACHE = 'linguai-v3';
 const ESSENCIAIS = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', ev => {
@@ -26,16 +27,20 @@ self.addEventListener('fetch', ev => {
 
   const url = new URL(pedido.url);
 
-  // Nunca guardar chamadas à API nem a pagamentos — têm de ser sempre frescas
-  if (url.pathname.includes('/api/') || url.hostname.includes('mozpayment')) return;
+  // Só ficheiros da própria app. O servidor (Supabase), os pagamentos
+  // e as notificações passam sempre directos, sem tocar na cache.
+  if (url.origin !== self.location.origin) return;
+  if (url.pathname.includes('/push/')) return;
 
-  // O vocabulário é grande e nunca muda: guarda-se e reaproveita-se
-  if (url.pathname.endsWith('vocabulario.json')) {
+  // As imagens do vocabulário nunca mudam: guardam-se e reaproveitam-se
+  if (url.pathname.includes('/vocabulario/')) {
     ev.respondWith(
       caches.match(pedido).then(guardado =>
         guardado || fetch(pedido).then(r => {
-          const copia = r.clone();
-          caches.open(CACHE).then(c => c.put(pedido, copia));
+          if (r && r.status === 200) {
+            const copia = r.clone();
+            caches.open(CACHE).then(c => c.put(pedido, copia));
+          }
           return r;
         })
       )
@@ -43,9 +48,10 @@ self.addEventListener('fetch', ev => {
     return;
   }
 
-  // Resto: tenta a rede primeiro, cai no guardado se falhar
+  // Resto (incluindo o index.html e a lista de palavras):
+  // tenta a rede primeiro, cai no guardado só se não houver rede
   ev.respondWith(
-    fetch(pedido).then(r => {
+    fetch(pedido, { cache: 'no-cache' }).then(r => {
       if (r && r.status === 200 && r.type === 'basic') {
         const copia = r.clone();
         caches.open(CACHE).then(c => c.put(pedido, copia));

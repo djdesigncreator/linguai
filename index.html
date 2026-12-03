@@ -1,4 +1,4 @@
-<!-- LINGUAI-VERSAO-32 · payprocess + 30 minutos de teste · live -->
+<!-- LINGUAI-VERSAO-33 · Supabase + Bunny + gestos nativos · live -->
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -585,6 +585,66 @@ body.em-login #ecra{padding-top:34px;padding-bottom:40px;}
 body.em-entrada .nav,body.em-entrada .topo{display:none;}
 body.em-entrada #ecra{padding-top:30px;padding-bottom:40px;}
 .escolha .n{font-size:11.5px;font-weight:600;color:var(--texto-suave);background:var(--papel);padding:3px 9px;border-radius:999px;flex:0 0 auto;}
+/* ══════════════════════════════════════════════════════════
+   SENSAÇÃO NATIVA — toque, gestos e transições
+   ══════════════════════════════════════════════════════════ */
+html{overscroll-behavior:none;-webkit-text-size-adjust:100%;}
+body{overscroll-behavior-y:none;touch-action:manipulation;-webkit-touch-callout:none;}
+button,label,.nav,.topo,.folha-topo,.pratica,.metodo,.escolha,.voltar,.seccao-titulo{
+  -webkit-user-select:none;user-select:none;
+}
+img,svg{-webkit-user-drag:none;}
+/* Abaixo de 16px o iPhone faz zoom sozinho ao tocar num campo */
+input,textarea,select{font-size:16px!important;}
+#ecra{padding-top:calc(14px + env(safe-area-inset-top));}
+
+.metodo:active,.escolha:active,.voltar:active,.nav-btn:active,.folha-x:active{transform:scale(.96);}
+.btn:active{transform:scale(.975);}
+
+/* Com o teclado aberto, a barra de baixo sai do caminho */
+body.teclado .nav{display:none;}
+
+/* Transições com direcção: avançar entra pela direita, voltar pela esquerda */
+body.nav-frente .vista.on,.vista.g-frente{animation:gDireita .3s cubic-bezier(.2,.8,.2,1);}
+body.nav-tras .vista.on,.vista.g-tras{animation:gEsquerda .3s cubic-bezier(.2,.8,.2,1);}
+@keyframes gDireita{from{opacity:.35;transform:translateX(34px);}to{opacity:1;transform:none;}}
+@keyframes gEsquerda{from{opacity:.35;transform:translateX(-34px);}to{opacity:1;transform:none;}}
+
+/* Folhas: sobem de baixo, têm pega e arrastam-se para fechar */
+.folha-fundo{animation:gFundo .22s ease-out;}
+.folha-fundo > *{animation:gSobe .32s cubic-bezier(.2,.85,.25,1);will-change:transform;}
+@keyframes gFundo{from{background:rgba(8,27,68,0);}}
+@keyframes gSobe{from{transform:translateY(100%);}to{transform:none;}}
+.folha::before{
+  content:'';display:block;width:38px;height:4.5px;border-radius:3px;
+  background:var(--linha);margin:-8px auto 12px;
+}
+
+/* Puxar para actualizar */
+#gPuxar{
+  position:fixed;top:calc(10px + env(safe-area-inset-top));left:50%;z-index:60;
+  width:38px;height:38px;margin-left:-19px;border-radius:50%;
+  background:var(--branco);box-shadow:0 4px 16px rgba(8,27,68,.18);
+  display:flex;align-items:center;justify-content:center;
+  transform:translateY(-70px);opacity:0;pointer-events:none;
+}
+#gPuxar svg{width:19px;height:19px;}
+#gPuxar.a-rodar svg{animation:gRoda .7s linear infinite;}
+@keyframes gRoda{to{transform:rotate(360deg);}}
+
+/* Aviso curto no fundo do ecrã */
+#gAviso{
+  position:fixed;left:50%;bottom:calc(var(--nav-h) + 22px + env(safe-area-inset-bottom));z-index:120;
+  transform:translate(-50%,12px);opacity:0;pointer-events:none;
+  background:rgba(8,27,68,.92);color:#fff;font-size:13.5px;
+  padding:10px 16px;border-radius:999px;white-space:nowrap;
+  transition:opacity .2s,transform .2s;
+}
+#gAviso.on{opacity:1;transform:translate(-50%,0);}
+
+@media (prefers-reduced-motion:reduce){
+  .vista,.folha-fundo,.folha-fundo > *{animation:none!important;}
+}
 </style>
 </head>
 <body>
@@ -672,23 +732,22 @@ body.em-entrada #ecra{padding-top:30px;padding-bottom:40px;}
 /* ┌────────────────────────────────────────────────────────┐
    │  MUDAR-AQUI                                            │
    │                                                        │
-   │  Antes de lançar, troca a linha da versão:             │
-   │      'version-test'  →  'version-live'                 │
-   │                                                        │
-   │  E não te esqueças do Deploy to Live no Bubble.        │
+   │  O servidor da app é o Supabase. Aqui só vivem coisas  │
+   │  públicas: o endereço do projecto e a chave pública.   │
+   │  As chaves secretas (OpenAI, MozPayment, Bunny,        │
+   │  Resend) estão nos segredos das Edge Functions.        │
    └────────────────────────────────────────────────────────┘ */
 const CFG = {
-  // Domínio da app Bubble. Sem barra no fim.
-  bubble: 'https://linguai.top',
+  // Projecto Supabase e chave pública (pode estar no código: é pública)
+  supabase: 'https://ucykztlvxlfojgxajfet.supabase.co',
+  chave:    'sb_publishable_oX1qRirEF0KiUp0uf8hTHA_ZB35TML6',
+  funcao:   'linguai-api',
 
-  // MUDAR-AQUI  ←  'version-test' para desenvolver · 'version-live' para o público
-  versao: 'version-live',
+  // Bunny.net — endereço da Pull Zone, sem barra no fim.
+  // Vazio = as imagens são lidas da pasta ao lado da app (GitHub).
+  cdn: '',
 
-  // Carteira MozPayment (identificador público do comerciante)
-  carteira: '1734511587937x979305281327726600',
-  moz: 'https://mozpayment.co.mz/api/1.1/wf',
-
-  // Ficheiro das 154 palavras com imagens (fica ao lado da app)
+  // Lista das 154 palavras (as imagens vivem na pasta vocabulario/)
   vocabulario: 'vocabulario.json',
 
   // Notificações (OneSignal)
@@ -696,8 +755,9 @@ const CFG = {
 };
 
 const API = {
-  dados: t => `${CFG.bubble}/${CFG.versao}/api/1.1/obj/${t}`,
-  wf:    e => `${CFG.bubble}/${CFG.versao}/api/1.1/wf/${e}`
+  wf: () => `${CFG.supabase}/functions/v1/${CFG.funcao}`,
+  // Um ficheiro estático: do Bunny se estiver configurado, senão ao lado da app
+  ficheiro: caminho => (CFG.cdn ? CFG.cdn.replace(/\/+$/, '') + '/' : '') + caminho
 };
 
 /* ══════════════════════════════════════════════════════════
@@ -932,7 +992,7 @@ const EXTRA_PT = {
  "x_em_migracao": "Em migração",
  "x_este_modulo_ainda_vive_na_versao_antiga_da_a": "Este módulo ainda vive na versão antiga da app.",
  "x_email_ou_palavra_passe_errados": "Email ou palavra-passe errados.",
- "x_confirma_que_a_data_api_esta_ligada_nas_defi": "Confirma que a Data API está ligada nas definições do Bubble e que tens sessão iniciada.",
+ "x_confirma_que_a_data_api_esta_ligada_nas_defi": "Verifica a ligação à internet e tenta outra vez.",
  "x_minuto": "minuto",
  "x_hora": "hora",
  "x_horas": "horas",
@@ -1181,49 +1241,84 @@ const Rede = {
     try{ return localStorage.getItem('linguai:token') || ''; }catch(e){ return ''; }
   },
   guardarToken(t){
-    try{ t ? localStorage.setItem('linguai:token', t) : localStorage.removeItem('linguai:token'); }catch(e){}
+    try{
+      if(t) localStorage.setItem('linguai:token', t);
+      else{ localStorage.removeItem('linguai:token'); localStorage.removeItem('linguai:renovacao'); }
+    }catch(e){}
+  },
+  renovacao(){
+    try{ return localStorage.getItem('linguai:renovacao') || ''; }catch(e){ return ''; }
+  },
+  guardarRenovacao(r){
+    try{ if(r) localStorage.setItem('linguai:renovacao', r); }catch(e){}
   },
 
-  async pedir(url, opcoes = {}){
-    const cabecalhos = {'Content-Type':'application/json', ...(opcoes.headers || {})};
-    const t = this.token();
-    if(t) cabecalhos['Authorization'] = 'Bearer ' + t;
+  // Eventos que não precisam de sessão
+  PUBLICOS:['criar_conta','entrar','confirmar_codigo','reenviar_codigo','recuperar_senha','nova_senha','renovar'],
 
-    const r = await fetch(url, {
-      ...opcoes,
-      headers:cabecalhos
+  async pedir(evento, dados){
+    const cabecalhos = {'Content-Type':'application/json', 'apikey':CFG.chave};
+    const t = this.token();
+    if(t && this.PUBLICOS.indexOf(evento) < 0) cabecalhos['Authorization'] = 'Bearer ' + t;
+
+    const r = await fetch(API.wf(), {
+      method:'POST', headers:cabecalhos,
+      body:JSON.stringify({evento, dados:dados || {}})
     });
     if(!r.ok){
       const corpo = await r.text().catch(() => '');
-      throw new Error(`${r.status} — ${corpo.slice(0,160)}`);
+      const erro = new Error(`${r.status} — ${corpo.slice(0,160)}`);
+      erro.estado = r.status;
+      throw erro;
     }
     return r.json();
   },
 
-  // Lê registos de um Data Type
-  listar(tipo, restricoes){
-    let url = API.dados(tipo);
-    if(restricoes) url += '?constraints=' + encodeURIComponent(JSON.stringify(restricoes));
-    return this.pedir(url).then(d => (d.response && d.response.results) || []);
+  // A sessão dura uma hora; isto troca-a por uma nova sem a pessoa dar por nada.
+  // Vários pedidos ao mesmo tempo partilham a mesma renovação.
+  renovar(){
+    if(this.aRenovar) return this.aRenovar;
+    const r = this.renovacao();
+    if(!r) return Promise.resolve(false);
+    this.aRenovar = this.pedir('renovar', {renovacao:r})
+      .then(d => {
+        const resp = d.response || {};
+        if(!resp.token) return false;
+        this.guardarToken(resp.token);
+        this.guardarRenovacao(resp.renovacao);
+        return true;
+      })
+      .catch(() => false)
+      .finally(() => { this.aRenovar = null; });
+    return this.aRenovar;
   },
 
-  // Chama um Backend Workflow (a chave da OpenAI fica no servidor)
+  // Chama o servidor (as chaves da IA e dos pagamentos ficam lá)
   correr(evento, dados){
     // Sem plano e sem minutos, nada que gaste IA passa daqui
     if(ACOES_PAGAS.indexOf(evento) > -1 && typeof Rota !== 'undefined' && !Rota.podeUsar()){
       Rota.barrar();
       return Promise.reject(new Error('sem_plano'));
     }
-    return this.pedir(API.wf(evento), {
-      method:'POST', body:JSON.stringify(dados || {})
-    }).then(d => {
-      const resp = d.response || {};
-      // O Bubble devolve um token no login e no registo — guardá-lo é o que mantém a sessão
-      if(resp.token) this.guardarToken(resp.token);
-      // A sessão só se guarda ao entrar — nas outras respostas serve para comparar
-      if(resp.sessao && (evento === 'entrar' || evento === 'criar_conta')) Sessao.guardar(resp.sessao);
-      return resp;
-    });
+    return this.pedir(evento, dados)
+      .catch(async e => {
+        // Sessão caducada: renova uma vez e repete o pedido
+        if(e.estado === 401 && this.PUBLICOS.indexOf(evento) < 0 && await this.renovar()){
+          return this.pedir(evento, dados);
+        }
+        throw e;
+      })
+      .then(d => {
+        const resp = d.response || {};
+        // O servidor devolve a sessão ao entrar — guardá-la é o que mantém a pessoa dentro
+        if(resp.token && evento === 'entrar'){
+          this.guardarToken(resp.token);
+          this.guardarRenovacao(resp.renovacao);
+        }
+        // A sessão única só se guarda ao entrar — nas outras respostas serve para comparar
+        if(resp.sessao && evento === 'entrar') Sessao.guardar(resp.sessao);
+        return resp;
+      });
   }
 };
 
@@ -1258,7 +1353,7 @@ const Ecras = {
       alvo.innerHTML = `
         <div class="aviso">
           <b>Sem ligação aos teus dados.</b><br>
-          Confirma que a Data API está ligada nas definições do Bubble e que tens sessão iniciada.
+          Verifica a ligação à internet e tenta outra vez.
         </div>`;
       return;
     }
@@ -1552,7 +1647,7 @@ const Rota = {
       b.classList.toggle('on', b.dataset.vista === vista));
 
     if(Ecras[vista]) Ecras[vista]();
-    window.scrollTo({top:0, behavior:'smooth'});
+    window.scrollTo(0, 0);
   },
 
   mostrarModulo(){
@@ -1560,7 +1655,7 @@ const Rota = {
     document.querySelectorAll('.vista').forEach(v => v.classList.remove('on'));
     document.getElementById('v-modulo').classList.add('on');
     document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('on'));
-    window.scrollTo({top:0, behavior:'smooth'});
+    window.scrollTo(0, 0);
   },
 
   // Uma só verificação, usada em todo o lado
@@ -2370,7 +2465,7 @@ const Entrada = {
 
 /* ══════════════════════════════════════════════════════════
    MÓDULO: PLANOS + PAGAMENTO
-   As credenciais da MozPayment ficam no Bubble, nunca aqui.
+   As credenciais da MozPayment ficam no servidor, nunca aqui.
    ══════════════════════════════════════════════════════════ */
 const MINUTOS_GRATIS = 30;
 
@@ -2600,7 +2695,7 @@ const Pagamento = {
     this.ligarTopo(() => this.pedirDados());
 
     try{
-      // O Bubble é que guarda o token e o código da carteira. A app só pede.
+      // O servidor é que guarda o token e o código da carteira. A app só pede.
       const r = await Rede.correr('pagar_checkout', {
         plano:   this.plano.id,
         metodo:  metodo.id,          // mpesa | emola
@@ -2713,7 +2808,7 @@ const Pagamento = {
     this.vigiar();
   },
 
-  /* Vai perguntando ao Bubble se o webhook já confirmou este código */
+  /* Vai perguntando ao servidor se o webhook já confirmou este código */
   vigiar(){
     this.pararVigia();
     let tentativas = 0;
@@ -2976,7 +3071,7 @@ const Avisos = {
     });
   },
 
-  // Liga este telemóvel à conta, para o Bubble saber a quem enviar
+  // Liga este telemóvel à conta, para o servidor saber a quem enviar
   async identificar(){
     const id = Estado.utilizador && Estado.utilizador.id;
     if(!id || !window.OneSignal) return;
@@ -3564,9 +3659,9 @@ const Sessao = {
   guardar(s){ try{ s ? localStorage.setItem('linguai:sessao', s) : localStorage.removeItem('linguai:sessao'); }catch(e){} },
   minha(){ try{ return localStorage.getItem('linguai:sessao') || ''; }catch(e){ return ''; } },
 
-  // Chamado sempre que falamos com o Bubble
+  // Chamado sempre que falamos com o servidor
   verificar(doServidor){
-    if(!doServidor) return true;               // o Bubble ainda não tem sessão única
+    if(!doServidor) return true;
     const minha = this.minha();
     if(!minha){ this.guardar(doServidor); return true; }
     if(minha === doServidor) return true;
@@ -3890,7 +3985,8 @@ const Historico = {
     try{
       localStorage.setItem('linguai:licaoAberta', JSON.stringify({
         nivel, quando: Date.now(),
-        licao: {tema:licao.tema, explicacao:licao.explicacao, audio:licao.audio, frases:licao.frases}
+        licao: {tema:licao.tema, explicacao:licao.explicacao,
+                audio:String(licao.audio || '').indexOf('data:') === 0 ? '' : licao.audio, frases:licao.frases}
       }));
     }catch(e){}
   },
@@ -3941,7 +4037,7 @@ const Historico = {
 };
 
 /* ══════════════════════════════════════════════════════════
-   ESTATÍSTICAS — soma lições, conversas e escritas no Bubble
+   ESTATÍSTICAS — soma lições, conversas e escritas no servidor
    ══════════════════════════════════════════════════════════ */
 const Estatisticas = {
   campo:{licao:'licoes', conversa:'conversas', escrita:'escritas'},
@@ -4381,7 +4477,7 @@ const Jogo = {
 
 /* ══════════════════════════════════════════════════════════
    MÓDULO: LOGIN
-   As palavras-passe vão para o Bubble, que trata da sessão.
+   As palavras-passe vão para o servidor, que trata da sessão.
    ══════════════════════════════════════════════════════════ */
 const Login = {
   modo:'entrar',   // 'entrar' | 'criar' | 'esqueci'
@@ -4469,6 +4565,56 @@ const Login = {
       const el = document.getElementById(id);
       if(el) el.onkeydown = ev => { if(ev.key === 'Enter') document.getElementById('lgAcao').click(); };
     });
+  },
+
+  // Chega-se aqui pelo link do email: ?recuperar=CODIGO&email=...
+  verNovaSenha(email, codigo){
+    document.getElementById('v-login').innerHTML = `
+      <div class="lg-topo" style="padding-top:44px;">
+        <div style="font-size:48px;margin-bottom:14px;">🔑</div>
+        <div class="lg-nome" style="font-size:21px;">Nova palavra-passe</div>
+        <p class="lg-lema">Para a conta<br><b>${email.replace(/[<>&"]/g, '')}</b></p>
+      </div>
+      <label class="rotulo">Palavra-passe nova</label>
+      <div class="lg-senha">
+        <input id="nsSenha" class="campo" type="password" autocomplete="new-password" placeholder="Mínimo 8 caracteres">
+        <button class="lg-olho" id="nsOlho" type="button" aria-label="Mostrar">👁</button>
+      </div>
+      <div id="nsErro" class="pg-erro" style="display:none;"></div>
+      <button class="btn" id="nsGuardar" style="margin-top:20px;">Guardar e entrar</button>
+      <div class="lg-fundo"><button class="lg-troca" id="nsSair">Voltar ao início de sessão</button></div>`;
+
+    const limparUrl = () => { try{ history.replaceState(null, '', location.pathname); }catch(e){} };
+    const campo = document.getElementById('nsSenha');
+    document.getElementById('nsOlho').onclick = e => {
+      campo.type = campo.type === 'password' ? 'text' : 'password';
+      e.currentTarget.textContent = campo.type === 'password' ? '👁' : '🙈';
+    };
+    document.getElementById('nsSair').onclick = () => { limparUrl(); this.modo = 'entrar'; this.ver(); };
+    campo.onkeydown = ev => { if(ev.key === 'Enter') document.getElementById('nsGuardar').click(); };
+
+    document.getElementById('nsGuardar').onclick = async e => {
+      const bt = e.currentTarget;
+      const erro = document.getElementById('nsErro');
+      const falhar = m => { erro.textContent = m; erro.style.display = 'block'; bt.disabled = false; bt.textContent = 'Guardar e entrar'; };
+      erro.style.display = 'none';
+      const senha = campo.value;
+      if(senha.length < 8) return falhar('A palavra-passe tem de ter pelo menos 8 caracteres.');
+
+      bt.disabled = true;
+      bt.innerHTML = 'Um momento <span class="pontos"><i></i><i></i><i></i></span>';
+      try{
+        const r = await Rede.correr('nova_senha', {email, codigo, senha});
+        if(r && r.erro) return falhar(r.erro);
+        limparUrl();
+        await Rede.correr('entrar', {email, senha});
+        this.fechar();
+        await Nucleo.arrancar();
+      }catch(err){
+        falhar('Não consegui mudar a palavra-passe. Verifica a ligação e tenta outra vez.');
+      }
+    };
+    campo.focus();
   },
 
   verConfirmar(email){
@@ -5080,15 +5226,21 @@ const Vocabulario = {
 
     Espera.abrir('v-modulo', ['A carregar as palavras…', 'A juntar as imagens…']);
     try{
-      const r = await fetch(CFG.vocabulario);
+      const r = await fetch(API.ficheiro(CFG.vocabulario));
       this.banco = await r.json();
       this.verCategorias();
     }catch(e){
       document.getElementById('v-modulo').innerHTML =
         '<button class="voltar" id="vcSair">← ' + t('voltar') + '</button>' +
-        '<div class="aviso">Não consegui carregar o vocabulário. Confirma que o ficheiro está no mesmo sítio da app.</div>';
+        '<div class="aviso">Não consegui carregar o vocabulário. Verifica a ligação e tenta outra vez.</div>';
       document.getElementById('vcSair').onclick = () => Rota.ir('praticar');
     }
+  },
+
+  // "f" = nome do ficheiro (novo) · "i" = imagem embutida (formato antigo)
+  imagem(o){
+    if(o.f) return API.ficheiro('vocabulario/' + o.f);
+    return o.i ? 'data:image/jpeg;base64,' + o.i : '';
   },
 
   lingua(cod){ return ['pt','en','es','fr','de','it'].includes(cod) ? cod : 'en'; },
@@ -5150,7 +5302,7 @@ const Vocabulario = {
 
       <div class="ex-etiqueta">Que objeto é este?</div>
       <div class="vc-imagem">
-        <img src="data:image/jpeg;base64,${o.i}" alt="">
+        <img src="${Vocabulario.imagem(o)}" alt="" loading="lazy" decoding="async">
       </div>
 
       <div class="escolhas" id="vcOpcoes">
@@ -5169,7 +5321,7 @@ const Vocabulario = {
     this.respondeu = true;
     const acertou = escolha === certa;
     if(acertou) this.acertos++;
-    else this.falhadas.push({certa, dada:escolha, origem:this.origem(objeto), img:objeto.i});
+    else this.falhadas.push({certa, dada:escolha, origem:this.origem(objeto), img:this.imagem(objeto)});
 
     document.querySelectorAll('#vcOpcoes [data-op]').forEach(b => {
       b.disabled = true;
@@ -5220,7 +5372,7 @@ const Vocabulario = {
         <div class="seccao-titulo">Palavras a rever</div>
         <div class="vc-rever">
           ${this.falhadas.map(x => `<div class="vc-rev" data-conteudo>
-            ${x.img ? `<img src="data:image/jpeg;base64,${x.img}" alt="">` : ''}
+            ${x.img ? `<img src="${x.img}" alt="" loading="lazy">` : ''}
             <div class="vc-rev-t">${x.certa}</div>
             <div class="vc-rev-d">${x.origem}</div>
           </div>`).join('')}
@@ -6297,6 +6449,13 @@ const Nucleo = {
         if(r.traducoes){
           try{ Estado.textos = typeof r.traducoes === 'string' ? JSON.parse(r.traducoes) : r.traducoes; }catch(e){}
         }
+        // Se o servidor tem mais pontos do que este aparelho, vale o do servidor
+        try{
+          const local = JSON.parse(localStorage.getItem('linguai:jogo') || '{}');
+          if(r.jogo && Number(r.jogo.xp || 0) > Number(local.xp || 0)){
+            localStorage.setItem('linguai:jogo', JSON.stringify(r.jogo));
+          }
+        }catch(e){}
         Estado.guardar();
       }
     }catch(e){
@@ -6339,6 +6498,16 @@ const Nucleo = {
 
   async arrancar(){
     Espera.abrir('espArranque', ['A preparar tudo…', 'Só um instante…']);
+
+    // Veio pelo link "criar nova palavra-passe" do email?
+    try{
+      const q = new URLSearchParams(location.search);
+      if(q.get('recuperar') && q.get('email')){
+        Login.abrir();
+        Login.verNovaSenha(q.get('email').trim().toLowerCase(), q.get('recuperar'));
+        return;
+      }
+    }catch(e){}
 
     // Primeiro confirmar quem é; só depois usar o que está no aparelho
     await this.carregarUtilizador();
@@ -6417,6 +6586,349 @@ document.addEventListener('visibilitychange', () => {
 });
 
 document.getElementById('btnPar').onclick = () => Seletor.abrir('origem');
+/* ══════════════════════════════════════════════════════════
+   GESTOS — o que faz a app comportar-se como uma app nativa
+
+   · deslizar da borda esquerda  → voltar
+   · botão "voltar" do Android   → voltar (duas vezes no início para sair)
+   · arrastar uma folha p/ baixo → fechar
+   · puxar o ecrã para baixo     → actualizar
+   · deslizar para os lados      → mudar de separador
+   ══════════════════════════════════════════════════════════ */
+const Gestos = {
+  BORDA:24,            // largura da faixa da borda esquerda, em px
+  t:null,              // o toque em curso
+  aAnimar:false,
+
+  // ── Utilitários ───────────────────────────────────────
+  vibrar(ms){ try{ if(navigator.vibrate) navigator.vibrate(ms || 8); }catch(e){} },
+
+  aviso(texto){
+    let a = document.getElementById('gAviso');
+    if(!a){ a = document.createElement('div'); a.id = 'gAviso'; document.body.appendChild(a); }
+    a.textContent = texto;
+    a.classList.add('on');
+    clearTimeout(this.relogioAviso);
+    this.relogioAviso = setTimeout(() => a.classList.remove('on'), 1900);
+  },
+
+  vista(){ return document.querySelector('.vista.on'); },
+  folhaAberta(){ const f = document.querySelectorAll('.folha-fundo'); return f.length ? f[f.length - 1] : null; },
+  separadores(){ return [...document.querySelectorAll('.nav-btn')].map(b => b.dataset.vista); },
+  emSeparador(){
+    const c = document.body.classList;
+    return !c.contains('em-login') && !c.contains('em-entrada') && this.separadores().indexOf(Estado.vista) > -1;
+  },
+  botaoVoltar(){
+    const v = this.vista();
+    const b = v && v.querySelector('.voltar');
+    return b && b.offsetParent !== null && !b.disabled ? b : null;
+  },
+
+  fecharFolha(fundo){
+    const x = fundo.querySelector('[aria-label="Fechar"]') || fundo.querySelector('.folha-x');
+    if(x) return x.click();
+    fundo.click();                                   // a maior parte fecha ao tocar no fundo
+    if(fundo.isConnected) fundo.remove();
+  },
+
+  // ── Voltar: uma só regra, usada pelo gesto e pelo botão do Android ──
+  podeVoltar(){
+    if(this.folhaAberta() || this.botaoVoltar()) return true;
+    return this.emSeparador() && Estado.vista !== 'inicio';
+  },
+
+  voltar(){
+    const folha = this.folhaAberta();
+    if(folha){
+      const atras = folha.querySelector('#pgVoltar');
+      if(atras) atras.click(); else this.fecharFolha(folha);
+      return true;
+    }
+    const b = this.botaoVoltar();
+    if(b){ this.direcao('tras'); b.click(); return true; }
+    if(this.emSeparador() && Estado.vista !== 'inicio'){ Rota.ir('inicio'); return true; }
+    return false;
+  },
+
+  // Marca para que lado a próxima vista entra
+  direcao(lado){
+    const c = document.body.classList;
+    c.remove('nav-frente','nav-tras');
+    if(lado) c.add('nav-' + lado);
+    clearTimeout(this.relogioDir);
+    this.relogioDir = setTimeout(() => c.remove('nav-frente','nav-tras'), 420);
+
+    // Dentro de um módulo o ecrã é redesenhado sem trocar de vista: anima-se à mão
+    const v = this.vista();
+    if(v && lado){
+      v.style.animation = '';
+      v.classList.remove('g-frente','g-tras');
+      void v.offsetWidth;
+      v.classList.add('g-' + lado);
+      setTimeout(() => v.classList.remove('g-frente','g-tras'), 340);
+    }
+  },
+
+  // ── O toque ───────────────────────────────────────────
+  semGesto(alvo){
+    if(!alvo || !alvo.closest) return true;
+    if(alvo.closest('input,textarea,select,audio,video,iframe,[data-sem-gesto],.cod-caixa,[contenteditable]')) return true;
+    // Dentro de algo que rola para os lados, o dedo é desse elemento
+    for(let e = alvo; e && e !== document.body; e = e.parentElement){
+      if(e.scrollWidth > e.clientWidth + 6){
+        const o = getComputedStyle(e).overflowX;
+        if(o === 'auto' || o === 'scroll') return true;
+      }
+    }
+    return false;
+  },
+
+  comecar(ev){
+    if(ev.touches.length !== 1 || this.aAnimar){ this.t = null; return; }
+    const d = ev.touches[0];
+    this.t = {x:d.clientX, y:d.clientY, quando:Date.now(), alvo:ev.target, modo:'', dx:0, dy:0};
+  },
+
+  mover(ev){
+    const t = this.t;
+    if(!t || ev.touches.length !== 1) return;
+    const d = ev.touches[0];
+    t.dx = d.clientX - t.x;
+    t.dy = d.clientY - t.y;
+    const ax = Math.abs(t.dx), ay = Math.abs(t.dy);
+
+    if(!t.modo){
+      if(ax < 10 && ay < 10) return;
+      t.modo = this.escolherModo(t, ax, ay);
+      if(t.modo === 'folha'){ t.painel.style.transition = 'none'; t.painel.style.animation = 'none'; }
+      if(t.modo === 'voltar' && t.vista){ t.vista.style.transition = 'none'; t.vista.style.animation = 'none'; }
+    }
+
+    if(t.modo === 'voltar'){
+      ev.preventDefault();
+      if(t.vista){
+        const x = Math.max(0, t.dx);
+        t.vista.style.transform = 'translateX(' + x + 'px)';
+        t.vista.style.opacity = String(Math.max(.35, 1 - x / (window.innerWidth * 1.3)));
+      }
+    }else if(t.modo === 'folha'){
+      ev.preventDefault();
+      const y = Math.max(0, t.dy);
+      t.painel.style.transform = 'translateY(' + y + 'px)';
+      t.fundo.style.background = 'rgba(8,27,68,' + Math.max(.08, .5 - y / 700).toFixed(3) + ')';
+    }else if(t.modo === 'puxar'){
+      ev.preventDefault();
+      const y = Math.min(110, Math.max(0, t.dy) * .5);
+      const p = this.bolinha();
+      p.style.transition = 'none';
+      p.style.opacity = String(Math.min(1, y / 50));
+      p.style.transform = 'translateY(' + (y - 46) + 'px) rotate(' + (y * 4) + 'deg)';
+      t.puxado = y;
+    }
+  },
+
+  escolherModo(t, ax, ay){
+    const folha = this.folhaAberta();
+
+    // 1. Borda esquerda → voltar
+    if(t.x <= this.BORDA && t.dx > 0 && ax > ay && this.podeVoltar()){
+      t.vista = folha ? null : this.vista();
+      return 'voltar';
+    }
+
+    // 2. Folha aberta → arrastar para fechar (nunca a meio de um pagamento)
+    if(folha){
+      const painel = folha.firstElementChild;
+      if(painel && painel.contains(t.alvo) && t.dy > 0 && ay > ax &&
+         painel.scrollTop <= 0 && !painel.querySelector('iframe') &&
+         !(t.alvo.closest && t.alvo.closest('input,textarea,select'))){
+        t.painel = painel; t.fundo = folha;
+        return 'folha';
+      }
+      return 'nada';
+    }
+
+    if(!this.emSeparador()) return 'nada';
+
+    // 3. Puxar para actualizar
+    if(t.dy > 0 && ay > ax * 1.5 && window.scrollY <= 0 && !this.semGesto(t.alvo)) return 'puxar';
+
+    // 4. Deslizar para os lados → mudar de separador (decide-se ao largar)
+    if(ax > ay * 2 && t.x > this.BORDA && !this.semGesto(t.alvo)) return 'separador';
+
+    return 'nada';
+  },
+
+  largar(){
+    const t = this.t;
+    this.t = null;
+    if(!t || !t.modo || t.modo === 'nada') return;
+    const ms = Math.max(1, Date.now() - t.quando);
+
+    if(t.modo === 'voltar'){
+      const passou = t.dx > 90 || (t.dx > 40 && t.dx / ms > .5);
+      const v = t.vista;
+      if(!v){ if(passou){ this.vibrar(); this.voltar(); } return; }
+
+      this.aAnimar = true;
+      v.style.transition = 'transform .18s ease-out, opacity .18s ease-out';
+      if(passou){
+        v.style.transform = 'translateX(100%)';
+        v.style.opacity = '0';
+        this.vibrar();
+        setTimeout(() => {
+          v.style.transition = 'none'; v.style.transform = ''; v.style.opacity = ''; v.style.animation = '';
+          this.aAnimar = false;
+          this.voltar();
+        }, 170);
+      }else{
+        v.style.transform = ''; v.style.opacity = '';
+        setTimeout(() => { v.style.transition = ''; v.style.animation = 'none'; this.aAnimar = false; }, 190);
+      }
+      return;
+    }
+
+    if(t.modo === 'folha'){
+      const fechar = t.dy > 110 || (t.dy > 45 && t.dy / ms > .55);
+      t.painel.style.transition = 'transform .2s ease-out';
+      if(fechar){
+        t.painel.style.transform = 'translateY(100%)';
+        t.fundo.style.transition = 'background .2s';
+        t.fundo.style.background = 'rgba(8,27,68,0)';
+        this.vibrar();
+        setTimeout(() => { if(t.fundo.isConnected) this.fecharFolha(t.fundo); }, 190);
+      }else{
+        t.painel.style.transform = '';
+        t.fundo.style.background = '';
+      }
+      return;
+    }
+
+    if(t.modo === 'puxar'){
+      const p = this.bolinha();
+      p.style.transition = 'transform .25s, opacity .25s';
+      if((t.puxado || 0) >= 62) return this.actualizar(p);
+      p.style.transform = 'translateY(-70px)'; p.style.opacity = '0';
+      return;
+    }
+
+    if(t.modo === 'separador'){
+      if(Math.abs(t.dx) < 70 || ms > 650) return;
+      const ordem = this.separadores();
+      const i = ordem.indexOf(Estado.vista);
+      const j = i + (t.dx < 0 ? 1 : -1);
+      if(j < 0 || j >= ordem.length) return;
+      this.vibrar();
+      Rota.ir(ordem[j]);
+    }
+  },
+
+  bolinha(){
+    let p = document.getElementById('gPuxar');
+    if(!p){
+      p = document.createElement('div');
+      p.id = 'gPuxar';
+      p.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#16B8A6" stroke-width="2.6" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4.5h-4.5"/></svg>';
+      document.body.appendChild(p);
+    }
+    return p;
+  },
+
+  async actualizar(p){
+    this.vibrar(12);
+    p.style.transform = 'translateY(14px)';
+    p.style.opacity = '1';
+    p.classList.add('a-rodar');
+    const inicio = Date.now();
+    try{
+      await Nucleo.carregarUtilizador();
+      if(Estado.utilizador && this.emSeparador()) Rota.ir(Estado.vista);
+    }catch(e){}
+    // Fica visível pelo menos meio segundo, senão parece que não fez nada
+    setTimeout(() => {
+      p.classList.remove('a-rodar');
+      p.style.transform = 'translateY(-70px)'; p.style.opacity = '0';
+    }, Math.max(0, 550 - (Date.now() - inicio)));
+  },
+
+  // ── Botão "voltar" do Android (e o gesto de voltar do sistema) ──
+  ligarHistorico(){
+    try{
+      history.replaceState({linguai:'base'}, '');
+      history.pushState({linguai:'guarda'}, '');
+    }catch(e){ return; }
+
+    window.addEventListener('popstate', () => {
+      const repor = () => { try{ history.pushState({linguai:'guarda'}, ''); }catch(e){} };
+      if(this.voltar()) return repor();
+
+      // Já no início: à segunda vez, sai
+      if(this.querSair && Date.now() - this.querSair < 2000){ history.back(); return; }
+      this.querSair = Date.now();
+      this.aviso('Carrega outra vez para sair');
+      repor();
+    });
+  },
+
+  // ── Arranque ──────────────────────────────────────────
+  iniciar(){
+    document.addEventListener('touchstart', e => this.comecar(e), {passive:true});
+    document.addEventListener('touchmove',  e => this.mover(e),   {passive:false});
+    document.addEventListener('touchend',   () => this.largar(),  {passive:true});
+    document.addEventListener('touchcancel',() => {
+      const t = this.t; this.t = null;
+      if(t && t.vista){ t.vista.style.transform = ''; t.vista.style.opacity = ''; t.vista.style.transition = ''; }
+      if(t && t.painel){ t.painel.style.transform = ''; t.fundo.style.background = ''; }
+    }, {passive:true});
+
+    // Pequena vibração nos toques que mudam alguma coisa (Android)
+    document.addEventListener('click', e => {
+      if(e.target.closest && e.target.closest('.nav-btn,.btn,.metodo,.escolha,.pratica')) this.vibrar(7);
+    }, true);
+
+    // Transições com direcção, sem mexer no resto da app
+    const ir = Rota.ir.bind(Rota);
+    Rota.ir = vista => {
+      const ordem = this.separadores();
+      const de = ordem.indexOf(Estado.vista), para = ordem.indexOf(vista);
+      const c = document.body.classList;
+      c.remove('nav-frente','nav-tras');
+      if(Estado.vista === 'modulo' && para > -1) c.add('nav-tras');
+      else if(de > -1 && para > -1 && de !== para) c.add(para > de ? 'nav-frente' : 'nav-tras');
+      clearTimeout(this.relogioDir);
+      this.relogioDir = setTimeout(() => c.remove('nav-frente','nav-tras'), 420);
+      document.querySelectorAll('.vista').forEach(x => { x.style.animation = ''; });
+      ir(vista);
+      window.scrollTo(0, 0);
+    };
+    const modulo = Rota.mostrarModulo.bind(Rota);
+    Rota.mostrarModulo = () => {
+      const jaLa = Estado.vista === 'modulo';
+      const c = document.body.classList;
+      c.remove('nav-frente','nav-tras');
+      if(!jaLa){ c.add('nav-frente'); clearTimeout(this.relogioDir); this.relogioDir = setTimeout(() => c.remove('nav-frente'), 420); }
+      document.querySelectorAll('.vista').forEach(x => { x.style.animation = ''; });
+      modulo();
+      window.scrollTo(0, 0);
+    };
+
+    // Com o teclado aberto, esconde a barra de baixo e mostra o campo
+    if(window.visualViewport){
+      const medir = () => document.body.classList.toggle('teclado', visualViewport.height < window.innerHeight * .74);
+      visualViewport.addEventListener('resize', medir);
+    }
+    document.addEventListener('focusin', e => {
+      if(e.target.matches && e.target.matches('input,textarea')){
+        setTimeout(() => { try{ e.target.scrollIntoView({block:'center', behavior:'smooth'}); }catch(err){} }, 280);
+      }
+    });
+
+    this.ligarHistorico();
+  }
+};
+
+Gestos.iniciar();
 Nucleo.arrancar();
 </script>
 </body>
