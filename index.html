@@ -1,4 +1,4 @@
-<!-- LINGUAI-VERSAO-33 · Supabase + Bunny + gestos nativos · live -->
+<!-- LINGUAI-VERSAO-34 · checkout com alternativa fora do iframe · live -->
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -553,6 +553,7 @@ body.em-login #ecra{padding-top:34px;padding-bottom:40px;}
 .pg-nota{text-align:center;font-size:12.5px;color:var(--texto-suave);padding:14px 10px 2px;line-height:1.5;}
 .pg-quadro{opacity:0;}
 .pg-quadro-mb{display:block;margin:0 auto;}
+.pg-fora{display:block;text-align:center;font-size:13px;font-weight:600;color:var(--teal);text-decoration:underline;padding:12px 8px 2px;}
 .pg-dica{font-size:12px;line-height:1.45;color:var(--texto-suave);margin-top:6px;min-height:16px;}
 .pg-dica-ok{color:var(--teal);font-weight:600;}
 .metodo-alvo{border-color:var(--teal);box-shadow:0 0 0 3px rgba(22,184,166,.12);}
@@ -738,7 +739,7 @@ body.nav-tras .vista.on,.vista.g-tras{animation:gEsquerda .3s cubic-bezier(.2,.8
    │  Resend) estão nos segredos das Edge Functions.        │
    └────────────────────────────────────────────────────────┘ */
 // Aparece no fundo do ecrã de entrada, para se saber que versão está aberta
-const VERSAO_APP = '33';
+const VERSAO_APP = '34';
 
 const CFG = {
   // Projecto Supabase e chave pública (pode estar no código: é pública)
@@ -2791,9 +2792,20 @@ const Pagamento = {
          <iframe id="pgFrame" src="${url}" class="pg-quadro${alto ? '' : ' pg-quadro-mb'}" ${medida}
                  title="Pagamento" allow="payment" loading="eager"></iframe>
        </div>
-       <div class="pg-nota" id="pgNota">${nota}</div>`);
+       <div class="pg-nota" id="pgNota">${nota}</div>
+       <a class="pg-fora" id="pgFora" href="${String(url).replace(/"/g, '&quot;')}" target="_blank" rel="noopener">
+         A página não aparece? Abrir o pagamento noutro separador
+       </a>`);
 
     this.ligarTopo(() => { this.pararVigia(); this.pedirDados(); });
+
+    // Se o fornecedor bloquear o iframe: abre noutro separador e esta janela
+    // continua aberta, à espera da confirmação
+    const fora = document.getElementById('pgFora');
+    if(fora) fora.onclick = () => {
+      const n = document.getElementById('pgNota');
+      if(n) n.innerHTML = 'Conclui o pagamento no outro separador e volta aqui.<br>Esta janela fecha sozinha quando o pagamento entrar.';
+    };
 
     const frame = document.getElementById('pgFrame');
     const revelar = () => {
