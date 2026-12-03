@@ -737,6 +737,9 @@ body.nav-tras .vista.on,.vista.g-tras{animation:gEsquerda .3s cubic-bezier(.2,.8
    │  As chaves secretas (OpenAI, MozPayment, Bunny,        │
    │  Resend) estão nos segredos das Edge Functions.        │
    └────────────────────────────────────────────────────────┘ */
+// Aparece no fundo do ecrã de entrada, para se saber que versão está aberta
+const VERSAO_APP = '33';
+
 const CFG = {
   // Projecto Supabase e chave pública (pode estar no código: é pública)
   supabase: 'https://ucykztlvxlfojgxajfet.supabase.co',
@@ -4543,7 +4546,8 @@ const Login = {
           : criar
             ? '<span>Já tens conta?</span> <button class="lg-troca" data-modo="entrar">Entrar</button>'
             : '<span>Ainda não tens conta?</span> <button class="lg-troca" data-modo="criar">Criar conta</button>'}
-      </div>`;
+      </div>
+      <div style="text-align:center;font-size:11px;color:var(--texto-suave);opacity:.6;margin-top:18px;">versão ${VERSAO_APP}</div>`;
 
     const olho = document.getElementById('lgOlho');
     if(olho) olho.onclick = () => {
