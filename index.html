@@ -1,4 +1,4 @@
-<!-- LINGUAI-VERSAO-38 · checkout de Angola dentro da app · live -->
+<!-- LINGUAI-VERSAO-39 · cartão Visa/Mastercard pela nova documentação · live -->
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -769,7 +769,7 @@ body.nav-tras .vista.on,.vista.g-tras{animation:gEsquerda .3s cubic-bezier(.2,.8
    │  Resend) estão nos segredos das Edge Functions.        │
    └────────────────────────────────────────────────────────┘ */
 // Aparece no fundo do ecrã de entrada, para se saber que versão está aberta
-const VERSAO_APP = '38';
+const VERSAO_APP = '39';
 
 const CFG = {
   // Projecto Supabase e chave pública (pode estar no código: é pública)
@@ -777,6 +777,7 @@ const CFG = {
   chave:    'sb_publishable_oX1qRirEF0KiUp0uf8hTHA_ZB35TML6',
   funcao:   'linguai-api',
   angola:   'linguai-angola',   // pagamentos de Angola (Kikolo)
+  cartao:   'linguai-cartao',   // Visa / Mastercard (MozPayment /bankpayment)
 
   // Bunny.net — endereço da Pull Zone, sem barra no fim.
   // Vazio = as imagens são lidas da pasta ao lado da app (GitHub).
@@ -1328,15 +1329,16 @@ const Rede = {
     return this.aRenovar;
   },
 
-  // Pagamentos de Angola: outra função do servidor, a mesma sessão
-  angola(evento, dados){
-    return this.pedir(evento, dados, CFG.angola)
+  // Outras funções do servidor (Angola, cartão), com a mesma sessão
+  noutra(funcao, evento, dados){
+    return this.pedir(evento, dados, funcao)
       .catch(async e => {
-        if(e.estado === 401 && await this.renovar()) return this.pedir(evento, dados, CFG.angola);
+        if(e.estado === 401 && await this.renovar()) return this.pedir(evento, dados, funcao);
         throw e;
       })
       .then(d => d.response || {});
   },
+  angola(evento, dados){ return this.noutra(CFG.angola, evento, dados); },
 
   // Chama o servidor (as chaves da IA e dos pagamentos ficam lá)
   correr(evento, dados){
@@ -2938,24 +2940,28 @@ const Pagamento = {
     this.ligarTopo(() => this.pedirDados());
 
     try{
-      const r = await Rede.correr('pagar_cartao', {
+      // O servidor regista o pagamento como pendente, chama /bankpayment e
+      // guarda o identificador ANTES de devolver o checkout
+      const r = await Rede.noutra(CFG.cartao, 'pagar_cartao', {
         plano:this.plano.id,
-        valor:String(this.plano.valor),
-        nome_cliente:(Estado.utilizador && Estado.utilizador.nome) || '',
-        nome_producto:this.plano.nome
+        nome_cliente:(Estado.utilizador && Estado.utilizador.nome) || ''
       });
-
-      const url = r.url || r.link || r.checkout;
-      if(!url) throw new Error(r.mensagem || 'não recebi o endereço de pagamento');
+      if(r.cod !== 200 || !r.url) throw new Error(r.detalhe || 'não recebi o endereço de pagamento');
 
       this.codigo = r.codigo || '';
-      this.mostrarQuadro(url, 'Pagamento seguro',
+      try{ localStorage.setItem('linguai:checkout', JSON.stringify({codigo:this.codigo, plano:this.plano.id, em:Date.now(), via:'cartao'})); }catch(e){}
+      this.mostrarQuadro(r.url, 'Cartão Visa / Mastercard',
         'Preenche os dados do cartão acima para concluir.<br><b>Vais pagar ' + this.plano.preco +
         ' (meticais).</b> Cartões estrangeiros são convertidos pelo teu banco.', true);
+      // Documentação: checkout num quadro de 400×450 dentro do popup
+      const caixa = document.getElementById('pgCaixa'), quadro = document.getElementById('pgFrame');
+      if(caixa){ caixa.style.width = '400px'; caixa.style.maxWidth = '100%'; caixa.style.margin = '0 auto'; }
+      if(quadro){ quadro.style.width = '100%'; quadro.style.height = '450px'; quadro.style.maxHeight = 'none'; quadro.style.display = 'block'; }
 
     }catch(e){
       this.folha(this.topo('Cartão', this.plano.preco, true) +
-        '<div class="pg-erro" style="display:block;">Não consegui abrir o pagamento. ' + e.message + '</div>');
+        '<div class="pg-erro" style="display:block;">Não consegui abrir o pagamento. ' +
+        (e.estado === 403 ? 'Confirma primeiro o teu email.' : e.estado ? 'Tenta outra vez daqui a pouco.' : e.message) + '</div>');
       this.ligarTopo(() => this.pedirDados());
     }
   },
