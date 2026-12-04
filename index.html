@@ -1,4 +1,4 @@
-<!-- LINGUAI-VERSAO-35 · checkout sem scroll interno · live -->
+<!-- LINGUAI-VERSAO-36 · checkout preso no ecrã do método · live -->
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -555,9 +555,11 @@ body.em-login #ecra{padding-top:34px;padding-bottom:40px;}
 .pg-quadro-mb{display:block;margin:0 auto;max-height:none;overflow:hidden;}
 /* Checkout: um só scroll (o da folha). O topo com ← e ✕ fica sempre à vista */
 .folha{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;}
-.folha-checkout{max-height:94vh;max-height:94dvh;padding-top:0;}
-.folha-checkout .folha-topo{position:sticky;top:0;z-index:2;background:var(--papel);margin:0 -18px 12px;padding:16px 18px 10px;}
-.folha-checkout .pg-carregando{bottom:auto;height:260px;}
+/* Checkout recortado: uma janela fixa, sem scroll, só com o método e o botão */
+.pg-janela{margin:0 auto;overflow:hidden;min-height:0;border-radius:var(--r-md);background:var(--branco);}
+.pg-janela .pg-quadro{display:block;margin:0;max-height:none;border-radius:0;transform-origin:0 0;}
+.pg-janela .pg-carregando{inset:0;height:auto;}
+button.pg-fora{background:none;border:0;width:100%;font-family:inherit;cursor:pointer;}
 .pg-fora{display:block;text-align:center;font-size:13px;font-weight:600;color:var(--teal);text-decoration:underline;padding:12px 8px 2px;}
 .pg-dica{font-size:12px;line-height:1.45;color:var(--texto-suave);margin-top:6px;min-height:16px;}
 .pg-dica-ok{color:var(--teal);font-weight:600;}
@@ -744,7 +746,7 @@ body.nav-tras .vista.on,.vista.g-tras{animation:gEsquerda .3s cubic-bezier(.2,.8
    │  Resend) estão nos segredos das Edge Functions.        │
    └────────────────────────────────────────────────────────┘ */
 // Aparece no fundo do ecrã de entrada, para se saber que versão está aberta
-const VERSAO_APP = '35';
+const VERSAO_APP = '36';
 
 const CFG = {
   // Projecto Supabase e chave pública (pode estar no código: é pública)
@@ -2566,9 +2568,13 @@ const Planos = {
    ──────────────────────────────────────────────────────── MUDAR-AQUI */
 const PAGAMENTO = {
   via: 'checkout',
-  // A página da PaySuite tem ~950px de altura. O iframe fica com a altura toda
-  // e sem scroll próprio; quem desliza é a folha, com o dedo, como o resto da app.
-  quadro: {largura:400, altura:1040}
+  // O checkout fica PRESO no ecrã do método de pagamento, sem scroll:
+  //   largura → a página da PaySuite é sempre desenhada com 400px (num ecrã
+  //             mais estreito encolhe por inteiro, para o corte não mudar)
+  //   corte   → px do topo da página que ficam escondidos (resumo e telefone)
+  //   altura  → px que se vêem: "Método de Pagamento" até ao botão e ao Total
+  // Se a PaySuite mudar o desenho da página, basta acertar estes dois números.
+  quadro: {largura:400, corte:180, altura:370}
 };
 
 const Pagamento = {
@@ -2788,26 +2794,41 @@ const Pagamento = {
   /* ── O iframe da página de pagamento ── */
   mostrarQuadro(url, titulo, nota, alto){
     const q = PAGAMENTO.quadro;
-    const medida = alto ? '' : `style="width:${q.largura}px;height:${q.altura}px;max-width:100%;"`;
+    const seguro = String(url).replace(/"/g, '&quot;');
+    this.recortado = !alto;
 
     this.folha(this.topo(titulo, this.plano.preco, true) +
-      `<div class="pg-caixa" ${alto ? '' : `style="width:${q.largura}px;max-width:100%;margin:0 auto;"`}>
+      `<div class="pg-caixa${alto ? '' : ' pg-janela'}" id="pgCaixa">
          <div class="pg-carregando" id="pgCarregando">
            <span class="pontos"><i></i><i></i><i></i></span>
            <span>A abrir a página de pagamento…</span>
          </div>
-         <iframe id="pgFrame" src="${url}" class="pg-quadro${alto ? '' : ' pg-quadro-mb'}" ${medida}
-                 ${alto ? '' : 'scrolling="no"'} title="Pagamento" allow="payment" loading="eager"></iframe>
+         <iframe id="pgFrame" src="${seguro}" class="pg-quadro${alto ? '' : ' pg-quadro-mb'}"
+                 ${alto ? '' : 'scrolling="no" tabindex="0"'} title="Pagamento" allow="payment" loading="eager"></iframe>
        </div>
        <div class="pg-nota" id="pgNota">${nota}</div>
-       <a class="pg-fora" id="pgFora" href="${String(url).replace(/"/g, '&quot;')}" target="_blank" rel="noopener">
+       ${alto ? '' : '<button class="pg-fora" id="pgInteira" type="button">Não vês o botão de pagar? Ver a página toda</button>'}
+       <a class="pg-fora" id="pgFora" href="${seguro}" target="_blank" rel="noopener">
          A página não aparece? Abrir o pagamento noutro separador
        </a>`);
 
     this.ligarTopo(() => { this.pararVigia(); this.pedirDados(); });
     if(!alto){
       const f = this.fundo.querySelector('.folha');
-      if(f){ f.classList.add('folha-checkout'); f.scrollTop = 0; }
+      if(f) f.classList.add('folha-checkout');
+      this.encaixar();
+      window.addEventListener('resize', this._encaixar = this._encaixar || (() => this.encaixar()));
+      // Saída de emergência: se a PaySuite mostrar algo fora do recorte
+      const inteira = document.getElementById('pgInteira');
+      if(inteira) inteira.onclick = () => {
+        this.recortado = false;
+        const velho = document.getElementById('pgFrame'), caixa = document.getElementById('pgCaixa');
+        const novoF = document.createElement('iframe');
+        novoF.id = 'pgFrame'; novoF.src = velho.src; novoF.title = 'Pagamento';
+        novoF.setAttribute('allow', 'payment'); novoF.className = 'pg-quadro'; novoF.style.opacity = '1';
+        caixa.classList.remove('pg-janela'); caixa.removeAttribute('style');
+        velho.replaceWith(novoF); inteira.remove();
+      };
     }
 
     // Se o fornecedor bloquear o iframe: abre noutro separador e esta janela
@@ -2832,6 +2853,22 @@ const Pagamento = {
     }, 20000);
 
     this.vigiar();
+  },
+
+  /* Recorte do checkout: a página é desenhada a 400px, encolhida por inteiro
+     se o ecrã for mais estreito, e só se vê a faixa do método de pagamento */
+  encaixar(){
+    if(!this.recortado) return;
+    const caixa = document.getElementById('pgCaixa'), frame = document.getElementById('pgFrame');
+    if(!caixa || !frame) return;
+    const q = PAGAMENTO.quadro;
+    caixa.style.width = '100%'; caixa.style.maxWidth = q.largura + 'px';
+    const livre = caixa.clientWidth || q.largura;          // largura útil, já sem as margens da folha
+    const e = Math.min(1, livre / q.largura);
+    caixa.style.height = Math.round(q.altura * e) + 'px';
+    frame.style.width  = q.largura + 'px';
+    frame.style.height = (q.corte + q.altura) + 'px';
+    frame.style.transform = `scale(${e}) translateY(-${q.corte}px)`;
   },
 
   /* Vai perguntando ao servidor se o webhook já confirmou este código */
