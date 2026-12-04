@@ -1,4 +1,4 @@
-<!-- LINGUAI-VERSAO-40 · lembretes: registo com diagnóstico e reparação · live -->
+<!-- LINGUAI-VERSAO-41 · convites, cupões, progresso, certificado, preços em Kz · live -->
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -344,6 +344,37 @@ body.em-login .pwa-barra,body.em-entrada .pwa-barra{bottom:16px;}
 .av-cartao.av-on{border-color:var(--teal);background:rgba(22,184,166,.06);}
 .av-t{font-family:'Yusei Magic',cursive;font-size:15.5px;margin-bottom:6px;}
 .av-d{font-size:13px;color:var(--texto-suave);line-height:1.55;}
+/* Convites, cupões, progresso, certificado */
+.cv-cartao{border-color:#BFE9E2;background:linear-gradient(180deg,#F1FBF9,#FFFFFF);}
+.cv-t,.cp-t,.ct-t{font-family:'Yusei Magic',cursive;font-size:15.5px;margin-bottom:6px;}
+.cv-d,.ct-d{font-size:13px;color:var(--texto-suave);line-height:1.55;}
+.cv-codigo{display:flex;align-items:center;justify-content:space-between;margin:12px 0;padding:10px 14px;border:1.5px dashed var(--teal);border-radius:var(--r-sm);background:#fff;}
+.cv-codigo span{font-size:12px;color:var(--texto-suave);}
+.cv-codigo b{font-size:20px;letter-spacing:3px;color:var(--indigo);}
+.cv-botoes{display:flex;gap:8px;}
+.cv-botoes .btn{flex:1;padding:12px 8px;font-size:13.5px;text-decoration:none;}
+.cv-wa{background:#1FAF55!important;}
+.cv-conta{font-size:12px;color:var(--teal);font-weight:600;margin-top:10px;text-align:center;}
+.cp-linha{display:flex;gap:8px;margin-top:8px;}
+.cp-linha .campo{flex:1;text-transform:uppercase;letter-spacing:1px;}
+.cp-linha .btn{width:auto;padding:0 18px;}
+.cp-msg{font-size:12.5px;margin-top:8px;min-height:16px;color:var(--texto-suave);line-height:1.5;}
+.cp-ok{color:var(--teal);font-weight:600;}
+.cp-erro{color:#B4342A;font-weight:600;}
+.ct-cartao{border-color:#F0C88A;background:linear-gradient(180deg,#FFF7EC,#FFFFFF);}
+.pg-prog .prog-nums{display:flex;gap:8px;text-align:center;margin-bottom:14px;}
+.pg-prog .prog-nums div{flex:1;}
+.pg-prog .prog-nums b{display:block;font-family:'Yusei Magic',cursive;font-size:22px;color:var(--indigo);}
+.pg-prog .prog-nums span{font-size:11px;color:var(--texto-suave);}
+.prog-t{font-size:12px;font-weight:700;color:var(--texto-suave);margin-bottom:6px;}
+.prog-barras{display:flex;align-items:flex-end;gap:4px;height:70px;}
+.prog-barras div{flex:1;background:var(--coral);border-radius:4px 4px 0 0;}
+.prog-eixo{display:flex;justify-content:space-between;font-size:10.5px;color:var(--texto-suave);margin-top:4px;}
+.prog-vazio{font-size:12.5px;color:var(--texto-suave);margin-top:14px;line-height:1.5;}
+.pl-paises{display:flex;gap:6px;background:var(--branco);border:1.5px solid var(--linha);border-radius:999px;padding:4px;margin-bottom:14px;}
+.pl-paises button{flex:1;border:0;background:none;border-radius:999px;padding:9px 8px;font-family:inherit;font-weight:600;font-size:13.5px;color:var(--texto-suave);}
+.pl-paises button.on{background:var(--indigo);color:#fff;}
+.toast-lg{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--indigo);color:#fff;padding:11px 18px;border-radius:12px;font-size:13.5px;font-weight:600;z-index:200;box-shadow:0 8px 24px rgba(0,0,0,.2);max-width:calc(100% - 32px);text-align:center;}
 .av-erro{margin-top:12px;background:#FDECEA;border:1.5px solid #F3B5AE;border-radius:var(--r-sm);padding:10px 12px;font-size:12.5px;color:#8A2E24;line-height:1.5;}
 .av-erro small{display:block;margin-top:4px;color:#A0665E;word-break:break-word;}
 
@@ -771,7 +802,7 @@ body.nav-tras .vista.on,.vista.g-tras{animation:gEsquerda .3s cubic-bezier(.2,.8
    │  Resend) estão nos segredos das Edge Functions.        │
    └────────────────────────────────────────────────────────┘ */
 // Aparece no fundo do ecrã de entrada, para se saber que versão está aberta
-const VERSAO_APP = '40';
+const VERSAO_APP = '41';
 
 const CFG = {
   // Projecto Supabase e chave pública (pode estar no código: é pública)
@@ -1557,6 +1588,12 @@ const Ecras = {
       <div class="seccao-titulo">Conquistas</div>
       ${Jogo.painelConquistas()}
 
+      ${Certificado.cartao()}
+      <div id="conviteCartao"></div>
+
+      <div class="seccao-titulo">O teu progresso</div>
+      <div id="progressoPerfil"><div class="cartao" style="text-align:center;color:var(--texto-suave);font-size:13px;">A carregar…</div></div>
+
       <div class="seccao-titulo">Atividade</div>
       <div class="cartao" style="display:flex;text-align:center;gap:8px;">
         <div style="flex:1;"><div style="font-family:'Yusei Magic',cursive;font-size:23px;color:var(--coral);">${u.licoes ?? 0}</div><div style="font-size:11.5px;color:var(--texto-suave);margin-top:3px;">${t('licoes')}</div></div>
@@ -1565,6 +1602,9 @@ const Ecras = {
       </div>`;
 
     Avisos.ligarCartao();
+    Certificado.ligar();
+    Convites.pintar('conviteCartao');
+    Progresso.pintar('progressoPerfil');
 
     const bh = document.getElementById('perfHist');
     if(bh) bh.onclick = () => Historico.ver();
@@ -2540,6 +2580,7 @@ const Planos = {
     const usados = Number(u.minutos_usados || 0);
     const restam = Math.max(0, MINUTOS_GRATIS - usados);
     const bloqueado = !atual && restam <= 0;
+    const ao = Pagamento.pais() === 'AO';
 
     document.getElementById('planosConteudo').innerHTML = `
       ${(() => {
@@ -2570,14 +2611,20 @@ const Planos = {
       <p style="color:var(--texto-suave);font-size:14px;line-height:1.6;margin-bottom:8px;">
         Assina de qualquer parte do mundo. Estuda onde estiveres, a qualquer hora.
       </p>
-      <p class="pg-moeda">Os preços são em meticais (MZN). Se pagares com cartão estrangeiro, o teu banco converte ao câmbio do dia.</p>
+      <div class="pl-paises" role="group" aria-label="País">
+        <button type="button" data-plpais="MZ" class="${ao ? '' : 'on'}" aria-pressed="${!ao}">Moçambique</button>
+        <button type="button" data-plpais="AO" class="${ao ? 'on' : ''}" aria-pressed="${ao}">Angola</button>
+      </div>
+      <p class="pg-moeda">${ao
+        ? 'Preços em kwanzas (Kz). Pagas com Multicaixa Express ou por Referência.'
+        : 'Os preços são em meticais (MZN): M-Pesa, e-Mola ou cartão. Se pagares com cartão estrangeiro, o teu banco converte ao câmbio do dia.'}</p>
 
       ${PLANOS.map(p => `
         <div class="plano ${p.destaque ? 'plano-top' : ''}">
           ${p.destaque ? '<div class="plano-fita">Mais escolhido</div>' : ''}
           ${atual === p.id ? '<div class="plano-fita plano-fita-meu">O teu plano</div>' : ''}
           <div class="plano-nome">${p.nome}</div>
-          <div class="plano-preco"><span class="v">${p.preco}</span><span class="p">${p.periodo}</span></div>
+          <div class="plano-preco"><span class="v">${ao ? Pagamento.kz(Pagamento.precosAO[p.id]) : p.preco}</span><span class="p">${p.periodo}</span></div>
           <ul class="plano-itens">
             ${p.itens.map(i => `<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg><span>${i}</span></li>`).join('')}
           </ul>
@@ -2588,8 +2635,15 @@ const Planos = {
 
       <p style="text-align:center;font-size:12px;color:var(--texto-suave);margin-top:4px;">
         Podes mudar ou cancelar quando quiseres.
-      </p>`;
+      </p>
 
+      ${Cupao.html()}`;
+
+    Cupao.ligar();
+    document.querySelectorAll('[data-plpais]').forEach(b => b.onclick = () => {
+      try{ localStorage.setItem('linguai:pais', b.dataset.plpais); }catch(e){}
+      this.pintar();
+    });
     document.querySelectorAll('[data-plano]').forEach(b => {
       b.onclick = () => Pagamento.abrir(PLANOS.find(p => p.id === b.dataset.plano));
     });
@@ -3274,6 +3328,260 @@ const Assistente = {
 /* ══════════════════════════════════════════════════════════
    AVISOS — lembretes no telemóvel (OneSignal)
    ══════════════════════════════════════════════════════════ */
+/* ══════════════════════════════════════════════════════════
+   CRESCER — convites, cupões, progresso, minutos e certificado
+   ══════════════════════════════════════════════════════════ */
+const Toast = {
+  mostrar(t){
+    const el = document.createElement('div');
+    el.className = 'toast-lg'; el.textContent = t;
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 2600);
+  }
+};
+const escHTML = t => String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* Minutos de prática: conta 1 minuto por cada minuto com a app à vista
+   e com a pessoa a mexer (toque, tecla, scroll) há menos de 90 segundos.
+   Envia ao servidor aos bocados (registar_atividade "minutos:N"). */
+const Minutos = {
+  ultimoToque: Date.now(), porEnviar: 0,
+  comecar(){
+    if(this.ligado) return;
+    this.ligado = true;
+    const mexeu = () => { this.ultimoToque = Date.now(); };
+    ['pointerdown','keydown','scroll','touchstart'].forEach(e => window.addEventListener(e, mexeu, {passive:true, capture:true}));
+    setInterval(() => {
+      if(document.hidden || !Estado.utilizador) return;
+      if(Date.now() - this.ultimoToque > 90_000) return;
+      this.porEnviar++;
+      if(this.porEnviar >= 5) this.enviar();
+    }, 60_000);
+    document.addEventListener('visibilitychange', () => { if(document.hidden) this.enviar(); });
+  },
+  enviar(){
+    const n = Math.min(30, this.porEnviar);
+    if(n < 1) return;
+    this.porEnviar = 0;
+    Rede.correr('registar_atividade', {tipo: 'minutos:' + n}).catch(() => { this.porEnviar += n; });
+  }
+};
+
+/* Convites: cada pessoa tem um código. O amigo entra pelo link e,
+   quando assinar um plano, quem convidou ganha dias grátis. */
+const Convites = {
+  // Guarda o código que veio no link (?convite=XXXX) até a conta ser criada
+  lerDoLink(q){
+    const cv = String(q.get('convite') || '').replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 12);
+    if(cv){ try{ localStorage.setItem('linguai:convite', cv); }catch(e){} }
+    return cv;
+  },
+  pendente(){ try{ return localStorage.getItem('linguai:convite') || ''; }catch(e){ return ''; } },
+  limpar(){ try{ localStorage.removeItem('linguai:convite'); }catch(e){} },
+
+  async pintar(alvoId){
+    const alvo = document.getElementById(alvoId);
+    if(!alvo) return;
+    let r;
+    try{ r = await Rede.correr('meu_convite', {}); }catch(e){ alvo.innerHTML = ''; return; }
+    if(!r || !r.codigo){ alvo.innerHTML = ''; return; }
+    const texto = `Estou a aprender idiomas com a Lingu.AI, uma professora de IA que ouve e corrige. Experimenta 30 minutos grátis com o meu convite: ${r.link}`;
+    alvo.innerHTML = `
+      <div class="cartao cv-cartao">
+        <div class="cv-t">🎁 Convida amigos, ganha ${r.dias} dias</div>
+        <p class="cv-d">Quando um amigo entrar com o teu link e assinar um plano, ganhas <b>${r.dias} dias grátis</b>.</p>
+        <div class="cv-codigo"><span>O teu código</span><b>${escHTML(r.codigo)}</b></div>
+        <div class="cv-botoes">
+          <a class="btn cv-wa" href="https://wa.me/?text=${encodeURIComponent(texto)}" target="_blank" rel="noopener">Partilhar no WhatsApp</a>
+          <button class="btn btn-calmo" id="cvCopiar">${navigator.share ? 'Partilhar' : 'Copiar link'}</button>
+        </div>
+        ${r.convidados ? `<p class="cv-conta">${r.convidados} ${r.convidados === 1 ? 'amigo entrou' : 'amigos entraram'} com o teu convite · ${r.premiados} ${r.premiados === 1 ? 'prémio ganho' : 'prémios ganhos'}</p>` : ''}
+      </div>`;
+    document.getElementById('cvCopiar').onclick = async () => {
+      if(navigator.share){
+        try{ await navigator.share({title:'Lingu.AI', text: texto}); return; }catch(e){ if(e && e.name === 'AbortError') return; }
+      }
+      try{ await navigator.clipboard.writeText(r.link); Toast.mostrar('Link copiado.'); }
+      catch(e){ prompt('Copia o teu link:', r.link); }
+    };
+  }
+};
+
+/* Progresso: minutos por dia e a pronúncia ao longo do tempo */
+const Progresso = {
+  async pintar(alvoId){
+    const alvo = document.getElementById(alvoId);
+    if(!alvo) return;
+    let r;
+    try{ r = await Rede.correr('progresso', {}); }catch(e){ alvo.innerHTML = ''; return; }
+    // Últimos 14 dias (com os dias sem prática a zero)
+    const dias = [];
+    for(let i = 13; i >= 0; i--){
+      const d = new Date(Date.now() - i * 864e5);
+      dias.push(d.toLocaleDateString('en-CA', {timeZone:'Africa/Maputo'}));
+    }
+    const mins = Object.fromEntries((r.minutos || []).map(x => [x.dia, x.minutos]));
+    const maxM = Math.max(10, ...dias.map(d => mins[d] || 0));
+    const pron = r.pronuncia || [];
+    const semana = dias.slice(7).reduce((a, d) => a + (mins[d] || 0), 0);
+    alvo.innerHTML = `
+      <div class="cartao pg-prog">
+        <div class="prog-nums">
+          <div><b>${r.minutos_total || 0}</b><span>minutos de prática</span></div>
+          <div><b>${semana}</b><span>min. nos últimos 7 dias</span></div>
+          <div><b>${r.pronuncia_media == null ? '—' : r.pronuncia_media + '%'}</b><span>pronúncia média</span></div>
+        </div>
+        <div class="prog-t">Minutos por dia</div>
+        <div class="prog-barras">${dias.map(d => `<div title="${d}: ${mins[d] || 0} min" style="height:${Math.max(4, (mins[d] || 0) / maxM * 100)}%;${mins[d] ? '' : 'opacity:.25;'}"></div>`).join('')}</div>
+        <div class="prog-eixo"><span>há 2 semanas</span><span>hoje</span></div>
+        ${pron.length ? `
+          <div class="prog-t" style="margin-top:16px;">A tua pronúncia</div>
+          <div class="prog-barras prog-pron">${pron.slice(-14).map(x => `<div title="${x.dia}: ${x.media}% (${x.n})" style="height:${Math.max(4, x.media)}%;background:${x.media >= 80 ? 'var(--teal)' : x.media >= 55 ? '#F5A623' : 'var(--coral)'};"></div>`).join('')}</div>
+          <div class="prog-eixo"><span>${pron.length > 1 ? 'primeiro dia' : ''}</span><span>${r.gravacoes} ${r.gravacoes === 1 ? 'gravação' : 'gravações'}</span></div>`
+        : '<p class="prog-vazio">Grava frases nas lições para veres aqui a tua pronúncia a melhorar.</p>'}
+      </div>`;
+  }
+};
+
+/* Cupões: o aluno escreve o código na página de Planos */
+const Cupao = {
+  html(){
+    return `<div class="cartao cp-cartao">
+      <div class="cp-t">Tens um cupão?</div>
+      <div class="cp-linha">
+        <input id="cpCodigo" class="campo" placeholder="Escreve o código" maxlength="30" autocapitalize="characters" autocomplete="off">
+        <button class="btn" id="cpUsar">Usar</button>
+      </div>
+      <div id="cpMsg" class="cp-msg"></div>
+    </div>`;
+  },
+  ligar(){
+    const b = document.getElementById('cpUsar');
+    if(!b) return;
+    b.onclick = async () => {
+      const campo = document.getElementById('cpCodigo'), msg = document.getElementById('cpMsg');
+      const codigo = campo.value.trim();
+      if(!codigo){ campo.focus(); return; }
+      b.disabled = true; msg.className = 'cp-msg'; msg.textContent = 'A verificar…';
+      try{
+        const r = await Rede.correr('resgatar_cupao', {codigo});
+        if(r && r.ok){
+          const ate = new Date(r.expira).toLocaleDateString('pt-PT', {day:'2-digit', month:'long'});
+          msg.className = 'cp-msg cp-ok';
+          msg.innerHTML = `✓ Cupão aplicado: ganhaste <b>${r.dias} dias</b>. O teu acesso vai até ${escHTML(ate)}.`;
+          setTimeout(() => location.reload(), 2200);
+          return;
+        }
+        msg.className = 'cp-msg cp-erro'; msg.textContent = (r && r.erro) || 'Não consegui usar o cupão.';
+      }catch(e){
+        msg.className = 'cp-msg cp-erro';
+        msg.textContent = e.estado === 429 ? 'Muitas tentativas. Espera um pouco e tenta outra vez.' : 'Não consegui ligar ao servidor. Tenta outra vez.';
+      }
+      b.disabled = false;
+    };
+  }
+};
+
+/* Certificado em PDF quando o percurso de um nível fica completo */
+const Certificado = {
+  disponivel(){
+    try{ return Percurso.repor() && Percurso.aulas.length > 0 && Percurso.proxima() === -1; }catch(e){ return false; }
+  },
+  cartao(){
+    if(!this.disponivel()) return '';
+    return `<div class="cartao ct-cartao">
+      <div class="ct-t">🎓 Concluíste o nível ${escHTML(Percurso.nivel() || '')}!</div>
+      <p class="ct-d">Descarrega o teu certificado e partilha com quem quiseres.</p>
+      <button class="btn" id="ctDescarregar" style="margin-top:12px;">Descarregar certificado</button>
+    </div>`;
+  },
+  ligar(){
+    const b = document.getElementById('ctDescarregar');
+    if(b) b.onclick = () => this.descarregar(b);
+  },
+  carregarJsPDF(){
+    if(window.jspdf) return Promise.resolve(true);
+    return new Promise(res => {
+      const s = document.createElement('script');
+      s.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+      s.onload = () => res(!!window.jspdf); s.onerror = () => res(false);
+      document.head.appendChild(s);
+    });
+  },
+  desenhar(){
+    const u = Estado.utilizador || {};
+    const W = 1754, H = 1240;
+    const c = document.createElement('canvas'); c.width = W; c.height = H;
+    const g = c.getContext('2d');
+    // Papel e molduras
+    g.fillStyle = '#FFFDF7'; g.fillRect(0, 0, W, H);
+    g.strokeStyle = '#081B44'; g.lineWidth = 14; g.strokeRect(40, 40, W - 80, H - 80);
+    g.strokeStyle = '#16B8A6'; g.lineWidth = 4; g.strokeRect(70, 70, W - 140, H - 140);
+    // Cantos decorativos
+    g.fillStyle = '#F51F47';
+    [[70,70],[W-70,70],[70,H-70],[W-70,H-70]].forEach(([x,y]) => { g.beginPath(); g.arc(x, y, 14, 0, Math.PI*2); g.fill(); });
+    g.textAlign = 'center';
+    // Marca
+    g.fillStyle = '#081B44'; g.font = '700 54px Georgia, serif';
+    g.fillText('Lingu', W/2 - 34, 190);
+    g.fillStyle = '#16B8A6'; g.textAlign = 'left'; g.fillText('.AI', W/2 + 36, 190);
+    g.textAlign = 'center';
+    // Título
+    g.fillStyle = '#081B44'; g.font = '700 74px Georgia, serif';
+    g.fillText('Certificado de Conclusão', W/2, 330);
+    g.fillStyle = '#5E6B80'; g.font = '400 34px Arial, sans-serif';
+    g.fillText('Certificamos que', W/2, 430);
+    // Nome
+    const nome = String(u.nome || 'Aluno Lingu.AI').trim();
+    let tam = 96;
+    g.font = `700 ${tam}px Georgia, serif`;
+    while(g.measureText(nome).width > W - 360 && tam > 50){ tam -= 4; g.font = `700 ${tam}px Georgia, serif`; }
+    g.fillStyle = '#F51F47'; g.fillText(nome, W/2, 555);
+    g.strokeStyle = '#DCE5EF'; g.lineWidth = 3; g.beginPath(); g.moveTo(W/2 - 480, 590); g.lineTo(W/2 + 480, 590); g.stroke();
+    // Texto
+    const idioma = acharIdioma(Estado.destino, IDIOMAS[1]).n;
+    g.fillStyle = '#081B44'; g.font = '400 38px Arial, sans-serif';
+    g.fillText(`concluiu o percurso de nível ${Percurso.nivel() || ''} de ${idioma}`, W/2, 680);
+    g.fillStyle = '#5E6B80'; g.font = '400 30px Arial, sans-serif';
+    g.fillText(`${Percurso.aulas.length} aulas com lições, pronúncia, conversação e escrita`, W/2, 740);
+    // Data e assinatura
+    const hoje = new Date();
+    const dataTxt = hoje.toLocaleDateString('pt-PT', {day:'numeric', month:'long', year:'numeric'});
+    g.fillStyle = '#081B44'; g.font = '700 30px Arial, sans-serif';
+    g.fillText(dataTxt, W/2 - 380, 930);
+    g.fillText('Lingu.AI', W/2 + 380, 930);
+    g.strokeStyle = '#081B44'; g.lineWidth = 2;
+    [W/2 - 380, W/2 + 380].forEach(x => { g.beginPath(); g.moveTo(x - 190, 950); g.lineTo(x + 190, 950); g.stroke(); });
+    g.fillStyle = '#5E6B80'; g.font = '400 24px Arial, sans-serif';
+    g.fillText('Data', W/2 - 380, 985); g.fillText('Professora de IA', W/2 + 380, 985);
+    // Selo
+    g.fillStyle = '#16B8A6'; g.beginPath(); g.arc(W/2, 940, 70, 0, Math.PI*2); g.fill();
+    g.fillStyle = '#fff'; g.font = '700 54px Arial, sans-serif'; g.fillText('✓', W/2, 960);
+    // Número
+    const num = 'LNG-' + String(u.id || '').replace(/-/g, '').slice(0, 8).toUpperCase() + '-' + hoje.toLocaleDateString('en-CA', {timeZone:'Africa/Maputo'}).replace(/-/g, '');
+    g.fillStyle = '#94A1B5'; g.font = '400 22px Arial, sans-serif';
+    g.fillText(`Certificado nº ${num} · linguai.top`, W/2, H - 110);
+    return c;
+  },
+  async descarregar(b){
+    if(b){ b.disabled = true; b.textContent = 'A preparar…'; }
+    try{
+      const c = this.desenhar();
+      const ok = await this.carregarJsPDF();
+      const nomeFich = 'Certificado-LinguAI.' + (ok ? 'pdf' : 'png');
+      if(ok){
+        const pdf = new window.jspdf.jsPDF({orientation:'landscape', unit:'mm', format:'a4'});
+        pdf.addImage(c.toDataURL('image/jpeg', 0.92), 'JPEG', 0, 0, 297, 210);
+        pdf.save(nomeFich);
+      }else{
+        const a = document.createElement('a');
+        a.href = c.toDataURL('image/png'); a.download = nomeFich; document.body.appendChild(a); a.click(); a.remove();
+      }
+    }catch(e){ Toast.mostrar('Não consegui gerar o certificado. Tenta outra vez.'); }
+    if(b){ b.disabled = false; b.textContent = 'Descarregar certificado'; }
+  }
+};
+
 const Avisos = {
   pronto:false, erro:'', falhou:'',
 
@@ -3744,6 +4052,10 @@ const Percurso = {
         ${acharIdioma(Estado.destino, IDIOMAS[1]).n} · ${this.nivel()} · ${feitas} de ${this.aulas.length} aulas</p>
 
       <div class="pc-barra"><div style="width:${pct}%"></div></div>
+      ${prox === -1 ? `<div class="cartao ct-cartao" style="margin-bottom:14px;">
+        <div class="ct-t">🎓 Percurso concluído!</div>
+        <p class="ct-d">Parabéns! Descarrega o teu certificado de nível ${this.nivel()}.</p>
+        <button class="btn" id="ctDescarregar" style="margin-top:12px;">Descarregar certificado</button></div>` : ''}
 
       <div class="pc-lista">
         ${this.aulas.map((a, i) => {
@@ -3766,6 +4078,7 @@ const Percurso = {
 
     document.getElementById('pcSair').onclick = () => Rota.ir('praticar');
     document.getElementById('pcRefazer').onclick = () => this.perguntarInteresses();
+    Certificado.ligar();
     document.querySelectorAll('#v-modulo [data-aula]').forEach(b => {
       b.onclick = () => this.verAula(Number(b.dataset.aula));
     });
@@ -5058,7 +5371,8 @@ const Login = {
 
       let r;
       if(this.modo === 'criar'){
-        r = await Rede.correr('criar_conta', {email, senha, nome});
+        r = await Rede.correr('criar_conta', {email, senha, nome, convite: Convites.pendente()});
+        if(r && !r.erro) Convites.limpar();
         // O criar_conta não devolve token — entramos logo a seguir para o obter
         if(!Rede.token()){
           try{ await Rede.correr('entrar', {email, senha}); }catch(err){}
@@ -5081,6 +5395,8 @@ const Login = {
       else{ Nucleo.pintarPar(); Nucleo.pintarNav(); Rota.ir('inicio'); }
 
     }catch(e){
+      if(e && e.estado === 429) return falhar('Muitas tentativas seguidas. Espera 15 minutos e tenta outra vez.');
+      if(e && e.estado === 403 && /bloqueada/.test(e.message || '')) return falhar('Esta conta foi suspensa. Se achas que é engano, fala connosco.');
       falhar(this.modo === 'criar'
         ? 'Não consegui criar a conta. Talvez este email já esteja registado.'
         : 'Email ou palavra-passe errados.');
@@ -6805,6 +7121,11 @@ const Nucleo = {
     // Veio pelo link "criar nova palavra-passe" do email?
     try{
       const q = new URLSearchParams(location.search);
+      // Convite de um amigo (?convite=XXXX) e página pedida pelos emails (?pagina=planos)
+      Convites.lerDoLink(q);
+      const pg = q.get('pagina');
+      if(['planos','perfil','inicio','praticar'].includes(pg)){ try{ localStorage.setItem('linguai:irPara', pg); }catch(e){} }
+      if((q.get('convite') || pg) && !q.get('recuperar')){ try{ history.replaceState(null, '', location.pathname); }catch(e){} }
       if(q.get('recuperar') && q.get('email')){
         Login.abrir();
         Login.verNovaSenha(q.get('email').trim().toLowerCase(), q.get('recuperar'));
@@ -6841,8 +7162,11 @@ const Nucleo = {
     this.pintarPar();
     this.pintarNav();
     this.pintarTextos();
-    Rota.ir(Estado.vista);
+    let irPara = '';
+    try{ irPara = localStorage.getItem('linguai:irPara') || ''; localStorage.removeItem('linguai:irPara'); }catch(e){}
+    Rota.ir(irPara || Estado.vista);
     Interface.vigiar();
+    Minutos.comecar();
     Vigia.comecar();
     Avisos.iniciar();
     Pagamento.retomar();        // se fechou a app a meio de um pagamento

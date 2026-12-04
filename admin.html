@@ -8,7 +8,7 @@
 <title>Lingu.AI · Administração</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<!-- LINGUAI-ADMIN-VERSAO-1 -->
+<!-- LINGUAI-ADMIN-VERSAO-2 -->
 <style>
 :root{
   --navy:#002693; --azul:#0167EE; --verde:#13A815; --lima:#7CF43C; --vermelho:#CC092F; --amarelo:#FFCB00;
@@ -171,8 +171,10 @@ pre.json{background:#0B1440;color:#D6E2FF;border-radius:12px;padding:14px;font-s
     <nav class="abas" role="tablist">
       <button class="aba" role="tab" data-aba="resumo" aria-selected="true">Resumo</button>
       <button class="aba" role="tab" data-aba="utilizadores" aria-selected="false">Utilizadores</button>
+      <button class="aba" role="tab" data-aba="metricas" aria-selected="false">Métricas</button>
       <button class="aba" role="tab" data-aba="pagamentos" aria-selected="false">Pagamentos</button>
       <button class="aba" role="tab" data-aba="angola" aria-selected="false">Angola <span class="ponto esc" id="pontoAngola">0</span></button>
+      <button class="aba" role="tab" data-aba="cupoes" aria-selected="false">Cupões</button>
       <button class="aba" role="tab" data-aba="historico" aria-selected="false">Histórico</button>
       <button class="aba" role="tab" data-aba="definicoes" aria-selected="false">Definições</button>
     </nav>
@@ -223,7 +225,8 @@ const DIAS = {semanal:7, quinzenal:15, mensal:30};
 const ERROS = {
   credenciais:'Email ou palavra-passe errados.', sem_permissao:'Esta conta não é administradora.',
   sem_sessao:'A sessão terminou. Entra outra vez.', utilizador_nao_existe:'Não existe nenhuma conta com esse email.',
-  plano_invalido:'Escolhe um plano.', dias_invalidos:'Os dias têm de estar entre 1 e 3660.',
+  plano_invalido:'Escolhe um plano.', dias_invalidos:'Os dias têm de estar entre 1 e 3660.', codigo_curto:'O código tem de ter pelo menos 4 letras ou números.',
+  cupao_existe:'Já existe um cupão com esse código.', usos_invalidos:'O número de usos não é válido.', valor_invalido:'Valor inválido.',
   ja_activado:'Este pagamento já foi activado.', nao_te_podes_bloquear:'Não podes bloquear a tua própria conta.',
   erro_interno:'O servidor teve um problema. Tenta outra vez.', rede:'Sem ligação ao servidor. Verifica a internet.'
 };
@@ -290,13 +293,13 @@ function irPara(aba){
   const activa = document.querySelector(`.aba[data-aba="${aba}"]`);
   if(activa && activa.scrollIntoView) activa.scrollIntoView({block:'nearest', inline:'nearest'});
   try{ history.replaceState(null, '', '#' + aba); }catch(e){}
-  ({resumo, utilizadores, pagamentos, angola, historico, definicoes}[aba] || resumo)();
+  ({resumo, utilizadores, metricas, pagamentos, angola, cupoes, historico, definicoes}[aba] || resumo)();
 }
 function abrirPainel(){
   $('#vEntrar').classList.add('esc'); $('#vPainel').classList.remove('esc');
   $('#quemEmail').textContent = sessao?.email || '';
   const h = (location.hash || '').slice(1);
-  irPara(['resumo','utilizadores','pagamentos','angola','historico','definicoes'].includes(h) ? h : 'resumo');
+  irPara(['resumo','utilizadores','metricas','pagamentos','angola','cupoes','historico','definicoes'].includes(h) ? h : 'resumo');
 }
 const conteudo = () => $('#conteudo');
 const carregando = () => { conteudo().innerHTML = '<div class="vazio">A carregar…</div>'; };
@@ -661,12 +664,16 @@ async function verAviso(id){
 /* ══ HISTÓRICO ══ */
 let fonteH = 'registo', paginaH = 0;
 const ACCOES = {dar_acesso:'Deu acesso', retirar_acesso:'Retirou acesso', bloquear:'Bloqueou', desbloquear:'Desbloqueou',
-  confirmar_email:'Confirmou o email', nota:'Editou a nota', associar_angola:'Associou pagamento de Angola', ignorar_angola:'Ignorou aviso de Angola'};
+  confirmar_email:'Confirmou o email', nota:'Editou a nota', associar_angola:'Associou pagamento de Angola', ignorar_angola:'Ignorou aviso de Angola',
+  premio_convite:'Prémio de convite (automático)', criar_cupao:'Criou cupão', activar_cupao:'Activou cupão', desactivar_cupao:'Desactivou cupão', definir_config:'Mudou uma definição'};
 const accaoTxt = x => {
   let t = ACCOES[x.accao] || x.accao;
   const d = x.detalhe || {};
   if(x.accao === 'dar_acesso') t += ` · ${PLANO[d.plano] || d.plano} ${d.dias} dias`;
   if(x.accao === 'associar_angola') t += ` · ${PLANO[d.plano] || d.plano || ''}`;
+  if(x.accao === 'premio_convite') t += ` · +${d.dias} dias (convidou ${d.amigo || ''})`;
+  if(/cupao/.test(x.accao)) t += ` · ${d.codigo || ''}`;
+  if(x.accao === 'definir_config') t += ` · ${d.chave} = ${d.valor}`;
   return t;
 };
 async function historico(){
@@ -703,6 +710,107 @@ async function historico(){
   }catch(e){ alvo.innerHTML = `<div class="erro">${esc(msgErro(e))}</div>`; }
 }
 
+/* ══ MÉTRICAS ══ */
+const pct = (a, b) => b ? Math.round(a / b * 100) + '%' : '—';
+async function metricas(){
+  carregando();
+  try{
+    const m = await chamar('metricas');
+    const des = m.desistencia || [];
+    const maxD = Math.max(1, ...des.map(x => x.n));
+    const meses = {};
+    (m.receita_meses || []).forEach(x => { (meses[x.mes] = meses[x.mes] || {})[x.moeda] = x.total; });
+    const custoMes = (m.ia_30d || 0) * (m.custo_pedido_usd || 0);
+    conteudo().innerHTML = `
+      <div class="cab"><h2>Métricas</h2><button class="btn sec peq" id="bActM">Actualizar</button></div>
+      <h3 style="margin-top:0">Vendas</h3>
+      <div class="grelha">
+        ${kpi(m.pagantes, 'Já pagaram pelo menos uma vez')}
+        <div class="kpi"><div class="n">${pct(m.pagantes, m.confirmados)}</div><div class="t">Passam do teste grátis para pago (${m.pagantes} de ${m.confirmados})</div></div>
+        <div class="kpi"><div class="n">${pct(m.renovaram, m.pagantes)}</div><div class="t">Renovaram (pagaram 2 vezes ou mais)</div></div>
+        ${kpi(m.activos_pagos, 'Com plano pago activo agora')}
+        <div class="kpi${m.perdidos ? ' alerta' : ''}"><div class="n">${Number(m.perdidos || 0).toLocaleString('pt-PT')}</div><div class="t">Pagaram e não renovaram (há mais de 3 dias)</div></div>
+        <div class="kpi"><div class="n">${m.dias_ate_pagar ?? '—'}</div><div class="t">Dias em média até ao primeiro pagamento</div></div>
+      </div>
+      <div class="dois" style="margin-top:12px">
+        <div class="caixa">
+          <h3 style="margin-top:0">Quem nunca pagou: até que dia usou a app</h3>
+          ${des.length ? `<div class="barras">${des.map(x => `<div data-n="${x.dia >= 7 ? '7+ dias' : 'dia ' + x.dia}: ${x.n}" style="height:${Math.max(3, x.n / maxD * 100)}%;background:var(--vermelho)"></div>`).join('')}</div>
+            <div class="eixo">${des.map(x => `<span>${x.dia >= 7 ? '7+' : x.dia}</span>`).join('')}</div>
+            <p class="sub" style="margin:10px 0 0">Dia 0 = desistiu no próprio dia em que criou a conta.</p>`
+          : '<div class="vazio" style="padding:16px">Ainda não há dados suficientes.</div>'}
+        </div>
+        <div class="caixa">
+          <h3 style="margin-top:0">Receita por mês</h3>
+          ${Object.keys(meses).length ? Object.keys(meses).sort().reverse().map(mes => `
+            <div class="receita"><div class="nome">${esc(new Date(mes + '-01T12:00:00').toLocaleDateString('pt-PT', {month:'long', year:'numeric'}))}</div>
+            <div style="text-align:right">${Object.entries(meses[mes]).map(([mo, v]) => `<b style="display:block">${esc(dinheiro(v, mo))}</b>`).join('')}</div></div>`).join('')
+          : '<div class="vazio" style="padding:16px">Sem receita ainda.</div>'}
+        </div>
+      </div>
+      <h3>Inteligência artificial (últimos 30 dias)</h3>
+      <div class="grelha">
+        ${kpi(m.ia_30d, 'Pedidos à IA')}
+        ${kpi(m.ia_alunos_30d, 'Alunos que usaram a IA')}
+        <div class="kpi"><div class="n">$${custoMes.toFixed(2)}</div><div class="t">Custo estimado (a $${m.custo_pedido_usd} por pedido)</div></div>
+        <div class="kpi"><div class="n">$${m.ia_alunos_30d ? (custoMes / m.ia_alunos_30d).toFixed(2) : '0.00'}</div><div class="t">Custo médio por aluno</div></div>
+        ${kpi(m.minutos_30d, 'Minutos de prática')}
+      </div>
+      ${(m.ia_top || []).length ? `<div class="tabela" style="margin-top:12px"><table><thead><tr><th>Aluno</th><th>Plano</th><th>Pedidos</th><th>Custo</th></tr></thead>
+        <tbody>${m.ia_top.map(x => `<tr><td>${esc(x.email)}</td><td data-r="Plano">${esc(PLANO[x.plano] || x.plano || 'teste')}</td><td data-r="Pedidos" class="num">${x.pedidos}</td><td data-r="Custo" class="num">$${Number(x.custo_usd).toFixed(2)}</td></tr>`).join('')}</tbody></table></div>` : ''}
+      <h3>Crescimento</h3>
+      <div class="grelha">
+        ${kpi(m.convidados, 'Entraram por convite')}
+        ${kpi(m.convites_premiados, 'Convites premiados (o amigo pagou)')}
+        ${kpi(m.cupoes_usados, 'Cupões usados')}
+      </div>`;
+    $('#bActM').onclick = metricas;
+  }catch(e){ falhou(e); }
+}
+
+/* ══ CUPÕES ══ */
+async function cupoes(){
+  carregando();
+  try{
+    const r = await chamar('cupoes');
+    conteudo().innerHTML = `
+      <div class="cab"><h2>Cupões</h2><button class="btn verde peq" id="bNovoC">+ Criar cupão</button></div>
+      <div class="aviso-caixa" style="margin-bottom:12px">O aluno escreve o código na página de Planos da app e recebe os dias do plano na hora. Cada aluno só pode usar cada cupão uma vez.</div>
+      ${r.lista.length ? `<div class="tabela"><table><thead><tr><th>Código</th><th>Dá</th><th>Usos</th><th>Válido até</th><th>Estado</th><th></th></tr></thead>
+        <tbody>${r.lista.map(c => {
+          const exp = c.valido_ate && new Date(c.valido_ate) < new Date();
+          const esgot = c.usos >= c.usos_max;
+          const est = !c.activo ? '<span class="etq cinza">Desactivado</span>' : exp ? '<span class="etq aviso">Expirado</span>' : esgot ? '<span class="etq aviso">Esgotado</span>' : '<span class="etq ok">Activo</span>';
+          return `<tr><td><b style="font-family:ui-monospace,Menlo,monospace;font-size:15px">${esc(c.codigo)}</b>${c.nota ? `<div class="sub">${esc(c.nota)}</div>` : ''}</td>
+            <td data-r="Dá">${esc(PLANO[c.plano] || c.plano)} · ${c.dias} dias</td>
+            <td data-r="Usos" class="num">${c.usos} / ${c.usos_max}</td>
+            <td data-r="Válido até" class="num">${c.valido_ate ? esc(data(c.valido_ate, false)) : 'sem limite'}</td>
+            <td data-r="Estado">${est}</td>
+            <td><button class="btn sec peq" data-alt="${esc(c.codigo)}" data-on="${c.activo ? 'nao' : 'sim'}">${c.activo ? 'Desactivar' : 'Activar'}</button></td></tr>`;
+        }).join('')}</tbody></table></div>`
+      : '<div class="tabela"><div class="vazio">Ainda não criaste nenhum cupão.</div></div>'}`;
+    conteudo().querySelectorAll('[data-alt]').forEach(b => b.onclick = async () => {
+      try{ await chamar('alternar_cupao', {codigo: b.dataset.alt, activo: b.dataset.on}); aviso('Feito.'); cupoes(); }catch(e){ aviso(msgErro(e)); }
+    });
+    $('#bNovoC').onclick = () => {
+      const sugestao = 'LINGU' + Math.random().toString(36).slice(2, 6).toUpperCase();
+      confirmar({
+        titulo: 'Criar cupão', texto: 'Escolhe o código e o que ele dá.',
+        extra: `<label for="cCod">Código</label><input class="campo" id="cCod" value="${sugestao}" maxlength="30" style="text-transform:uppercase">
+          <div class="linha2"><div><label for="cPlano">Plano</label><select class="campo" id="cPlano">${['semanal','quinzenal','mensal'].map(p => `<option value="${p}">${PLANO[p]}</option>`).join('')}</select></div>
+          <div><label for="cDias">Dias</label><input class="campo" id="cDias" type="number" min="1" max="3660" value="7"></div></div>
+          <div class="linha2"><div><label for="cUsos">Quantas pessoas podem usar</label><input class="campo" id="cUsos" type="number" min="1" value="50"></div>
+          <div><label for="cAte">Válido até (opcional)</label><input class="campo" id="cAte" type="date"></div></div>
+          <label for="cNota">Nota (só para ti)</label><input class="campo" id="cNota" maxlength="200" placeholder="Ex.: promoção de Dezembro">`,
+        botao: 'Criar cupão',
+        montar: () => { $('#cPlano').onchange = e => { $('#cDias').value = DIAS[e.target.value]; }; },
+        fazer: () => chamar('criar_cupao', {codigo: $('#cCod').value, plano: $('#cPlano').value, dias: Number($('#cDias').value),
+          usos_max: Number($('#cUsos').value), valido_ate: $('#cAte').value, nota: $('#cNota').value}).then(() => { aviso('Cupão criado.'); cupoes(); })
+      });
+    };
+  }catch(e){ falhou(e); }
+}
+
 /* ══ DEFINIÇÕES ══ */
 async function definicoes(){
   carregando();
@@ -719,10 +827,31 @@ async function definicoes(){
         <div class="copiar"><input class="campo" readonly value="${esc(r.mozpayment)}" id="wM"><button class="btn peq" data-copiar="wM">Copiar</button></div>
         <p class="sub" style="margin:12px 0 0">Não partilhes estes endereços: a chave no fim é o que impede pagamentos falsos.</p>
       </div>
+      <h3>Convites e custos</h3>
+      <div class="caixa">
+        <div class="linha2">
+          <div><label for="dConv">Dias que ganha quem convida (quando o amigo paga)</label>
+            <div class="copiar"><input class="campo" id="dConv" type="number" min="1" max="60" value="${esc(r.convite_dias)}"><button class="btn peq" data-cfg="convite_dias" data-in="dConv">Guardar</button></div></div>
+          <div><label for="dCusto">Custo estimado de cada pedido à IA (USD)</label>
+            <div class="copiar"><input class="campo" id="dCusto" type="number" min="0" step="0.001" value="${esc(r.custo_ia_pedido_usd)}"><button class="btn peq" data-cfg="custo_ia_pedido_usd" data-in="dCusto">Guardar</button></div></div>
+        </div>
+      </div>
+      <h3>Automático (de 10 em 10 minutos)</h3>
+      <div class="caixa mini">
+        <div class="linha"><div>Recibo por email depois de cada pagamento</div><span class="etq ok">Ligado</span></div>
+        <div class="linha"><div>Email 2 dias antes do plano acabar, e no dia em que acaba</div><span class="etq ok">Ligado</span></div>
+        <div class="linha"><div>Prémio de convite quando o amigo paga</div><span class="etq ok">Ligado</span></div>
+        <div class="linha"><div>Alertas para ti por email (pagamentos e Angola por associar)</div><span class="etq ok">Ligado</span></div>
+        <div class="linha"><div>Lembrete diário de estudo às 18h (notificação)</div>${r.lembretes_push ? '<span class="etq ok">Ligado</span>' : '<span class="etq aviso">Falta a chave ONESIGNAL_REST_KEY</span>'}</div>
+      </div>
       <h3>Planos de Angola</h3>
       <div class="tabela"><table><thead><tr><th>Plano</th><th>Preço</th><th>Link do checkout</th></tr></thead>
         <tbody>${(r.planos_angola || []).sort((a,b) => DIAS[a.plano] - DIAS[b.plano]).map(p => `<tr><td><b>${esc(PLANO[p.plano] || p.plano)}</b></td>
           <td data-r="Preço" class="num">${esc(dinheiro(p.valor, 'AOA'))}</td><td data-r="Link" style="word-break:break-all"><a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.link)}</a></td></tr>`).join('')}</tbody></table></div>`;
+    conteudo().querySelectorAll('[data-cfg]').forEach(b => b.onclick = async () => {
+      try{ await chamar('definir_config', {chave: b.dataset.cfg, valor: document.getElementById(b.dataset.in).value}); aviso('Guardado.'); }
+      catch(e){ aviso(msgErro(e)); }
+    });
     conteudo().querySelectorAll('[data-copiar]').forEach(b => b.onclick = async () => {
       const i = document.getElementById(b.dataset.copiar);
       try{ await navigator.clipboard.writeText(i.value); }catch(e){ i.select(); document.execCommand('copy'); }
