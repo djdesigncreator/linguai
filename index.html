@@ -1,4 +1,4 @@
-<!-- LINGUAI-VERSAO-39 · cartão Visa/Mastercard pela nova documentação · live -->
+<!-- LINGUAI-VERSAO-40 · lembretes: registo com diagnóstico e reparação · live -->
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -344,6 +344,8 @@ body.em-login .pwa-barra,body.em-entrada .pwa-barra{bottom:16px;}
 .av-cartao.av-on{border-color:var(--teal);background:rgba(22,184,166,.06);}
 .av-t{font-family:'Yusei Magic',cursive;font-size:15.5px;margin-bottom:6px;}
 .av-d{font-size:13px;color:var(--texto-suave);line-height:1.55;}
+.av-erro{margin-top:12px;background:#FDECEA;border:1.5px solid #F3B5AE;border-radius:var(--r-sm);padding:10px 12px;font-size:12.5px;color:#8A2E24;line-height:1.5;}
+.av-erro small{display:block;margin-top:4px;color:#A0665E;word-break:break-word;}
 
 /* ── Login ────────────────────────────────────────────── */
 body.em-login .nav,body.em-login .topo{display:none;}
@@ -769,7 +771,7 @@ body.nav-tras .vista.on,.vista.g-tras{animation:gEsquerda .3s cubic-bezier(.2,.8
    │  Resend) estão nos segredos das Edge Functions.        │
    └────────────────────────────────────────────────────────┘ */
 // Aparece no fundo do ecrã de entrada, para se saber que versão está aberta
-const VERSAO_APP = '39';
+const VERSAO_APP = '40';
 
 const CFG = {
   // Projecto Supabase e chave pública (pode estar no código: é pública)
@@ -3273,7 +3275,7 @@ const Assistente = {
    AVISOS — lembretes no telemóvel (OneSignal)
    ══════════════════════════════════════════════════════════ */
 const Avisos = {
-  pronto:false,
+  pronto:false, erro:'', falhou:'',
 
   disponivel(){ return typeof Notification !== 'undefined' && !!CFG.onesignal; },
   concedida(){ return this.disponivel() && Notification.permission === 'granted'; },
@@ -3286,12 +3288,15 @@ const Avisos = {
   recusada(){ return this.disponivel() && Notification.permission === 'denied'; },
   porPerguntar(){ return this.disponivel() && Notification.permission === 'default'; },
 
+  refrescar(){ if(Estado.vista === 'inicio' || Estado.vista === 'perfil') Rota.ir(Estado.vista); },
+
   iniciar(){
     if(!this.disponivel() || window.OneSignalDeferred) return;
     window.OneSignalDeferred = [];
     const s = document.createElement('script');
     s.src = 'https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';
     s.defer = true;
+    s.onerror = () => { this.erro = 'Não consegui carregar o serviço de notificações (OneSignal). Verifica a internet.'; };
     document.head.appendChild(s);
 
     window.OneSignalDeferred.push(async OneSignal => {
@@ -3302,37 +3307,87 @@ const Avisos = {
           serviceWorkerParam: {scope: '/push/onesignal/'}
         });
         this.pronto = true;
+        this.erro = '';
+        // Quando o registo do aparelho termina (pode demorar uns segundos), o cartão actualiza-se
+        try{ OneSignal.User.PushSubscription.addEventListener('change', () => { this.falhou = ''; this.refrescar(); }); }catch(e){}
         await this.identificar();
-        // O cartão foi desenhado antes disto: refrescar se estiver à vista
-        if(Estado.vista === 'inicio' || Estado.vista === 'perfil') Rota.ir(Estado.vista);
-      }catch(e){ console.warn('[Lingu.AI] Avisos:', e.message); }
+        // Depois de "Reparar": tenta registar outra vez, sem pedir nada à pessoa
+        let reparar = false;
+        try{ reparar = localStorage.getItem('linguai:avisosReparar') === 'sim'; localStorage.removeItem('linguai:avisosReparar'); }catch(e){}
+        if(reparar && this.concedida()) await this.pedir();
+        this.refrescar();
+      }catch(e){
+        this.erro = String((e && e.message) || e || 'erro desconhecido');
+        console.warn('[Lingu.AI] Avisos:', this.erro);
+        this.refrescar();
+      }
     });
   },
 
   // Liga este telemóvel à conta, para o servidor saber a quem enviar
   async identificar(){
     const id = Estado.utilizador && Estado.utilizador.id;
-    if(!id || !window.OneSignal) return;
+    if(!id || !window.OneSignal || !this.pronto) return;
     try{ await window.OneSignal.login(String(id)); }catch(e){}
   },
 
   async pedir(){
-    if(!window.OneSignal) return false;
+    if(!window.OneSignal || !this.pronto) return false;
     try{ await window.OneSignal.Notifications.requestPermission(); }catch(e){}
     if(!this.concedida()) return false;
-    try{ await window.OneSignal.User.PushSubscription.optIn(); }catch(e){}
+    try{ await window.OneSignal.User.PushSubscription.optIn(); }catch(e){ this.erro = String((e && e.message) || e); }
     await this.identificar();
     return this.inscrito();
+  },
+
+  // Porque é que o registo não terminou? Em palavras simples, com o detalhe técnico ao lado
+  async diagnostico(){
+    const detalhe = [];
+    let simples = 'O teu telemóvel autorizou, mas o registo no serviço de notificações não terminou.';
+    if(this.erro){
+      detalhe.push(this.erro);
+      if(/can only be used on|only be used on/i.test(this.erro)){
+        simples = 'O serviço de notificações está configurado para outro endereço do site.';
+      }else if(/carregar/i.test(this.erro)){
+        simples = this.erro;
+      }
+    }
+    if(!this.pronto && !this.erro) detalhe.push('OneSignal ainda não arrancou');
+    try{
+      if(navigator.serviceWorker){
+        const reg = await navigator.serviceWorker.getRegistration('/push/onesignal/');
+        if(!reg) detalhe.push('sem service worker em /push/onesignal/');
+        else{
+          const sub = await reg.pushManager.getSubscription();
+          if(!sub) detalhe.push('o browser não criou a subscrição push');
+        }
+      }else detalhe.push('este browser não tem service workers');
+    }catch(e){ detalhe.push(String(e.message || e)); }
+    return {simples, detalhe: detalhe.join(' · ')};
+  },
+
+  // Limpa registos antigos (por exemplo, do tempo do Bubble) e recomeça
+  async reparar(){
+    try{
+      const regs = navigator.serviceWorker ? await navigator.serviceWorker.getRegistrations() : [];
+      for(const r of regs){
+        try{ const sub = await r.pushManager.getSubscription(); if(sub) await sub.unsubscribe(); }catch(e){}
+        if(r.scope.indexOf('/push/') > -1){ try{ await r.unregister(); }catch(e){} }
+      }
+    }catch(e){}
+    try{ localStorage.setItem('linguai:avisosReparar', 'sim'); }catch(e){}
+    location.reload();
   },
 
   // Cartão do Perfil
   cartao(){
     if(!this.disponivel()) return '';
     if(this.concedida() && !this.inscrito()){
-      return `<div class="cartao av-cartao">
+      return `<div class="cartao av-cartao" id="avCartao">
         <div class="av-t">🔔 Quase lá</div>
         <p class="av-d">Autorizaste as notificações, mas o registo ainda não terminou.</p>
-        <button class="btn" id="avLigar" style="margin-top:14px;">Terminar registo</button>
+        ${this.falhou ? `<div class="av-erro">${this.falhou}</div>` : ''}
+        <button class="btn" id="avLigar" style="margin-top:14px;">${this.falhou ? 'Reparar e tentar outra vez' : 'Terminar registo'}</button>
       </div>`;
     }
     if(this.concedida()){
@@ -3358,11 +3413,20 @@ const Avisos = {
     const b = document.getElementById('avLigar');
     if(!b) return;
     b.onclick = async () => {
+      // Já falhou uma vez: limpa os registos antigos e recomeça
+      if(this.falhou){ b.disabled = true; b.textContent = 'A reparar…'; return this.reparar(); }
       b.disabled = true;
+      b.textContent = 'A registar…';
       await this.pedir();
-      // O registo fecha um instante depois: esperar por ele, até 6 segundos
-      for(let i = 0; i < 12 && !this.inscrito(); i++){
+      // O registo fecha um instante depois: esperar por ele, até 10 segundos
+      for(let i = 0; i < 20 && !this.inscrito(); i++){
         await new Promise(r => setTimeout(r, 500));
+      }
+      if(this.concedida() && !this.inscrito()){
+        const d = await this.diagnostico();
+        const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+        this.falhou = esc(d.simples) + (d.detalhe ? `<small>${esc(d.detalhe)}</small>` : '');
+        console.warn('[Lingu.AI] Avisos não registados:', d.simples, '|', d.detalhe);
       }
       Rota.ir(Estado.vista === 'perfil' ? 'perfil' : 'inicio');
     };
