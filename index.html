@@ -1,4 +1,4 @@
-<!-- LINGUAI-VERSAO-36 · checkout preso no ecrã do método · live -->
+<!-- LINGUAI-VERSAO-38 · checkout de Angola dentro da app · live -->
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -561,6 +561,29 @@ body.em-login #ecra{padding-top:34px;padding-bottom:40px;}
 .pg-janela .pg-carregando{inset:0;height:auto;}
 button.pg-fora{background:none;border:0;width:100%;font-family:inherit;cursor:pointer;}
 .pg-fora{display:block;text-align:center;font-size:13px;font-weight:600;color:var(--teal);text-decoration:underline;padding:12px 8px 2px;}
+.pg-paises{display:flex;gap:6px;background:var(--branco);border:1.5px solid var(--linha);border-radius:999px;padding:4px;margin-bottom:14px;}
+.pg-pais{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;border:0;background:none;border-radius:999px;padding:9px 8px;font-family:inherit;font-weight:600;font-size:13.5px;color:var(--texto-suave);}
+.pg-pais svg{flex:0 0 auto;border-radius:50%;}
+.pg-pais.on{background:var(--indigo);color:#fff;}
+.pg-ao{background:var(--branco);border:1.5px solid var(--linha);border-radius:var(--r-md);padding:14px;}
+.pg-ao p{margin:10px 0 0;font-size:13px;color:var(--texto-suave);line-height:1.5;}
+.pg-ao-metodos{display:flex;flex-wrap:wrap;gap:6px;}
+.pg-ao-metodos span{font-size:12.5px;font-weight:700;background:#FFF4CC;color:#5C4500;border-radius:999px;padding:5px 11px;}
+.pg-ao-email{margin-top:12px;background:rgba(22,184,166,.08);border:1.5px solid rgba(22,184,166,.35);border-radius:var(--r-md);padding:12px 14px;}
+.pg-ao-email-t{font-size:12.5px;font-weight:700;color:var(--texto);}
+.pg-ao-email-v{font-size:15px;font-weight:700;color:var(--indigo);margin-top:5px;word-break:break-all;user-select:all;-webkit-user-select:all;}
+.pg-ao-email-s{font-size:12px;color:var(--texto-suave);margin-top:5px;line-height:1.45;}
+/* Checkout de Angola dentro da app: a folha ocupa quase o ecrã, só o iframe desliza */
+.folha-ao{height:94vh;height:94dvh;max-height:none;display:flex;flex-direction:column;overflow:hidden;padding-bottom:calc(12px + env(safe-area-inset-bottom));}
+.folha-ao .folha-topo{margin-bottom:10px;flex:0 0 auto;}
+.pg-ao-barra{flex:0 0 auto;font-size:12.5px;line-height:1.45;color:var(--texto);background:rgba(22,184,166,.08);border:1.5px solid rgba(22,184,166,.35);border-radius:var(--r-sm);padding:8px 12px;margin-bottom:10px;word-break:break-all;}
+.pg-ao-barra b{color:var(--indigo);}
+.pg-ao-quadro{position:relative;flex:1 1 auto;min-height:0;border-radius:var(--r-md);overflow:hidden;background:var(--branco);border:1.5px solid var(--linha);}
+.pg-ao-quadro iframe{display:block;width:100%;height:100%;border:0;opacity:0;transition:opacity .4s;background:var(--branco);}
+.folha-ao .pg-nota,.folha-ao .pg-fora{flex:0 0 auto;}
+.pg-espera{text-align:center;padding:18px 6px 16px;}
+.pg-espera-t{font-family:'Yusei Magic',cursive;font-size:18px;margin:12px 0 6px;}
+.pg-espera p{font-size:13px;color:var(--texto-suave);line-height:1.55;margin:0;}
 .pg-dica{font-size:12px;line-height:1.45;color:var(--texto-suave);margin-top:6px;min-height:16px;}
 .pg-dica-ok{color:var(--teal);font-weight:600;}
 .metodo-alvo{border-color:var(--teal);box-shadow:0 0 0 3px rgba(22,184,166,.12);}
@@ -746,13 +769,14 @@ body.nav-tras .vista.on,.vista.g-tras{animation:gEsquerda .3s cubic-bezier(.2,.8
    │  Resend) estão nos segredos das Edge Functions.        │
    └────────────────────────────────────────────────────────┘ */
 // Aparece no fundo do ecrã de entrada, para se saber que versão está aberta
-const VERSAO_APP = '36';
+const VERSAO_APP = '38';
 
 const CFG = {
   // Projecto Supabase e chave pública (pode estar no código: é pública)
   supabase: 'https://ucykztlvxlfojgxajfet.supabase.co',
   chave:    'sb_publishable_oX1qRirEF0KiUp0uf8hTHA_ZB35TML6',
   funcao:   'linguai-api',
+  angola:   'linguai-angola',   // pagamentos de Angola (Kikolo)
 
   // Bunny.net — endereço da Pull Zone, sem barra no fim.
   // Vazio = as imagens são lidas da pasta ao lado da app (GitHub).
@@ -1267,12 +1291,12 @@ const Rede = {
   // Eventos que não precisam de sessão
   PUBLICOS:['criar_conta','entrar','confirmar_codigo','reenviar_codigo','recuperar_senha','nova_senha','renovar'],
 
-  async pedir(evento, dados){
+  async pedir(evento, dados, funcao){
     const cabecalhos = {'Content-Type':'application/json', 'apikey':CFG.chave};
     const t = this.token();
     if(t && this.PUBLICOS.indexOf(evento) < 0) cabecalhos['Authorization'] = 'Bearer ' + t;
 
-    const r = await fetch(API.wf(), {
+    const r = await fetch(funcao ? `${CFG.supabase}/functions/v1/${funcao}` : API.wf(), {
       method:'POST', headers:cabecalhos,
       body:JSON.stringify({evento, dados:dados || {}})
     });
@@ -1302,6 +1326,16 @@ const Rede = {
       .catch(() => false)
       .finally(() => { this.aRenovar = null; });
     return this.aRenovar;
+  },
+
+  // Pagamentos de Angola: outra função do servidor, a mesma sessão
+  angola(evento, dados){
+    return this.pedir(evento, dados, CFG.angola)
+      .catch(async e => {
+        if(e.estado === 401 && await this.renovar()) return this.pedir(evento, dados, CFG.angola);
+        throw e;
+      })
+      .then(d => d.response || {});
   },
 
   // Chama o servidor (as chaves da IA e dos pagamentos ficam lá)
@@ -2626,10 +2660,12 @@ const Pagamento = {
 
   /* ── Ecrã 1: o número vem primeiro, só depois a escolha ── */
   pedirDados(){
+    if(this.pais() === 'AO') return this.angola();
     const nome = (Estado.utilizador && Estado.utilizador.nome) || '';
     this.folha(
       this.topo(this.plano.nome, this.plano.preco + ' · ' + this.plano.periodo, false) +
-      `<div class="pg-nota-pais">Para M-Pesa ou e-Mola precisas de um número moçambicano. Se estás noutro país, paga com cartão.</div>
+      this.seletorPais() +
+      `<div class="pg-nota-pais">Para M-Pesa ou e-Mola precisas de um número moçambicano. Noutro país, paga com cartão.</div>
 
        <label class="rotulo">O teu número</label>
        <input id="pgNumero" class="campo" type="tel" inputmode="numeric" maxlength="9" placeholder="84XXXXXXX">
@@ -2654,6 +2690,7 @@ const Pagamento = {
        </div>`);
 
     this.ligarTopo();
+    this.ligarPais();
 
     /* À medida que escreve, dizemos-lhe qual a operadora */
     const campo = document.getElementById('pgNumero');
@@ -2684,6 +2721,138 @@ const Pagamento = {
         else this.cobrarDireto(m, dados, b);
       };
     });
+  },
+
+  /* ── País: Moçambique (M-Pesa, e-Mola, cartão) ou Angola (Kikolo) ── */
+  pais(){
+    let p = '';
+    try{ p = localStorage.getItem('linguai:pais') || ''; }catch(e){}
+    if(p === 'AO' || p === 'MZ') return p;
+    try{ if(Intl.DateTimeFormat().resolvedOptions().timeZone === 'Africa/Luanda') return 'AO'; }catch(e){}
+    return 'MZ';
+  },
+  seletorPais(){
+    const p = this.pais();
+    const op = (id, bandeira, nome) => `<button type="button" class="pg-pais${p === id ? ' on' : ''}" data-pais="${id}" aria-pressed="${p === id}">${bandeira}<span>${nome}</span></button>`;
+    return `<div class="pg-paises" role="group" aria-label="País">
+      ${op('MZ', '<svg width="18" height="18" viewBox="0 0 64 64" aria-hidden="true"><clipPath id="pgMz"><circle cx="32" cy="32" r="30"/></clipPath><g clip-path="url(#pgMz)"><rect width="64" height="21" fill="#009A44"/><rect y="21" width="64" height="22" fill="#000"/><rect y="21" width="64" height="2.5" fill="#fff"/><rect y="40.5" width="64" height="2.5" fill="#fff"/><rect y="43" width="64" height="21" fill="#FCE100"/><path d="M0 0L30 32L0 64Z" fill="#D21034"/></g></svg>', 'Moçambique')}
+      ${op('AO', '<svg width="18" height="18" viewBox="0 0 64 64" aria-hidden="true"><clipPath id="pgAo"><circle cx="32" cy="32" r="30"/></clipPath><g clip-path="url(#pgAo)"><rect width="64" height="32" fill="#CC092F"/><rect y="32" width="64" height="32" fill="#000"/><circle cx="33" cy="32" r="10" fill="none" stroke="#FFCB00" stroke-width="3.5"/></g></svg>', 'Angola')}
+    </div>`;
+  },
+  ligarPais(){
+    this.fundo.querySelectorAll('[data-pais]').forEach(b => b.onclick = () => {
+      try{ localStorage.setItem('linguai:pais', b.dataset.pais); }catch(e){}
+      this.pedirDados();
+    });
+  },
+
+  /* ── Angola: links da Kikolo, um por plano ──
+     A app regista a intenção no servidor (para o webhook saber de quem é o
+     pagamento) e abre a página da Kikolo noutro separador. Esta janela fica
+     à espera e fecha sozinha quando o plano activar. */
+  precosAO: {semanal:2150, quinzenal:5601, mensal:10773},
+  kz(v){ return Number(v || 0).toLocaleString('pt-PT', {useGrouping:'always', maximumFractionDigits:0}) + ' Kz'; },
+
+  angola(){
+    const email = (Estado.utilizador && Estado.utilizador.email) || '';
+    const valor = this.precosAO[this.plano.id];
+    this.folha(
+      this.topo(this.plano.nome, this.kz(valor) + ' · ' + this.plano.periodo, false) +
+      this.seletorPais() +
+      `<div class="pg-ao">
+         <div class="pg-ao-metodos"><span>Multicaixa Express</span><span>Pagamento por Referência</span></div>
+         <p>Pagas aqui mesmo, na página segura da <b>Kikolo Online</b>.</p>
+       </div>
+       <div class="pg-ao-email">
+         <div class="pg-ao-email-t">Importante: na página de pagamento escreve este email</div>
+         <div class="pg-ao-email-v" id="pgAoEmail">${email.replace(/[<>&"]/g, '')}</div>
+         <div class="pg-ao-email-s">É assim que o teu plano activa sozinho, logo a seguir ao pagamento.</div>
+       </div>
+       <div id="pgErro" class="pg-erro" style="display:none;"></div>
+       <button class="btn" id="pgAoPagar" style="margin-top:16px;">Pagar ${this.kz(valor)}</button>`);
+    this.ligarTopo();
+    this.ligarPais();
+
+    // Preços actualizados do servidor (sem esperar por eles para mostrar o ecrã)
+    Rede.angola('planos_angola', {}).then(r => {
+      (r.planos || []).forEach(x => { this.precosAO[x.plano] = Number(x.valor); });
+      const b = document.getElementById('pgAoPagar');
+      if(b && this.pais() === 'AO') b.textContent = 'Pagar ' + this.kz(this.precosAO[this.plano.id]);
+    }).catch(() => {});
+
+    document.getElementById('pgAoPagar').onclick = async () => {
+      const b = document.getElementById('pgAoPagar');
+      const erro = document.getElementById('pgErro');
+      erro.style.display = 'none';
+      b.disabled = true; b.textContent = 'A preparar…';
+      try{
+        const r = await Rede.angola('pagar_angola', {plano: this.plano.id});
+        if(r.cod !== 200 || !r.url) throw new Error(r.detalhe || 'Não consegui preparar o pagamento.');
+        this.codigo = r.codigo;
+        try{ localStorage.setItem('linguai:checkout', JSON.stringify({codigo:r.codigo, plano:this.plano.id, em:Date.now(), via:'angola'})); }catch(e){}
+        this.esperarAngola(r.url, r.email || email);
+      }catch(e){
+        const m = e.estado === 403 ? 'Confirma primeiro o teu email para poderes pagar.' : (e.message && !/^\d{3}/.test(e.message) ? e.message : 'Não consegui ligar ao servidor. Tenta outra vez.');
+        erro.textContent = m; erro.style.display = 'block';
+        b.disabled = false; b.textContent = 'Pagar ' + this.kz(this.precosAO[this.plano.id]);
+      }
+    };
+  },
+
+  /* O checkout da Kikolo dentro da app (iframe). A janela ocupa quase o ecrã
+     todo; só a página da Kikolo desliza. Se a Kikolo não deixar mostrar a
+     página aqui, há sempre o link para a abrir noutro separador. */
+  esperarAngola(url, email){
+    const seguro = String(url).replace(/"/g, '&quot;');
+    const mail = String(email || '').replace(/[<>&"]/g, '');
+    this.folha(
+      this.topo('Angola · ' + this.plano.nome, this.kz(this.precosAO[this.plano.id]), true) +
+      `<div class="pg-ao-barra">Usa este email no pagamento: <b>${mail}</b></div>
+       <div class="pg-ao-quadro">
+         <div class="pg-carregando" id="pgCarregando">
+           <span class="pontos"><i></i><i></i><i></i></span>
+           <span>A abrir a página de pagamento…</span>
+         </div>
+         <iframe id="pgFrame" src="${seguro}" title="Pagamento Kikolo" allow="payment; clipboard-write" loading="eager"></iframe>
+       </div>
+       <div class="pg-nota" id="pgAoNota" style="padding-top:10px;">Quando o pagamento entrar, esta janela fecha sozinha.</div>
+       <a class="pg-fora" id="pgFora" href="${seguro}" target="_blank" rel="noopener">A página não aparece? Abrir o pagamento noutro separador</a>`);
+    const f = this.fundo.querySelector('.folha');
+    if(f) f.classList.add('folha-ao');
+    this.ligarTopo(() => { this.pararVigia(); this.pedirDados(); });
+
+    const frame = document.getElementById('pgFrame');
+    const revelar = () => { const a = document.getElementById('pgCarregando'); if(a){ a.remove(); frame.style.opacity = '1'; } };
+    frame.onload = revelar;
+    setTimeout(revelar, 6000);
+    document.getElementById('pgFora').onclick = () => {
+      const n = document.getElementById('pgAoNota');
+      if(n) n.innerHTML = 'Conclui o pagamento no outro separador e volta aqui.<br>Esta janela fecha sozinha quando o pagamento entrar.';
+    };
+    this.vigiarAngola();
+  },
+
+  vigiarAngola(){
+    this.pararVigia();
+    const inicio = Date.now();
+    const antes = new Date((Estado.utilizador && Estado.utilizador.expira) || 0).getTime() || 0;
+    this.vigia = setInterval(async () => {
+      if(document.hidden) return;                                  // volta a perguntar quando a pessoa regressar
+      if(Date.now() - inicio > 20*60*1000){
+        this.pararVigia();
+        const n = document.getElementById('pgAoNota');
+        if(n) n.innerHTML = 'Ainda não recebemos a confirmação. Se pagaste por Referência, o plano activa assim que o pagamento entrar: podes fechar esta janela.';
+        return;
+      }
+      try{
+        const r = await Rede.angola('estado', {codigo: this.codigo || ''});
+        const depois = new Date(r.expira || 0).getTime() || 0;
+        if(r.estado === 'completed' || (r.plano && depois > antes + 60*60*1000)){
+          this.pararVigia();
+          this.sucesso('');
+        }
+      }catch(e){}
+    }, 4000);
   },
 
   /* Lê e valida o número e o nome. Devolve null se algo faltar. */
