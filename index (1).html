@@ -1,4 +1,4 @@
-<!-- LINGUAI-VERSAO-33 · Supabase + Bunny + gestos nativos · live -->
+<!-- LINGUAI-VERSAO-42 · contas com número de telemóvel (SMS) · live -->
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -344,6 +344,45 @@ body.em-login .pwa-barra,body.em-entrada .pwa-barra{bottom:16px;}
 .av-cartao.av-on{border-color:var(--teal);background:rgba(22,184,166,.06);}
 .av-t{font-family:'Yusei Magic',cursive;font-size:15.5px;margin-bottom:6px;}
 .av-d{font-size:13px;color:var(--texto-suave);line-height:1.55;}
+/* Convites, cupões, progresso, certificado */
+.lg-via{display:flex;gap:6px;background:var(--branco);border:1.5px solid var(--linha);border-radius:999px;padding:4px;margin-bottom:16px;}
+.lg-via button{flex:1;border:0;background:none;border-radius:999px;padding:10px 8px;font-family:inherit;font-weight:600;font-size:14px;color:var(--texto-suave);}
+.lg-via button.on{background:var(--indigo);color:#fff;}
+.tel-linha{display:flex;gap:8px;}
+.tel-pais{flex:0 0 128px;width:128px!important;padding-left:10px;padding-right:4px;font-size:15px;}
+.tel-num{flex:1 1 auto;min-width:0;width:auto!important;}
+.cv-cartao{border-color:#BFE9E2;background:linear-gradient(180deg,#F1FBF9,#FFFFFF);}
+.cv-t,.cp-t,.ct-t{font-family:'Yusei Magic',cursive;font-size:15.5px;margin-bottom:6px;}
+.cv-d,.ct-d{font-size:13px;color:var(--texto-suave);line-height:1.55;}
+.cv-codigo{display:flex;align-items:center;justify-content:space-between;margin:12px 0;padding:10px 14px;border:1.5px dashed var(--teal);border-radius:var(--r-sm);background:#fff;}
+.cv-codigo span{font-size:12px;color:var(--texto-suave);}
+.cv-codigo b{font-size:20px;letter-spacing:3px;color:var(--indigo);}
+.cv-botoes{display:flex;gap:8px;}
+.cv-botoes .btn{flex:1;padding:12px 8px;font-size:13.5px;text-decoration:none;}
+.cv-wa{background:#1FAF55!important;}
+.cv-conta{font-size:12px;color:var(--teal);font-weight:600;margin-top:10px;text-align:center;}
+.cp-linha{display:flex;gap:8px;margin-top:8px;}
+.cp-linha .campo{flex:1;text-transform:uppercase;letter-spacing:1px;}
+.cp-linha .btn{width:auto;padding:0 18px;}
+.cp-msg{font-size:12.5px;margin-top:8px;min-height:16px;color:var(--texto-suave);line-height:1.5;}
+.cp-ok{color:var(--teal);font-weight:600;}
+.cp-erro{color:#B4342A;font-weight:600;}
+.ct-cartao{border-color:#F0C88A;background:linear-gradient(180deg,#FFF7EC,#FFFFFF);}
+.pg-prog .prog-nums{display:flex;gap:8px;text-align:center;margin-bottom:14px;}
+.pg-prog .prog-nums div{flex:1;}
+.pg-prog .prog-nums b{display:block;font-family:'Yusei Magic',cursive;font-size:22px;color:var(--indigo);}
+.pg-prog .prog-nums span{font-size:11px;color:var(--texto-suave);}
+.prog-t{font-size:12px;font-weight:700;color:var(--texto-suave);margin-bottom:6px;}
+.prog-barras{display:flex;align-items:flex-end;gap:4px;height:70px;}
+.prog-barras div{flex:1;background:var(--coral);border-radius:4px 4px 0 0;}
+.prog-eixo{display:flex;justify-content:space-between;font-size:10.5px;color:var(--texto-suave);margin-top:4px;}
+.prog-vazio{font-size:12.5px;color:var(--texto-suave);margin-top:14px;line-height:1.5;}
+.pl-paises{display:flex;gap:6px;background:var(--branco);border:1.5px solid var(--linha);border-radius:999px;padding:4px;margin-bottom:14px;}
+.pl-paises button{flex:1;border:0;background:none;border-radius:999px;padding:9px 8px;font-family:inherit;font-weight:600;font-size:13.5px;color:var(--texto-suave);}
+.pl-paises button.on{background:var(--indigo);color:#fff;}
+.toast-lg{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--indigo);color:#fff;padding:11px 18px;border-radius:12px;font-size:13.5px;font-weight:600;z-index:200;box-shadow:0 8px 24px rgba(0,0,0,.2);max-width:calc(100% - 32px);text-align:center;}
+.av-erro{margin-top:12px;background:#FDECEA;border:1.5px solid #F3B5AE;border-radius:var(--r-sm);padding:10px 12px;font-size:12.5px;color:#8A2E24;line-height:1.5;}
+.av-erro small{display:block;margin-top:4px;color:#A0665E;word-break:break-word;}
 
 /* ── Login ────────────────────────────────────────────── */
 body.em-login .nav,body.em-login .topo{display:none;}
@@ -552,7 +591,38 @@ body.em-login #ecra{padding-top:34px;padding-bottom:40px;}
 .pg-moeda{font-size:12.5px;color:var(--texto-suave);line-height:1.5;margin-bottom:20px;padding:11px 13px;background:var(--branco);border:1.5px solid var(--linha);border-radius:var(--r-sm);}
 .pg-nota{text-align:center;font-size:12.5px;color:var(--texto-suave);padding:14px 10px 2px;line-height:1.5;}
 .pg-quadro{opacity:0;}
-.pg-quadro-mb{display:block;margin:0 auto;}
+.pg-quadro-mb{display:block;margin:0 auto;max-height:none;overflow:hidden;}
+/* Checkout: um só scroll (o da folha). O topo com ← e ✕ fica sempre à vista */
+.folha{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;}
+/* Checkout recortado: uma janela fixa, sem scroll, só com o método e o botão */
+.pg-janela{margin:0 auto;overflow:hidden;min-height:0;border-radius:var(--r-md);background:var(--branco);}
+.pg-janela .pg-quadro{display:block;margin:0;max-height:none;border-radius:0;transform-origin:0 0;}
+.pg-janela .pg-carregando{inset:0;height:auto;}
+button.pg-fora{background:none;border:0;width:100%;font-family:inherit;cursor:pointer;}
+.pg-fora{display:block;text-align:center;font-size:13px;font-weight:600;color:var(--teal);text-decoration:underline;padding:12px 8px 2px;}
+.pg-paises{display:flex;gap:6px;background:var(--branco);border:1.5px solid var(--linha);border-radius:999px;padding:4px;margin-bottom:14px;}
+.pg-pais{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;border:0;background:none;border-radius:999px;padding:9px 8px;font-family:inherit;font-weight:600;font-size:13.5px;color:var(--texto-suave);}
+.pg-pais svg{flex:0 0 auto;border-radius:50%;}
+.pg-pais.on{background:var(--indigo);color:#fff;}
+.pg-ao{background:var(--branco);border:1.5px solid var(--linha);border-radius:var(--r-md);padding:14px;}
+.pg-ao p{margin:10px 0 0;font-size:13px;color:var(--texto-suave);line-height:1.5;}
+.pg-ao-metodos{display:flex;flex-wrap:wrap;gap:6px;}
+.pg-ao-metodos span{font-size:12.5px;font-weight:700;background:#FFF4CC;color:#5C4500;border-radius:999px;padding:5px 11px;}
+.pg-ao-email{margin-top:12px;background:rgba(22,184,166,.08);border:1.5px solid rgba(22,184,166,.35);border-radius:var(--r-md);padding:12px 14px;}
+.pg-ao-email-t{font-size:12.5px;font-weight:700;color:var(--texto);}
+.pg-ao-email-v{font-size:15px;font-weight:700;color:var(--indigo);margin-top:5px;word-break:break-all;user-select:all;-webkit-user-select:all;}
+.pg-ao-email-s{font-size:12px;color:var(--texto-suave);margin-top:5px;line-height:1.45;}
+/* Checkout de Angola dentro da app: a folha ocupa quase o ecrã, só o iframe desliza */
+.folha-ao{height:94vh;height:94dvh;max-height:none;display:flex;flex-direction:column;overflow:hidden;padding-bottom:calc(12px + env(safe-area-inset-bottom));}
+.folha-ao .folha-topo{margin-bottom:10px;flex:0 0 auto;}
+.pg-ao-barra{flex:0 0 auto;font-size:12.5px;line-height:1.45;color:var(--texto);background:rgba(22,184,166,.08);border:1.5px solid rgba(22,184,166,.35);border-radius:var(--r-sm);padding:8px 12px;margin-bottom:10px;word-break:break-all;}
+.pg-ao-barra b{color:var(--indigo);}
+.pg-ao-quadro{position:relative;flex:1 1 auto;min-height:0;border-radius:var(--r-md);overflow:hidden;background:var(--branco);border:1.5px solid var(--linha);}
+.pg-ao-quadro iframe{display:block;width:100%;height:100%;border:0;opacity:0;transition:opacity .4s;background:var(--branco);}
+.folha-ao .pg-nota,.folha-ao .pg-fora{flex:0 0 auto;}
+.pg-espera{text-align:center;padding:18px 6px 16px;}
+.pg-espera-t{font-family:'Yusei Magic',cursive;font-size:18px;margin:12px 0 6px;}
+.pg-espera p{font-size:13px;color:var(--texto-suave);line-height:1.55;margin:0;}
 .pg-dica{font-size:12px;line-height:1.45;color:var(--texto-suave);margin-top:6px;min-height:16px;}
 .pg-dica-ok{color:var(--teal);font-weight:600;}
 .metodo-alvo{border-color:var(--teal);box-shadow:0 0 0 3px rgba(22,184,166,.12);}
@@ -737,11 +807,17 @@ body.nav-tras .vista.on,.vista.g-tras{animation:gEsquerda .3s cubic-bezier(.2,.8
    │  As chaves secretas (OpenAI, MozPayment, Bunny,        │
    │  Resend) estão nos segredos das Edge Functions.        │
    └────────────────────────────────────────────────────────┘ */
+// Aparece no fundo do ecrã de entrada, para se saber que versão está aberta
+const VERSAO_APP = '42';
+
 const CFG = {
   // Projecto Supabase e chave pública (pode estar no código: é pública)
   supabase: 'https://ucykztlvxlfojgxajfet.supabase.co',
   chave:    'sb_publishable_oX1qRirEF0KiUp0uf8hTHA_ZB35TML6',
   funcao:   'linguai-api',
+  angola:   'linguai-angola',   // pagamentos de Angola (Kikolo)
+  cartao:   'linguai-cartao',   // Visa / Mastercard (MozPayment /bankpayment)
+  sms:      'linguai-sms',      // contas com número de telemóvel
 
   // Bunny.net — endereço da Pull Zone, sem barra no fim.
   // Vazio = as imagens são lidas da pasta ao lado da app (GitHub).
@@ -1256,12 +1332,12 @@ const Rede = {
   // Eventos que não precisam de sessão
   PUBLICOS:['criar_conta','entrar','confirmar_codigo','reenviar_codigo','recuperar_senha','nova_senha','renovar'],
 
-  async pedir(evento, dados){
+  async pedir(evento, dados, funcao){
     const cabecalhos = {'Content-Type':'application/json', 'apikey':CFG.chave};
     const t = this.token();
     if(t && this.PUBLICOS.indexOf(evento) < 0) cabecalhos['Authorization'] = 'Bearer ' + t;
 
-    const r = await fetch(API.wf(), {
+    const r = await fetch(funcao ? `${CFG.supabase}/functions/v1/${funcao}` : API.wf(), {
       method:'POST', headers:cabecalhos,
       body:JSON.stringify({evento, dados:dados || {}})
     });
@@ -1292,6 +1368,17 @@ const Rede = {
       .finally(() => { this.aRenovar = null; });
     return this.aRenovar;
   },
+
+  // Outras funções do servidor (Angola, cartão), com a mesma sessão
+  noutra(funcao, evento, dados){
+    return this.pedir(evento, dados, funcao)
+      .catch(async e => {
+        if(e.estado === 401 && await this.renovar()) return this.pedir(evento, dados, funcao);
+        throw e;
+      })
+      .then(d => d.response || {});
+  },
+  angola(evento, dados){ return this.noutra(CFG.angola, evento, dados); },
 
   // Chama o servidor (as chaves da IA e dos pagamentos ficam lá)
   correr(evento, dados){
@@ -1508,6 +1595,12 @@ const Ecras = {
       <div class="seccao-titulo">Conquistas</div>
       ${Jogo.painelConquistas()}
 
+      ${Certificado.cartao()}
+      <div id="conviteCartao"></div>
+
+      <div class="seccao-titulo">O teu progresso</div>
+      <div id="progressoPerfil"><div class="cartao" style="text-align:center;color:var(--texto-suave);font-size:13px;">A carregar…</div></div>
+
       <div class="seccao-titulo">Atividade</div>
       <div class="cartao" style="display:flex;text-align:center;gap:8px;">
         <div style="flex:1;"><div style="font-family:'Yusei Magic',cursive;font-size:23px;color:var(--coral);">${u.licoes ?? 0}</div><div style="font-size:11.5px;color:var(--texto-suave);margin-top:3px;">${t('licoes')}</div></div>
@@ -1516,6 +1609,9 @@ const Ecras = {
       </div>`;
 
     Avisos.ligarCartao();
+    Certificado.ligar();
+    Convites.pintar('conviteCartao');
+    Progresso.pintar('progressoPerfil');
 
     const bh = document.getElementById('perfHist');
     if(bh) bh.onclick = () => Historico.ver();
@@ -2491,6 +2587,7 @@ const Planos = {
     const usados = Number(u.minutos_usados || 0);
     const restam = Math.max(0, MINUTOS_GRATIS - usados);
     const bloqueado = !atual && restam <= 0;
+    const ao = Pagamento.pais() === 'AO';
 
     document.getElementById('planosConteudo').innerHTML = `
       ${(() => {
@@ -2521,14 +2618,20 @@ const Planos = {
       <p style="color:var(--texto-suave);font-size:14px;line-height:1.6;margin-bottom:8px;">
         Assina de qualquer parte do mundo. Estuda onde estiveres, a qualquer hora.
       </p>
-      <p class="pg-moeda">Os preços são em meticais (MZN). Se pagares com cartão estrangeiro, o teu banco converte ao câmbio do dia.</p>
+      <div class="pl-paises" role="group" aria-label="País">
+        <button type="button" data-plpais="MZ" class="${ao ? '' : 'on'}" aria-pressed="${!ao}">Moçambique</button>
+        <button type="button" data-plpais="AO" class="${ao ? 'on' : ''}" aria-pressed="${ao}">Angola</button>
+      </div>
+      <p class="pg-moeda">${ao
+        ? 'Preços em kwanzas (Kz). Pagas com Multicaixa Express ou por Referência.'
+        : 'Os preços são em meticais (MZN): M-Pesa, e-Mola ou cartão. Se pagares com cartão estrangeiro, o teu banco converte ao câmbio do dia.'}</p>
 
       ${PLANOS.map(p => `
         <div class="plano ${p.destaque ? 'plano-top' : ''}">
           ${p.destaque ? '<div class="plano-fita">Mais escolhido</div>' : ''}
           ${atual === p.id ? '<div class="plano-fita plano-fita-meu">O teu plano</div>' : ''}
           <div class="plano-nome">${p.nome}</div>
-          <div class="plano-preco"><span class="v">${p.preco}</span><span class="p">${p.periodo}</span></div>
+          <div class="plano-preco"><span class="v">${ao ? Pagamento.kz(Pagamento.precosAO[p.id]) : p.preco}</span><span class="p">${p.periodo}</span></div>
           <ul class="plano-itens">
             ${p.itens.map(i => `<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg><span>${i}</span></li>`).join('')}
           </ul>
@@ -2539,8 +2642,15 @@ const Planos = {
 
       <p style="text-align:center;font-size:12px;color:var(--texto-suave);margin-top:4px;">
         Podes mudar ou cancelar quando quiseres.
-      </p>`;
+      </p>
 
+      ${Cupao.html()}`;
+
+    Cupao.ligar();
+    document.querySelectorAll('[data-plpais]').forEach(b => b.onclick = () => {
+      try{ localStorage.setItem('linguai:pais', b.dataset.plpais); }catch(e){}
+      this.pintar();
+    });
     document.querySelectorAll('[data-plano]').forEach(b => {
       b.onclick = () => Pagamento.abrir(PLANOS.find(p => p.id === b.dataset.plano));
     });
@@ -2557,7 +2667,13 @@ const Planos = {
    ──────────────────────────────────────────────────────── MUDAR-AQUI */
 const PAGAMENTO = {
   via: 'checkout',
-  quadro: {largura:400, altura:450}
+  // O checkout fica PRESO no ecrã do método de pagamento, sem scroll:
+  //   largura → a página da PaySuite é sempre desenhada com 400px (num ecrã
+  //             mais estreito encolhe por inteiro, para o corte não mudar)
+  //   corte   → px do topo da página que ficam escondidos (resumo e telefone)
+  //   altura  → px que se vêem: "Método de Pagamento" até ao botão e ao Total
+  // Se a PaySuite mudar o desenho da página, basta acertar estes dois números.
+  quadro: {largura:400, corte:180, altura:370}
 };
 
 const Pagamento = {
@@ -2609,10 +2725,12 @@ const Pagamento = {
 
   /* ── Ecrã 1: o número vem primeiro, só depois a escolha ── */
   pedirDados(){
+    if(this.pais() === 'AO') return this.angola();
     const nome = (Estado.utilizador && Estado.utilizador.nome) || '';
     this.folha(
       this.topo(this.plano.nome, this.plano.preco + ' · ' + this.plano.periodo, false) +
-      `<div class="pg-nota-pais">Para M-Pesa ou e-Mola precisas de um número moçambicano. Se estás noutro país, paga com cartão.</div>
+      this.seletorPais() +
+      `<div class="pg-nota-pais">Para M-Pesa ou e-Mola precisas de um número moçambicano. Noutro país, paga com cartão.</div>
 
        <label class="rotulo">O teu número</label>
        <input id="pgNumero" class="campo" type="tel" inputmode="numeric" maxlength="9" placeholder="84XXXXXXX">
@@ -2637,6 +2755,7 @@ const Pagamento = {
        </div>`);
 
     this.ligarTopo();
+    this.ligarPais();
 
     /* À medida que escreve, dizemos-lhe qual a operadora */
     const campo = document.getElementById('pgNumero');
@@ -2667,6 +2786,138 @@ const Pagamento = {
         else this.cobrarDireto(m, dados, b);
       };
     });
+  },
+
+  /* ── País: Moçambique (M-Pesa, e-Mola, cartão) ou Angola (Kikolo) ── */
+  pais(){
+    let p = '';
+    try{ p = localStorage.getItem('linguai:pais') || ''; }catch(e){}
+    if(p === 'AO' || p === 'MZ') return p;
+    try{ if(Intl.DateTimeFormat().resolvedOptions().timeZone === 'Africa/Luanda') return 'AO'; }catch(e){}
+    return 'MZ';
+  },
+  seletorPais(){
+    const p = this.pais();
+    const op = (id, bandeira, nome) => `<button type="button" class="pg-pais${p === id ? ' on' : ''}" data-pais="${id}" aria-pressed="${p === id}">${bandeira}<span>${nome}</span></button>`;
+    return `<div class="pg-paises" role="group" aria-label="País">
+      ${op('MZ', '<svg width="18" height="18" viewBox="0 0 64 64" aria-hidden="true"><clipPath id="pgMz"><circle cx="32" cy="32" r="30"/></clipPath><g clip-path="url(#pgMz)"><rect width="64" height="21" fill="#009A44"/><rect y="21" width="64" height="22" fill="#000"/><rect y="21" width="64" height="2.5" fill="#fff"/><rect y="40.5" width="64" height="2.5" fill="#fff"/><rect y="43" width="64" height="21" fill="#FCE100"/><path d="M0 0L30 32L0 64Z" fill="#D21034"/></g></svg>', 'Moçambique')}
+      ${op('AO', '<svg width="18" height="18" viewBox="0 0 64 64" aria-hidden="true"><clipPath id="pgAo"><circle cx="32" cy="32" r="30"/></clipPath><g clip-path="url(#pgAo)"><rect width="64" height="32" fill="#CC092F"/><rect y="32" width="64" height="32" fill="#000"/><circle cx="33" cy="32" r="10" fill="none" stroke="#FFCB00" stroke-width="3.5"/></g></svg>', 'Angola')}
+    </div>`;
+  },
+  ligarPais(){
+    this.fundo.querySelectorAll('[data-pais]').forEach(b => b.onclick = () => {
+      try{ localStorage.setItem('linguai:pais', b.dataset.pais); }catch(e){}
+      this.pedirDados();
+    });
+  },
+
+  /* ── Angola: links da Kikolo, um por plano ──
+     A app regista a intenção no servidor (para o webhook saber de quem é o
+     pagamento) e abre a página da Kikolo noutro separador. Esta janela fica
+     à espera e fecha sozinha quando o plano activar. */
+  precosAO: {semanal:2150, quinzenal:5601, mensal:10773},
+  kz(v){ return Number(v || 0).toLocaleString('pt-PT', {useGrouping:'always', maximumFractionDigits:0}) + ' Kz'; },
+
+  angola(){
+    const email = (Estado.utilizador && Estado.utilizador.email) || '';
+    const valor = this.precosAO[this.plano.id];
+    this.folha(
+      this.topo(this.plano.nome, this.kz(valor) + ' · ' + this.plano.periodo, false) +
+      this.seletorPais() +
+      `<div class="pg-ao">
+         <div class="pg-ao-metodos"><span>Multicaixa Express</span><span>Pagamento por Referência</span></div>
+         <p>Pagas aqui mesmo, na página segura da <b>Kikolo Online</b>.</p>
+       </div>
+       <div class="pg-ao-email">
+         <div class="pg-ao-email-t">${Telefone.ehTel(email) ? 'Importante: na página de pagamento escreve este número de telemóvel' : 'Importante: na página de pagamento escreve este email'}</div>
+         <div class="pg-ao-email-v" id="pgAoEmail">${Telefone.mostrar(email).replace(/[<>&"]/g, '')}</div>
+         <div class="pg-ao-email-s">É assim que o teu plano activa sozinho, logo a seguir ao pagamento.</div>
+       </div>
+       <div id="pgErro" class="pg-erro" style="display:none;"></div>
+       <button class="btn" id="pgAoPagar" style="margin-top:16px;">Pagar ${this.kz(valor)}</button>`);
+    this.ligarTopo();
+    this.ligarPais();
+
+    // Preços actualizados do servidor (sem esperar por eles para mostrar o ecrã)
+    Rede.angola('planos_angola', {}).then(r => {
+      (r.planos || []).forEach(x => { this.precosAO[x.plano] = Number(x.valor); });
+      const b = document.getElementById('pgAoPagar');
+      if(b && this.pais() === 'AO') b.textContent = 'Pagar ' + this.kz(this.precosAO[this.plano.id]);
+    }).catch(() => {});
+
+    document.getElementById('pgAoPagar').onclick = async () => {
+      const b = document.getElementById('pgAoPagar');
+      const erro = document.getElementById('pgErro');
+      erro.style.display = 'none';
+      b.disabled = true; b.textContent = 'A preparar…';
+      try{
+        const r = await Rede.angola('pagar_angola', {plano: this.plano.id});
+        if(r.cod !== 200 || !r.url) throw new Error(r.detalhe || 'Não consegui preparar o pagamento.');
+        this.codigo = r.codigo;
+        try{ localStorage.setItem('linguai:checkout', JSON.stringify({codigo:r.codigo, plano:this.plano.id, em:Date.now(), via:'angola'})); }catch(e){}
+        this.esperarAngola(r.url, r.email || email);
+      }catch(e){
+        const m = e.estado === 403 ? 'Confirma primeiro o teu email para poderes pagar.' : (e.message && !/^\d{3}/.test(e.message) ? e.message : 'Não consegui ligar ao servidor. Tenta outra vez.');
+        erro.textContent = m; erro.style.display = 'block';
+        b.disabled = false; b.textContent = 'Pagar ' + this.kz(this.precosAO[this.plano.id]);
+      }
+    };
+  },
+
+  /* O checkout da Kikolo dentro da app (iframe). A janela ocupa quase o ecrã
+     todo; só a página da Kikolo desliza. Se a Kikolo não deixar mostrar a
+     página aqui, há sempre o link para a abrir noutro separador. */
+  esperarAngola(url, email){
+    const seguro = String(url).replace(/"/g, '&quot;');
+    const mail = String(email || '').replace(/[<>&"]/g, '');
+    this.folha(
+      this.topo('Angola · ' + this.plano.nome, this.kz(this.precosAO[this.plano.id]), true) +
+      `<div class="pg-ao-barra">${Telefone.ehTel(mail) ? 'Usa este número no pagamento' : 'Usa este email no pagamento'}: <b>${Telefone.mostrar(mail)}</b></div>
+       <div class="pg-ao-quadro">
+         <div class="pg-carregando" id="pgCarregando">
+           <span class="pontos"><i></i><i></i><i></i></span>
+           <span>A abrir a página de pagamento…</span>
+         </div>
+         <iframe id="pgFrame" src="${seguro}" title="Pagamento Kikolo" allow="payment; clipboard-write" loading="eager"></iframe>
+       </div>
+       <div class="pg-nota" id="pgAoNota" style="padding-top:10px;">Quando o pagamento entrar, esta janela fecha sozinha.</div>
+       <a class="pg-fora" id="pgFora" href="${seguro}" target="_blank" rel="noopener">A página não aparece? Abrir o pagamento noutro separador</a>`);
+    const f = this.fundo.querySelector('.folha');
+    if(f) f.classList.add('folha-ao');
+    this.ligarTopo(() => { this.pararVigia(); this.pedirDados(); });
+
+    const frame = document.getElementById('pgFrame');
+    const revelar = () => { const a = document.getElementById('pgCarregando'); if(a){ a.remove(); frame.style.opacity = '1'; } };
+    frame.onload = revelar;
+    setTimeout(revelar, 6000);
+    document.getElementById('pgFora').onclick = () => {
+      const n = document.getElementById('pgAoNota');
+      if(n) n.innerHTML = 'Conclui o pagamento no outro separador e volta aqui.<br>Esta janela fecha sozinha quando o pagamento entrar.';
+    };
+    this.vigiarAngola();
+  },
+
+  vigiarAngola(){
+    this.pararVigia();
+    const inicio = Date.now();
+    const antes = new Date((Estado.utilizador && Estado.utilizador.expira) || 0).getTime() || 0;
+    this.vigia = setInterval(async () => {
+      if(document.hidden) return;                                  // volta a perguntar quando a pessoa regressar
+      if(Date.now() - inicio > 20*60*1000){
+        this.pararVigia();
+        const n = document.getElementById('pgAoNota');
+        if(n) n.innerHTML = 'Ainda não recebemos a confirmação. Se pagaste por Referência, o plano activa assim que o pagamento entrar: podes fechar esta janela.';
+        return;
+      }
+      try{
+        const r = await Rede.angola('estado', {codigo: this.codigo || ''});
+        const depois = new Date(r.expira || 0).getTime() || 0;
+        if(r.estado === 'completed' || (r.plano && depois > antes + 60*60*1000)){
+          this.pararVigia();
+          this.sucesso('');
+        }
+      }catch(e){}
+    }, 4000);
   },
 
   /* Lê e valida o número e o nome. Devolve null se algo faltar. */
@@ -2752,24 +3003,28 @@ const Pagamento = {
     this.ligarTopo(() => this.pedirDados());
 
     try{
-      const r = await Rede.correr('pagar_cartao', {
+      // O servidor regista o pagamento como pendente, chama /bankpayment e
+      // guarda o identificador ANTES de devolver o checkout
+      const r = await Rede.noutra(CFG.cartao, 'pagar_cartao', {
         plano:this.plano.id,
-        valor:String(this.plano.valor),
-        nome_cliente:(Estado.utilizador && Estado.utilizador.nome) || '',
-        nome_producto:this.plano.nome
+        nome_cliente:(Estado.utilizador && Estado.utilizador.nome) || ''
       });
-
-      const url = r.url || r.link || r.checkout;
-      if(!url) throw new Error(r.mensagem || 'não recebi o endereço de pagamento');
+      if(r.cod !== 200 || !r.url) throw new Error(r.detalhe || 'não recebi o endereço de pagamento');
 
       this.codigo = r.codigo || '';
-      this.mostrarQuadro(url, 'Pagamento seguro',
+      try{ localStorage.setItem('linguai:checkout', JSON.stringify({codigo:this.codigo, plano:this.plano.id, em:Date.now(), via:'cartao'})); }catch(e){}
+      this.mostrarQuadro(r.url, 'Cartão Visa / Mastercard',
         'Preenche os dados do cartão acima para concluir.<br><b>Vais pagar ' + this.plano.preco +
         ' (meticais).</b> Cartões estrangeiros são convertidos pelo teu banco.', true);
+      // Documentação: checkout num quadro de 400×450 dentro do popup
+      const caixa = document.getElementById('pgCaixa'), quadro = document.getElementById('pgFrame');
+      if(caixa){ caixa.style.width = '400px'; caixa.style.maxWidth = '100%'; caixa.style.margin = '0 auto'; }
+      if(quadro){ quadro.style.width = '100%'; quadro.style.height = '450px'; quadro.style.maxHeight = 'none'; quadro.style.display = 'block'; }
 
     }catch(e){
       this.folha(this.topo('Cartão', this.plano.preco, true) +
-        '<div class="pg-erro" style="display:block;">Não consegui abrir o pagamento. ' + e.message + '</div>');
+        '<div class="pg-erro" style="display:block;">Não consegui abrir o pagamento. ' +
+        (e.estado === 403 ? 'Confirma primeiro o teu email.' : e.estado ? 'Tenta outra vez daqui a pouco.' : e.message) + '</div>');
       this.ligarTopo(() => this.pedirDados());
     }
   },
@@ -2777,20 +3032,50 @@ const Pagamento = {
   /* ── O iframe da página de pagamento ── */
   mostrarQuadro(url, titulo, nota, alto){
     const q = PAGAMENTO.quadro;
-    const medida = alto ? '' : `style="width:${q.largura}px;height:${q.altura}px;max-width:100%;"`;
+    const seguro = String(url).replace(/"/g, '&quot;');
+    this.recortado = !alto;
 
     this.folha(this.topo(titulo, this.plano.preco, true) +
-      `<div class="pg-caixa" ${alto ? '' : `style="width:${q.largura}px;max-width:100%;margin:0 auto;"`}>
+      `<div class="pg-caixa${alto ? '' : ' pg-janela'}" id="pgCaixa">
          <div class="pg-carregando" id="pgCarregando">
            <span class="pontos"><i></i><i></i><i></i></span>
            <span>A abrir a página de pagamento…</span>
          </div>
-         <iframe id="pgFrame" src="${url}" class="pg-quadro${alto ? '' : ' pg-quadro-mb'}" ${medida}
-                 title="Pagamento" allow="payment" loading="eager"></iframe>
+         <iframe id="pgFrame" src="${seguro}" class="pg-quadro${alto ? '' : ' pg-quadro-mb'}"
+                 ${alto ? '' : 'scrolling="no" tabindex="0"'} title="Pagamento" allow="payment" loading="eager"></iframe>
        </div>
-       <div class="pg-nota" id="pgNota">${nota}</div>`);
+       <div class="pg-nota" id="pgNota">${nota}</div>
+       ${alto ? '' : '<button class="pg-fora" id="pgInteira" type="button">Não vês o botão de pagar? Ver a página toda</button>'}
+       <a class="pg-fora" id="pgFora" href="${seguro}" target="_blank" rel="noopener">
+         A página não aparece? Abrir o pagamento noutro separador
+       </a>`);
 
     this.ligarTopo(() => { this.pararVigia(); this.pedirDados(); });
+    if(!alto){
+      const f = this.fundo.querySelector('.folha');
+      if(f) f.classList.add('folha-checkout');
+      this.encaixar();
+      window.addEventListener('resize', this._encaixar = this._encaixar || (() => this.encaixar()));
+      // Saída de emergência: se a PaySuite mostrar algo fora do recorte
+      const inteira = document.getElementById('pgInteira');
+      if(inteira) inteira.onclick = () => {
+        this.recortado = false;
+        const velho = document.getElementById('pgFrame'), caixa = document.getElementById('pgCaixa');
+        const novoF = document.createElement('iframe');
+        novoF.id = 'pgFrame'; novoF.src = velho.src; novoF.title = 'Pagamento';
+        novoF.setAttribute('allow', 'payment'); novoF.className = 'pg-quadro'; novoF.style.opacity = '1';
+        caixa.classList.remove('pg-janela'); caixa.removeAttribute('style');
+        velho.replaceWith(novoF); inteira.remove();
+      };
+    }
+
+    // Se o fornecedor bloquear o iframe: abre noutro separador e esta janela
+    // continua aberta, à espera da confirmação
+    const fora = document.getElementById('pgFora');
+    if(fora) fora.onclick = () => {
+      const n = document.getElementById('pgNota');
+      if(n) n.innerHTML = 'Conclui o pagamento no outro separador e volta aqui.<br>Esta janela fecha sozinha quando o pagamento entrar.';
+    };
 
     const frame = document.getElementById('pgFrame');
     const revelar = () => {
@@ -2806,6 +3091,22 @@ const Pagamento = {
     }, 20000);
 
     this.vigiar();
+  },
+
+  /* Recorte do checkout: a página é desenhada a 400px, encolhida por inteiro
+     se o ecrã for mais estreito, e só se vê a faixa do método de pagamento */
+  encaixar(){
+    if(!this.recortado) return;
+    const caixa = document.getElementById('pgCaixa'), frame = document.getElementById('pgFrame');
+    if(!caixa || !frame) return;
+    const q = PAGAMENTO.quadro;
+    caixa.style.width = '100%'; caixa.style.maxWidth = q.largura + 'px';
+    const livre = caixa.clientWidth || q.largura;          // largura útil, já sem as margens da folha
+    const e = Math.min(1, livre / q.largura);
+    caixa.style.height = Math.round(q.altura * e) + 'px';
+    frame.style.width  = q.largura + 'px';
+    frame.style.height = (q.corte + q.altura) + 'px';
+    frame.style.transform = `scale(${e}) translateY(-${q.corte}px)`;
   },
 
   /* Vai perguntando ao servidor se o webhook já confirmou este código */
@@ -3034,8 +3335,262 @@ const Assistente = {
 /* ══════════════════════════════════════════════════════════
    AVISOS — lembretes no telemóvel (OneSignal)
    ══════════════════════════════════════════════════════════ */
+/* ══════════════════════════════════════════════════════════
+   CRESCER — convites, cupões, progresso, minutos e certificado
+   ══════════════════════════════════════════════════════════ */
+const Toast = {
+  mostrar(t){
+    const el = document.createElement('div');
+    el.className = 'toast-lg'; el.textContent = t;
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 2600);
+  }
+};
+const escHTML = t => String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* Minutos de prática: conta 1 minuto por cada minuto com a app à vista
+   e com a pessoa a mexer (toque, tecla, scroll) há menos de 90 segundos.
+   Envia ao servidor aos bocados (registar_atividade "minutos:N"). */
+const Minutos = {
+  ultimoToque: Date.now(), porEnviar: 0,
+  comecar(){
+    if(this.ligado) return;
+    this.ligado = true;
+    const mexeu = () => { this.ultimoToque = Date.now(); };
+    ['pointerdown','keydown','scroll','touchstart'].forEach(e => window.addEventListener(e, mexeu, {passive:true, capture:true}));
+    setInterval(() => {
+      if(document.hidden || !Estado.utilizador) return;
+      if(Date.now() - this.ultimoToque > 90_000) return;
+      this.porEnviar++;
+      if(this.porEnviar >= 5) this.enviar();
+    }, 60_000);
+    document.addEventListener('visibilitychange', () => { if(document.hidden) this.enviar(); });
+  },
+  enviar(){
+    const n = Math.min(30, this.porEnviar);
+    if(n < 1) return;
+    this.porEnviar = 0;
+    Rede.correr('registar_atividade', {tipo: 'minutos:' + n}).catch(() => { this.porEnviar += n; });
+  }
+};
+
+/* Convites: cada pessoa tem um código. O amigo entra pelo link e,
+   quando assinar um plano, quem convidou ganha dias grátis. */
+const Convites = {
+  // Guarda o código que veio no link (?convite=XXXX) até a conta ser criada
+  lerDoLink(q){
+    const cv = String(q.get('convite') || '').replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 12);
+    if(cv){ try{ localStorage.setItem('linguai:convite', cv); }catch(e){} }
+    return cv;
+  },
+  pendente(){ try{ return localStorage.getItem('linguai:convite') || ''; }catch(e){ return ''; } },
+  limpar(){ try{ localStorage.removeItem('linguai:convite'); }catch(e){} },
+
+  async pintar(alvoId){
+    const alvo = document.getElementById(alvoId);
+    if(!alvo) return;
+    let r;
+    try{ r = await Rede.correr('meu_convite', {}); }catch(e){ alvo.innerHTML = ''; return; }
+    if(!r || !r.codigo){ alvo.innerHTML = ''; return; }
+    const texto = `Estou a aprender idiomas com a Lingu.AI, uma professora de IA que ouve e corrige. Experimenta 30 minutos grátis com o meu convite: ${r.link}`;
+    alvo.innerHTML = `
+      <div class="cartao cv-cartao">
+        <div class="cv-t">🎁 Convida amigos, ganha ${r.dias} dias</div>
+        <p class="cv-d">Quando um amigo entrar com o teu link e assinar um plano, ganhas <b>${r.dias} dias grátis</b>.</p>
+        <div class="cv-codigo"><span>O teu código</span><b>${escHTML(r.codigo)}</b></div>
+        <div class="cv-botoes">
+          <a class="btn cv-wa" href="https://wa.me/?text=${encodeURIComponent(texto)}" target="_blank" rel="noopener">Partilhar no WhatsApp</a>
+          <button class="btn btn-calmo" id="cvCopiar">${navigator.share ? 'Partilhar' : 'Copiar link'}</button>
+        </div>
+        ${r.convidados ? `<p class="cv-conta">${r.convidados} ${r.convidados === 1 ? 'amigo entrou' : 'amigos entraram'} com o teu convite · ${r.premiados} ${r.premiados === 1 ? 'prémio ganho' : 'prémios ganhos'}</p>` : ''}
+      </div>`;
+    document.getElementById('cvCopiar').onclick = async () => {
+      if(navigator.share){
+        try{ await navigator.share({title:'Lingu.AI', text: texto}); return; }catch(e){ if(e && e.name === 'AbortError') return; }
+      }
+      try{ await navigator.clipboard.writeText(r.link); Toast.mostrar('Link copiado.'); }
+      catch(e){ prompt('Copia o teu link:', r.link); }
+    };
+  }
+};
+
+/* Progresso: minutos por dia e a pronúncia ao longo do tempo */
+const Progresso = {
+  async pintar(alvoId){
+    const alvo = document.getElementById(alvoId);
+    if(!alvo) return;
+    let r;
+    try{ r = await Rede.correr('progresso', {}); }catch(e){ alvo.innerHTML = ''; return; }
+    // Últimos 14 dias (com os dias sem prática a zero)
+    const dias = [];
+    for(let i = 13; i >= 0; i--){
+      const d = new Date(Date.now() - i * 864e5);
+      dias.push(d.toLocaleDateString('en-CA', {timeZone:'Africa/Maputo'}));
+    }
+    const mins = Object.fromEntries((r.minutos || []).map(x => [x.dia, x.minutos]));
+    const maxM = Math.max(10, ...dias.map(d => mins[d] || 0));
+    const pron = r.pronuncia || [];
+    const semana = dias.slice(7).reduce((a, d) => a + (mins[d] || 0), 0);
+    alvo.innerHTML = `
+      <div class="cartao pg-prog">
+        <div class="prog-nums">
+          <div><b>${r.minutos_total || 0}</b><span>minutos de prática</span></div>
+          <div><b>${semana}</b><span>min. nos últimos 7 dias</span></div>
+          <div><b>${r.pronuncia_media == null ? '—' : r.pronuncia_media + '%'}</b><span>pronúncia média</span></div>
+        </div>
+        <div class="prog-t">Minutos por dia</div>
+        <div class="prog-barras">${dias.map(d => `<div title="${d}: ${mins[d] || 0} min" style="height:${Math.max(4, (mins[d] || 0) / maxM * 100)}%;${mins[d] ? '' : 'opacity:.25;'}"></div>`).join('')}</div>
+        <div class="prog-eixo"><span>há 2 semanas</span><span>hoje</span></div>
+        ${pron.length ? `
+          <div class="prog-t" style="margin-top:16px;">A tua pronúncia</div>
+          <div class="prog-barras prog-pron">${pron.slice(-14).map(x => `<div title="${x.dia}: ${x.media}% (${x.n})" style="height:${Math.max(4, x.media)}%;background:${x.media >= 80 ? 'var(--teal)' : x.media >= 55 ? '#F5A623' : 'var(--coral)'};"></div>`).join('')}</div>
+          <div class="prog-eixo"><span>${pron.length > 1 ? 'primeiro dia' : ''}</span><span>${r.gravacoes} ${r.gravacoes === 1 ? 'gravação' : 'gravações'}</span></div>`
+        : '<p class="prog-vazio">Grava frases nas lições para veres aqui a tua pronúncia a melhorar.</p>'}
+      </div>`;
+  }
+};
+
+/* Cupões: o aluno escreve o código na página de Planos */
+const Cupao = {
+  html(){
+    return `<div class="cartao cp-cartao">
+      <div class="cp-t">Tens um cupão?</div>
+      <div class="cp-linha">
+        <input id="cpCodigo" class="campo" placeholder="Escreve o código" maxlength="30" autocapitalize="characters" autocomplete="off">
+        <button class="btn" id="cpUsar">Usar</button>
+      </div>
+      <div id="cpMsg" class="cp-msg"></div>
+    </div>`;
+  },
+  ligar(){
+    const b = document.getElementById('cpUsar');
+    if(!b) return;
+    b.onclick = async () => {
+      const campo = document.getElementById('cpCodigo'), msg = document.getElementById('cpMsg');
+      const codigo = campo.value.trim();
+      if(!codigo){ campo.focus(); return; }
+      b.disabled = true; msg.className = 'cp-msg'; msg.textContent = 'A verificar…';
+      try{
+        const r = await Rede.correr('resgatar_cupao', {codigo});
+        if(r && r.ok){
+          const ate = new Date(r.expira).toLocaleDateString('pt-PT', {day:'2-digit', month:'long'});
+          msg.className = 'cp-msg cp-ok';
+          msg.innerHTML = `✓ Cupão aplicado: ganhaste <b>${r.dias} dias</b>. O teu acesso vai até ${escHTML(ate)}.`;
+          setTimeout(() => location.reload(), 2200);
+          return;
+        }
+        msg.className = 'cp-msg cp-erro'; msg.textContent = (r && r.erro) || 'Não consegui usar o cupão.';
+      }catch(e){
+        msg.className = 'cp-msg cp-erro';
+        msg.textContent = e.estado === 429 ? 'Muitas tentativas. Espera um pouco e tenta outra vez.' : 'Não consegui ligar ao servidor. Tenta outra vez.';
+      }
+      b.disabled = false;
+    };
+  }
+};
+
+/* Certificado em PDF quando o percurso de um nível fica completo */
+const Certificado = {
+  disponivel(){
+    try{ return Percurso.repor() && Percurso.aulas.length > 0 && Percurso.proxima() === -1; }catch(e){ return false; }
+  },
+  cartao(){
+    if(!this.disponivel()) return '';
+    return `<div class="cartao ct-cartao">
+      <div class="ct-t">🎓 Concluíste o nível ${escHTML(Percurso.nivel() || '')}!</div>
+      <p class="ct-d">Descarrega o teu certificado e partilha com quem quiseres.</p>
+      <button class="btn" id="ctDescarregar" style="margin-top:12px;">Descarregar certificado</button>
+    </div>`;
+  },
+  ligar(){
+    const b = document.getElementById('ctDescarregar');
+    if(b) b.onclick = () => this.descarregar(b);
+  },
+  carregarJsPDF(){
+    if(window.jspdf) return Promise.resolve(true);
+    return new Promise(res => {
+      const s = document.createElement('script');
+      s.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+      s.onload = () => res(!!window.jspdf); s.onerror = () => res(false);
+      document.head.appendChild(s);
+    });
+  },
+  desenhar(){
+    const u = Estado.utilizador || {};
+    const W = 1754, H = 1240;
+    const c = document.createElement('canvas'); c.width = W; c.height = H;
+    const g = c.getContext('2d');
+    // Papel e molduras
+    g.fillStyle = '#FFFDF7'; g.fillRect(0, 0, W, H);
+    g.strokeStyle = '#081B44'; g.lineWidth = 14; g.strokeRect(40, 40, W - 80, H - 80);
+    g.strokeStyle = '#16B8A6'; g.lineWidth = 4; g.strokeRect(70, 70, W - 140, H - 140);
+    // Cantos decorativos
+    g.fillStyle = '#F51F47';
+    [[70,70],[W-70,70],[70,H-70],[W-70,H-70]].forEach(([x,y]) => { g.beginPath(); g.arc(x, y, 14, 0, Math.PI*2); g.fill(); });
+    g.textAlign = 'center';
+    // Marca
+    g.fillStyle = '#081B44'; g.font = '700 54px Georgia, serif';
+    g.fillText('Lingu', W/2 - 34, 190);
+    g.fillStyle = '#16B8A6'; g.textAlign = 'left'; g.fillText('.AI', W/2 + 36, 190);
+    g.textAlign = 'center';
+    // Título
+    g.fillStyle = '#081B44'; g.font = '700 74px Georgia, serif';
+    g.fillText('Certificado de Conclusão', W/2, 330);
+    g.fillStyle = '#5E6B80'; g.font = '400 34px Arial, sans-serif';
+    g.fillText('Certificamos que', W/2, 430);
+    // Nome
+    const nome = String(u.nome || 'Aluno Lingu.AI').trim();
+    let tam = 96;
+    g.font = `700 ${tam}px Georgia, serif`;
+    while(g.measureText(nome).width > W - 360 && tam > 50){ tam -= 4; g.font = `700 ${tam}px Georgia, serif`; }
+    g.fillStyle = '#F51F47'; g.fillText(nome, W/2, 555);
+    g.strokeStyle = '#DCE5EF'; g.lineWidth = 3; g.beginPath(); g.moveTo(W/2 - 480, 590); g.lineTo(W/2 + 480, 590); g.stroke();
+    // Texto
+    const idioma = acharIdioma(Estado.destino, IDIOMAS[1]).n;
+    g.fillStyle = '#081B44'; g.font = '400 38px Arial, sans-serif';
+    g.fillText(`concluiu o percurso de nível ${Percurso.nivel() || ''} de ${idioma}`, W/2, 680);
+    g.fillStyle = '#5E6B80'; g.font = '400 30px Arial, sans-serif';
+    g.fillText(`${Percurso.aulas.length} aulas com lições, pronúncia, conversação e escrita`, W/2, 740);
+    // Data e assinatura
+    const hoje = new Date();
+    const dataTxt = hoje.toLocaleDateString('pt-PT', {day:'numeric', month:'long', year:'numeric'});
+    g.fillStyle = '#081B44'; g.font = '700 30px Arial, sans-serif';
+    g.fillText(dataTxt, W/2 - 380, 930);
+    g.fillText('Lingu.AI', W/2 + 380, 930);
+    g.strokeStyle = '#081B44'; g.lineWidth = 2;
+    [W/2 - 380, W/2 + 380].forEach(x => { g.beginPath(); g.moveTo(x - 190, 950); g.lineTo(x + 190, 950); g.stroke(); });
+    g.fillStyle = '#5E6B80'; g.font = '400 24px Arial, sans-serif';
+    g.fillText('Data', W/2 - 380, 985); g.fillText('Professora de IA', W/2 + 380, 985);
+    // Selo
+    g.fillStyle = '#16B8A6'; g.beginPath(); g.arc(W/2, 940, 70, 0, Math.PI*2); g.fill();
+    g.fillStyle = '#fff'; g.font = '700 54px Arial, sans-serif'; g.fillText('✓', W/2, 960);
+    // Número
+    const num = 'LNG-' + String(u.id || '').replace(/-/g, '').slice(0, 8).toUpperCase() + '-' + hoje.toLocaleDateString('en-CA', {timeZone:'Africa/Maputo'}).replace(/-/g, '');
+    g.fillStyle = '#94A1B5'; g.font = '400 22px Arial, sans-serif';
+    g.fillText(`Certificado nº ${num} · linguai.top`, W/2, H - 110);
+    return c;
+  },
+  async descarregar(b){
+    if(b){ b.disabled = true; b.textContent = 'A preparar…'; }
+    try{
+      const c = this.desenhar();
+      const ok = await this.carregarJsPDF();
+      const nomeFich = 'Certificado-LinguAI.' + (ok ? 'pdf' : 'png');
+      if(ok){
+        const pdf = new window.jspdf.jsPDF({orientation:'landscape', unit:'mm', format:'a4'});
+        pdf.addImage(c.toDataURL('image/jpeg', 0.92), 'JPEG', 0, 0, 297, 210);
+        pdf.save(nomeFich);
+      }else{
+        const a = document.createElement('a');
+        a.href = c.toDataURL('image/png'); a.download = nomeFich; document.body.appendChild(a); a.click(); a.remove();
+      }
+    }catch(e){ Toast.mostrar('Não consegui gerar o certificado. Tenta outra vez.'); }
+    if(b){ b.disabled = false; b.textContent = 'Descarregar certificado'; }
+  }
+};
+
 const Avisos = {
-  pronto:false,
+  pronto:false, erro:'', falhou:'',
 
   disponivel(){ return typeof Notification !== 'undefined' && !!CFG.onesignal; },
   concedida(){ return this.disponivel() && Notification.permission === 'granted'; },
@@ -3048,12 +3603,15 @@ const Avisos = {
   recusada(){ return this.disponivel() && Notification.permission === 'denied'; },
   porPerguntar(){ return this.disponivel() && Notification.permission === 'default'; },
 
+  refrescar(){ if(Estado.vista === 'inicio' || Estado.vista === 'perfil') Rota.ir(Estado.vista); },
+
   iniciar(){
     if(!this.disponivel() || window.OneSignalDeferred) return;
     window.OneSignalDeferred = [];
     const s = document.createElement('script');
     s.src = 'https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';
     s.defer = true;
+    s.onerror = () => { this.erro = 'Não consegui carregar o serviço de notificações (OneSignal). Verifica a internet.'; };
     document.head.appendChild(s);
 
     window.OneSignalDeferred.push(async OneSignal => {
@@ -3064,37 +3622,87 @@ const Avisos = {
           serviceWorkerParam: {scope: '/push/onesignal/'}
         });
         this.pronto = true;
+        this.erro = '';
+        // Quando o registo do aparelho termina (pode demorar uns segundos), o cartão actualiza-se
+        try{ OneSignal.User.PushSubscription.addEventListener('change', () => { this.falhou = ''; this.refrescar(); }); }catch(e){}
         await this.identificar();
-        // O cartão foi desenhado antes disto: refrescar se estiver à vista
-        if(Estado.vista === 'inicio' || Estado.vista === 'perfil') Rota.ir(Estado.vista);
-      }catch(e){ console.warn('[Lingu.AI] Avisos:', e.message); }
+        // Depois de "Reparar": tenta registar outra vez, sem pedir nada à pessoa
+        let reparar = false;
+        try{ reparar = localStorage.getItem('linguai:avisosReparar') === 'sim'; localStorage.removeItem('linguai:avisosReparar'); }catch(e){}
+        if(reparar && this.concedida()) await this.pedir();
+        this.refrescar();
+      }catch(e){
+        this.erro = String((e && e.message) || e || 'erro desconhecido');
+        console.warn('[Lingu.AI] Avisos:', this.erro);
+        this.refrescar();
+      }
     });
   },
 
   // Liga este telemóvel à conta, para o servidor saber a quem enviar
   async identificar(){
     const id = Estado.utilizador && Estado.utilizador.id;
-    if(!id || !window.OneSignal) return;
+    if(!id || !window.OneSignal || !this.pronto) return;
     try{ await window.OneSignal.login(String(id)); }catch(e){}
   },
 
   async pedir(){
-    if(!window.OneSignal) return false;
+    if(!window.OneSignal || !this.pronto) return false;
     try{ await window.OneSignal.Notifications.requestPermission(); }catch(e){}
     if(!this.concedida()) return false;
-    try{ await window.OneSignal.User.PushSubscription.optIn(); }catch(e){}
+    try{ await window.OneSignal.User.PushSubscription.optIn(); }catch(e){ this.erro = String((e && e.message) || e); }
     await this.identificar();
     return this.inscrito();
+  },
+
+  // Porque é que o registo não terminou? Em palavras simples, com o detalhe técnico ao lado
+  async diagnostico(){
+    const detalhe = [];
+    let simples = 'O teu telemóvel autorizou, mas o registo no serviço de notificações não terminou.';
+    if(this.erro){
+      detalhe.push(this.erro);
+      if(/can only be used on|only be used on/i.test(this.erro)){
+        simples = 'O serviço de notificações está configurado para outro endereço do site.';
+      }else if(/carregar/i.test(this.erro)){
+        simples = this.erro;
+      }
+    }
+    if(!this.pronto && !this.erro) detalhe.push('OneSignal ainda não arrancou');
+    try{
+      if(navigator.serviceWorker){
+        const reg = await navigator.serviceWorker.getRegistration('/push/onesignal/');
+        if(!reg) detalhe.push('sem service worker em /push/onesignal/');
+        else{
+          const sub = await reg.pushManager.getSubscription();
+          if(!sub) detalhe.push('o browser não criou a subscrição push');
+        }
+      }else detalhe.push('este browser não tem service workers');
+    }catch(e){ detalhe.push(String(e.message || e)); }
+    return {simples, detalhe: detalhe.join(' · ')};
+  },
+
+  // Limpa registos antigos (por exemplo, do tempo do Bubble) e recomeça
+  async reparar(){
+    try{
+      const regs = navigator.serviceWorker ? await navigator.serviceWorker.getRegistrations() : [];
+      for(const r of regs){
+        try{ const sub = await r.pushManager.getSubscription(); if(sub) await sub.unsubscribe(); }catch(e){}
+        if(r.scope.indexOf('/push/') > -1){ try{ await r.unregister(); }catch(e){} }
+      }
+    }catch(e){}
+    try{ localStorage.setItem('linguai:avisosReparar', 'sim'); }catch(e){}
+    location.reload();
   },
 
   // Cartão do Perfil
   cartao(){
     if(!this.disponivel()) return '';
     if(this.concedida() && !this.inscrito()){
-      return `<div class="cartao av-cartao">
+      return `<div class="cartao av-cartao" id="avCartao">
         <div class="av-t">🔔 Quase lá</div>
         <p class="av-d">Autorizaste as notificações, mas o registo ainda não terminou.</p>
-        <button class="btn" id="avLigar" style="margin-top:14px;">Terminar registo</button>
+        ${this.falhou ? `<div class="av-erro">${this.falhou}</div>` : ''}
+        <button class="btn" id="avLigar" style="margin-top:14px;">${this.falhou ? 'Reparar e tentar outra vez' : 'Terminar registo'}</button>
       </div>`;
     }
     if(this.concedida()){
@@ -3120,11 +3728,20 @@ const Avisos = {
     const b = document.getElementById('avLigar');
     if(!b) return;
     b.onclick = async () => {
+      // Já falhou uma vez: limpa os registos antigos e recomeça
+      if(this.falhou){ b.disabled = true; b.textContent = 'A reparar…'; return this.reparar(); }
       b.disabled = true;
+      b.textContent = 'A registar…';
       await this.pedir();
-      // O registo fecha um instante depois: esperar por ele, até 6 segundos
-      for(let i = 0; i < 12 && !this.inscrito(); i++){
+      // O registo fecha um instante depois: esperar por ele, até 10 segundos
+      for(let i = 0; i < 20 && !this.inscrito(); i++){
         await new Promise(r => setTimeout(r, 500));
+      }
+      if(this.concedida() && !this.inscrito()){
+        const d = await this.diagnostico();
+        const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+        this.falhou = esc(d.simples) + (d.detalhe ? `<small>${esc(d.detalhe)}</small>` : '');
+        console.warn('[Lingu.AI] Avisos não registados:', d.simples, '|', d.detalhe);
       }
       Rota.ir(Estado.vista === 'perfil' ? 'perfil' : 'inicio');
     };
@@ -3442,6 +4059,10 @@ const Percurso = {
         ${acharIdioma(Estado.destino, IDIOMAS[1]).n} · ${this.nivel()} · ${feitas} de ${this.aulas.length} aulas</p>
 
       <div class="pc-barra"><div style="width:${pct}%"></div></div>
+      ${prox === -1 ? `<div class="cartao ct-cartao" style="margin-bottom:14px;">
+        <div class="ct-t">🎓 Percurso concluído!</div>
+        <p class="ct-d">Parabéns! Descarrega o teu certificado de nível ${this.nivel()}.</p>
+        <button class="btn" id="ctDescarregar" style="margin-top:12px;">Descarregar certificado</button></div>` : ''}
 
       <div class="pc-lista">
         ${this.aulas.map((a, i) => {
@@ -3464,6 +4085,7 @@ const Percurso = {
 
     document.getElementById('pcSair').onclick = () => Rota.ir('praticar');
     document.getElementById('pcRefazer').onclick = () => this.perguntarInteresses();
+    Certificado.ligar();
     document.querySelectorAll('#v-modulo [data-aula]').forEach(b => {
       b.onclick = () => this.verAula(Number(b.dataset.aula));
     });
@@ -4479,8 +5101,111 @@ const Jogo = {
    MÓDULO: LOGIN
    As palavras-passe vão para o servidor, que trata da sessão.
    ══════════════════════════════════════════════════════════ */
+/* ══════════════════════════════════════════════════════════
+   TELEMÓVEL — contas com número (código por SMS)
+   A conta de telemóvel usa por dentro o "email" <número>@tel.linguai.top.
+   O código do país começa sempre pelo país onde a pessoa está.
+   ══════════════════════════════════════════════════════════ */
+const Telefone = {
+  DOMINIO: 'tel.linguai.top',
+  // [ISO, indicativo, nome] — os mais usados primeiro
+  PAISES: [
+    ['MZ','258','Moçambique'],['AO','244','Angola'],['PT','351','Portugal'],['BR','55','Brasil'],['ZA','27','África do Sul'],
+    ['CV','238','Cabo Verde'],['GW','245','Guiné-Bissau'],['ST','239','São Tomé e Príncipe'],['TL','670','Timor-Leste'],['MO','853','Macau'],
+    ['ZW','263','Zimbabué'],['MW','265','Malawi'],['TZ','255','Tanzânia'],['ZM','260','Zâmbia'],['SZ','268','Essuatíni'],
+    ['NA','264','Namíbia'],['BW','267','Botsuana'],['LS','266','Lesoto'],['MG','261','Madagáscar'],['KE','254','Quénia'],
+    ['CD','243','RD Congo'],['CG','242','Congo'],['NG','234','Nigéria'],['GH','233','Gana'],['SN','221','Senegal'],
+    ['CM','237','Camarões'],['CI','225','Costa do Marfim'],['ET','251','Etiópia'],['UG','256','Uganda'],['RW','250','Ruanda'],
+    ['EG','20','Egipto'],['MA','212','Marrocos'],['GQ','240','Guiné Equatorial'],['GB','44','Reino Unido'],['FR','33','França'],
+    ['ES','34','Espanha'],['DE','49','Alemanha'],['IT','39','Itália'],['NL','31','Países Baixos'],['BE','32','Bélgica'],
+    ['CH','41','Suíça'],['LU','352','Luxemburgo'],['IE','353','Irlanda'],['US','1','Estados Unidos'],['CA','1','Canadá'],
+    ['AE','971','Emirados Árabes'],['SA','966','Arábia Saudita'],['QA','974','Catar'],['CN','86','China'],['IN','91','Índia'],
+    ['AR','54','Argentina'],['MX','52','México'],['AU','61','Austrália']
+  ],
+  FUSOS: {'Africa/Maputo':'MZ','Africa/Luanda':'AO','Europe/Lisbon':'PT','Atlantic/Madeira':'PT','Atlantic/Azores':'PT','America/Sao_Paulo':'BR',
+    'Africa/Johannesburg':'ZA','Atlantic/Cape_Verde':'CV','Africa/Bissau':'GW','Africa/Sao_Tome':'ST','Asia/Dili':'TL','Asia/Macau':'MO',
+    'Africa/Harare':'ZW','Africa/Blantyre':'MW','Africa/Dar_es_Salaam':'TZ','Africa/Lusaka':'ZM','Africa/Windhoek':'NA','Africa/Gaborone':'BW',
+    'Europe/London':'GB','Europe/Paris':'FR','Europe/Madrid':'ES','Europe/Berlin':'DE','America/New_York':'US'},
+
+  bandeira(iso){ return String.fromCodePoint(...[...iso].map(c => 0x1F1E6 + c.charCodeAt(0) - 65)); },
+  ehTel(email){ return new RegExp('^\\d{9,15}@' + this.DOMINIO.replace(/\./g, '\\.') + '$').test(String(email || '')); },
+  emailDe(numero){ return numero + '@' + this.DOMINIO; },
+  // Mostra "+258 84 123 4567" em vez do email interno
+  mostrar(email){
+    if(!this.ehTel(email)) return email;
+    const n = String(email).split('@')[0];
+    const p = this.PAISES.map(x => x[1]).sort((a, b) => b.length - a.length).find(d => n.startsWith(d)) || '';
+    const l = n.slice(p.length);
+    const resto = l.length === 9 ? l.replace(/^(\d{2})(\d{3})(\d{4})$/, '$1 $2 $3')
+               : l.length === 10 ? l.replace(/^(\d{3})(\d{3})(\d{4})$/, '$1 $2 $3')
+               : l.replace(/(\d{3})(?=\d)/g, '$1 ');
+    return `+${p} ${resto}`.trim();
+  },
+
+  // País a usar: o que a pessoa escolheu antes; senão o do fuso horário; o servidor corrige pelo IP
+  escolhido(){
+    try{ const g = localStorage.getItem('linguai:paisTel'); if(g && this.PAISES.some(x => x[0] === g)) return g; }catch(e){}
+    try{ const f = Intl.DateTimeFormat().resolvedOptions().timeZone; if(this.FUSOS[f]) return this.FUSOS[f]; }catch(e){}
+    return 'MZ';
+  },
+  async perguntarServidor(){
+    if(this._servidor !== undefined) return this._servidor;
+    try{
+      const r = await Rede.noutra(CFG.sms, 'pais', {});
+      this._servidor = (r && r.pais && this.PAISES.some(x => x[0] === r.pais)) ? r.pais : '';
+    }catch(e){ this._servidor = ''; }
+    return this._servidor;
+  },
+
+  campoHTML(){
+    const atual = this.escolhido();
+    return `<div class="tel-linha">
+      <select id="lgPais" class="campo tel-pais" aria-label="Código do país">
+        ${this.PAISES.map(([iso, d, n]) => `<option value="${iso}" ${iso === atual ? 'selected' : ''}>${this.bandeira(iso)} +${d}  ${n}</option>`).join('')}
+      </select>
+      <input id="lgTel" class="campo tel-num" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="84 123 4567">
+    </div>`;
+  },
+  ligarCampo(){
+    const sel = document.getElementById('lgPais');
+    if(!sel) return;
+    const mostrarCurto = () => {
+      // Fechado, o seletor mostra só a bandeira e o indicativo
+      [...sel.options].forEach(o => { const p = this.PAISES.find(x => x[0] === o.value); o.textContent = `${this.bandeira(p[0])} +${p[1]}  ${p[2]}`; });
+      const p = this.PAISES.find(x => x[0] === sel.value);
+      if(p) sel.options[sel.selectedIndex].textContent = `${this.bandeira(p[0])} +${p[1]}`;
+    };
+    sel.onfocus = () => [...sel.options].forEach(o => { const p = this.PAISES.find(x => x[0] === o.value); o.textContent = `${this.bandeira(p[0])} +${p[1]}  ${p[2]}`; });
+    sel.onblur = mostrarCurto;
+    sel.onchange = () => { sel.dataset.mexeu = '1'; try{ localStorage.setItem('linguai:paisTel', sel.value); }catch(e){} mostrarCurto(); };
+    mostrarCurto();
+    // Se a pessoa ainda não escolheu, o servidor diz o país pelo sítio de onde está a ligar
+    let guardado = '';
+    try{ guardado = localStorage.getItem('linguai:paisTel') || ''; }catch(e){}
+    if(!guardado){
+      this.perguntarServidor().then(iso => {
+        if(iso && !sel.dataset.mexeu && document.body.contains(sel)){ sel.value = iso; mostrarCurto(); }
+      });
+    }
+  },
+  // Número completo (só dígitos) a partir do país e do número escrito
+  ler(){
+    const sel = document.getElementById('lgPais'), campo = document.getElementById('lgTel');
+    if(!sel || !campo) return '';
+    const p = this.PAISES.find(x => x[0] === sel.value);
+    let local = campo.value.replace(/\D/g, '');
+    if(local.startsWith('00')) return local.slice(2);            // escreveu já com o indicativo internacional
+    if(campo.value.trim().startsWith('+')) return local;
+    if(p && local.startsWith(p[1]) && local.length > p[1].length + 7) return local;   // repetiu o indicativo
+    local = local.replace(/^0+/, '');
+    if(local.length < 6 || local.length > 12) return '';
+    return (p ? p[1] : '') + local;
+  }
+};
+
 const Login = {
   modo:'entrar',   // 'entrar' | 'criar' | 'esqueci'
+  via:(() => { try{ return localStorage.getItem('linguai:loginVia') === 'tel' ? 'tel' : 'email'; }catch(e){ return 'email'; } })(),
 
   abrir(){
     document.body.classList.add('em-login');
@@ -4497,6 +5222,7 @@ const Login = {
   ver(){
     const criar = this.modo === 'criar';
     const esqueci = this.modo === 'esqueci';
+    const tel = this.via === 'tel';
 
     document.getElementById('v-login').innerHTML = `
       <div class="lg-topo">
@@ -4507,18 +5233,26 @@ const Login = {
         </svg>
         <div class="lg-nome">Lingu<b>.AI</b></div>
         <p class="lg-lema">${esqueci
-          ? 'Escreve o teu email e enviamos-te um link.'
+          ? (tel ? 'Escreve o teu número e enviamos-te um SMS com um link.' : 'Escreve o teu email e enviamos-te um link.')
           : criar ? 'Cria a tua conta e escolhe as tuas línguas.'
                   : 'Bem-vindo de volta.'}</p>
+      </div>
+
+      <div class="lg-via" role="group" aria-label="Entrar com">
+        <button type="button" data-via="email" class="${tel ? '' : 'on'}" aria-pressed="${!tel}">Email</button>
+        <button type="button" data-via="tel" class="${tel ? 'on' : ''}" aria-pressed="${tel}">Telemóvel</button>
       </div>
 
       ${criar ? `
         <label class="rotulo">Nome</label>
         <input id="lgNome" class="campo" type="text" autocomplete="name" placeholder="Como te chamas?">` : ''}
 
-      <label class="rotulo" ${criar ? 'style="margin-top:14px;"' : ''}>Email</label>
-      <input id="lgEmail" class="campo" type="email" autocomplete="email"
-             inputmode="email" placeholder="o.teu@email.com">
+      ${tel ? `
+        <label class="rotulo" ${criar ? 'style="margin-top:14px;"' : ''}>Número de telemóvel</label>
+        ${Telefone.campoHTML()}` : `
+        <label class="rotulo" ${criar ? 'style="margin-top:14px;"' : ''}>Email</label>
+        <input id="lgEmail" class="campo" type="email" autocomplete="email"
+               inputmode="email" placeholder="o.teu@email.com">`}
 
       ${!esqueci ? `
         <label class="rotulo" style="margin-top:14px;">Palavra-passe</label>
@@ -4532,7 +5266,7 @@ const Login = {
       <div id="lgErro" class="pg-erro" style="display:none;"></div>
 
       <button class="btn" id="lgAcao" style="margin-top:20px;">
-        ${esqueci ? 'Enviar link' : criar ? 'Criar conta' : 'Entrar'}
+        ${esqueci ? (tel ? 'Enviar SMS' : 'Enviar link') : criar ? 'Criar conta' : 'Entrar'}
       </button>
 
       ${!esqueci ? `<button class="lg-link" id="lgEsqueci">Esqueci-me da palavra-passe</button>` : ''}
@@ -4543,7 +5277,8 @@ const Login = {
           : criar
             ? '<span>Já tens conta?</span> <button class="lg-troca" data-modo="entrar">Entrar</button>'
             : '<span>Ainda não tens conta?</span> <button class="lg-troca" data-modo="criar">Criar conta</button>'}
-      </div>`;
+      </div>
+      <div style="text-align:center;font-size:11px;color:var(--texto-suave);opacity:.6;margin-top:18px;">versão ${VERSAO_APP}</div>`;
 
     const olho = document.getElementById('lgOlho');
     if(olho) olho.onclick = () => {
@@ -4558,10 +5293,18 @@ const Login = {
     document.querySelectorAll('#v-login [data-modo]').forEach(b => {
       b.onclick = () => { this.modo = b.dataset.modo; this.ver(); };
     });
+    document.querySelectorAll('#v-login [data-via]').forEach(b => {
+      b.onclick = () => {
+        this.via = b.dataset.via;
+        try{ localStorage.setItem('linguai:loginVia', this.via); }catch(e){}
+        this.ver();
+      };
+    });
+    Telefone.ligarCampo();
 
     document.getElementById('lgAcao').onclick = e => this.agir(e.currentTarget);
 
-    ['lgEmail','lgSenha','lgNome'].forEach(id => {
+    ['lgEmail','lgTel','lgSenha','lgNome'].forEach(id => {
       const el = document.getElementById(id);
       if(el) el.onkeydown = ev => { if(ev.key === 'Enter') document.getElementById('lgAcao').click(); };
     });
@@ -4573,7 +5316,7 @@ const Login = {
       <div class="lg-topo" style="padding-top:44px;">
         <div style="font-size:48px;margin-bottom:14px;">🔑</div>
         <div class="lg-nome" style="font-size:21px;">Nova palavra-passe</div>
-        <p class="lg-lema">Para a conta<br><b>${email.replace(/[<>&"]/g, '')}</b></p>
+        <p class="lg-lema">Para a conta<br><b>${Telefone.mostrar(email).replace(/[<>&"]/g, '')}</b></p>
       </div>
       <label class="rotulo">Palavra-passe nova</label>
       <div class="lg-senha">
@@ -4617,12 +5360,13 @@ const Login = {
     campo.focus();
   },
 
-  verConfirmar(email){
+  verConfirmar(email, aviso){
+    const porSMS = Telefone.ehTel(email);
     document.getElementById('v-login').innerHTML = `
       <div class="lg-topo" style="padding-top:44px;">
-        <div style="font-size:48px;margin-bottom:14px;">📬</div>
+        <div style="font-size:48px;margin-bottom:14px;">${porSMS ? '📱' : '📬'}</div>
         <div class="lg-nome" style="font-size:21px;">Escreve o código</div>
-        <p class="lg-lema">Enviámos 6 dígitos para<br><b>${email}</b></p>
+        <p class="lg-lema">Enviámos 6 dígitos ${porSMS ? 'por SMS ' : ''}para<br><b>${Telefone.mostrar(email).replace(/[<>&"]/g, '')}</b></p>
       </div>
 
       <div class="cod-caixa" id="codCaixa">
@@ -4635,8 +5379,12 @@ const Login = {
       <button class="lg-link" id="lgReenviar">Não recebi — enviar outro</button>
 
       <div class="lg-fundo">
-        <button class="lg-troca" id="lgOutroEmail">Usar outro email</button>
+        <button class="lg-troca" id="lgOutroEmail">${porSMS ? 'Usar outro número' : 'Usar outro email'}</button>
       </div>`;
+    if(aviso){
+      const av = document.getElementById('lgConfErro');
+      av.textContent = aviso; av.style.display = 'block';
+    }
 
     document.getElementById('lgOutroEmail').onclick = () => {
       try{ localStorage.removeItem('linguai:porConfirmar'); }catch(err){}
@@ -4695,7 +5443,7 @@ const Login = {
       }catch(err){
         bt.disabled = false;
         bt.textContent = 'Confirmar';
-        erro.textContent = 'Código errado. Confirma os 6 dígitos do email.';
+        erro.textContent = porSMS ? 'Código errado. Confirma os 6 dígitos do SMS.' : 'Código errado. Confirma os 6 dígitos do email.';
         erro.style.display = 'block';
         casas.forEach(x => { x.value = ''; });
         casas[0].focus();
@@ -4707,8 +5455,9 @@ const Login = {
       bt.disabled = true;
       bt.textContent = 'A enviar…';
       try{
-        await Rede.correr('reenviar_codigo', {email});
-        bt.textContent = 'Enviado ✓ — vê o teu email';
+        if(porSMS) await Rede.noutra(CFG.sms, 'reenviar_codigo', {telefone: email.split('@')[0]});
+        else await Rede.correr('reenviar_codigo', {email});
+        bt.textContent = porSMS ? 'Enviado ✓ — vê as tuas mensagens' : 'Enviado ✓ — vê o teu email';
         setTimeout(() => { bt.disabled = false; bt.textContent = 'Não recebi — enviar outro'; }, 30000);
       }catch(err){
         bt.disabled = false;
@@ -4722,17 +5471,21 @@ const Login = {
     const falhar = m => {
       erro.textContent = m; erro.style.display = 'block';
       botao.disabled = false;
-      botao.textContent = this.modo === 'esqueci' ? 'Enviar link' : this.modo === 'criar' ? 'Criar conta' : 'Entrar';
+      botao.textContent = this.modo === 'esqueci' ? (this.via === 'tel' ? 'Enviar SMS' : 'Enviar link') : this.modo === 'criar' ? 'Criar conta' : 'Entrar';
     };
     erro.style.display = 'none';
 
-    const email = (document.getElementById('lgEmail').value || '').trim().toLowerCase();
+    const tel = this.via === 'tel';
+    const numero = tel ? Telefone.ler() : '';
+    const email = tel ? (numero ? Telefone.emailDe(numero) : '')
+                      : (document.getElementById('lgEmail').value || '').trim().toLowerCase();
     const senhaEl = document.getElementById('lgSenha');
     const senha = senhaEl ? senhaEl.value : '';
     const nomeEl = document.getElementById('lgNome');
     const nome = nomeEl ? nomeEl.value.trim() : '';
 
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return falhar('Escreve um email válido.');
+    if(tel && !numero) return falhar('Escreve o teu número de telemóvel (sem o indicativo do país).');
+    if(!tel && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return falhar('Escreve um email válido.');
     if(this.modo === 'criar' && !nome) return falhar('Escreve o teu nome.');
     if(this.modo !== 'esqueci' && senha.length < 8) return falhar('A palavra-passe tem de ter pelo menos 8 caracteres.');
 
@@ -4740,6 +5493,18 @@ const Login = {
     botao.innerHTML = 'Um momento <span class="pontos"><i></i><i></i><i></i></span>';
 
     try{
+      if(this.modo === 'esqueci' && tel){
+        await Rede.noutra(CFG.sms, 'recuperar_senha', {telefone: numero});
+        document.getElementById('v-login').innerHTML = `
+          <div class="lg-topo" style="padding-top:60px;">
+            <div style="font-size:48px;margin-bottom:14px;">📱</div>
+            <div class="lg-nome" style="font-size:20px;">Vê as tuas mensagens</div>
+            <p class="lg-lema">Se houver conta com <b>${Telefone.mostrar(email)}</b>, enviámos um SMS com um link para criares uma nova palavra-passe.</p>
+          </div>
+          <button class="btn btn-calmo" id="lgVoltar" style="margin-top:22px;">Voltar</button>`;
+        document.getElementById('lgVoltar').onclick = () => { this.modo = 'entrar'; this.ver(); };
+        return;
+      }
       if(this.modo === 'esqueci'){
         await Rede.correr('recuperar_senha', {email});
         document.getElementById('v-login').innerHTML = `
@@ -4753,9 +5518,18 @@ const Login = {
         return;
       }
 
-      let r;
-      if(this.modo === 'criar'){
-        r = await Rede.correr('criar_conta', {email, senha, nome});
+      let r, avisoSMS = '';
+      if(this.modo === 'criar' && tel){
+        // A conta de telemóvel cria-se na linguai-sms (que manda o código por SMS)
+        r = await Rede.noutra(CFG.sms, 'criar_conta', {telefone: numero, senha, nome, convite: Convites.pendente()});
+        if(r && r.erro && !r.email) return falhar(r.erro);
+        if(r && r.erro) avisoSMS = r.erro;                 // conta criada, mas o SMS falhou
+        Convites.limpar();
+        try{ await Rede.correr('entrar', {email, senha}); }catch(err){}
+        r = {};
+      }else if(this.modo === 'criar'){
+        r = await Rede.correr('criar_conta', {email, senha, nome, convite: Convites.pendente()});
+        if(r && !r.erro) Convites.limpar();
         // O criar_conta não devolve token — entramos logo a seguir para o obter
         if(!Rede.token()){
           try{ await Rede.correr('entrar', {email, senha}); }catch(err){}
@@ -4769,7 +5543,7 @@ const Login = {
       // Conta criada mas email por confirmar
       if(this.modo === 'criar' || (r && r.confirmado === 'nao')){
         try{ localStorage.setItem('linguai:porConfirmar', email); }catch(err){}
-        return this.verConfirmar(email);
+        return this.verConfirmar(email, typeof avisoSMS === 'string' ? avisoSMS : '');
       }
 
       this.fechar();
@@ -4778,9 +5552,11 @@ const Login = {
       else{ Nucleo.pintarPar(); Nucleo.pintarNav(); Rota.ir('inicio'); }
 
     }catch(e){
+      if(e && e.estado === 429) return falhar('Muitas tentativas seguidas. Espera 15 minutos e tenta outra vez.');
+      if(e && e.estado === 403 && /bloqueada/.test(e.message || '')) return falhar('Esta conta foi suspensa. Se achas que é engano, fala connosco.');
       falhar(this.modo === 'criar'
-        ? 'Não consegui criar a conta. Talvez este email já esteja registado.'
-        : 'Email ou palavra-passe errados.');
+        ? (tel ? 'Não consegui criar a conta. Talvez este número já esteja registado.' : 'Não consegui criar a conta. Talvez este email já esteja registado.')
+        : (tel ? 'Número ou palavra-passe errados.' : 'Email ou palavra-passe errados.'));
     }
   }
 };
@@ -6502,9 +7278,15 @@ const Nucleo = {
     // Veio pelo link "criar nova palavra-passe" do email?
     try{
       const q = new URLSearchParams(location.search);
-      if(q.get('recuperar') && q.get('email')){
+      // Convite de um amigo (?convite=XXXX) e página pedida pelos emails (?pagina=planos)
+      Convites.lerDoLink(q);
+      const pg = q.get('pagina');
+      if(['planos','perfil','inicio','praticar'].includes(pg)){ try{ localStorage.setItem('linguai:irPara', pg); }catch(e){} }
+      if((q.get('convite') || pg) && !q.get('recuperar')){ try{ history.replaceState(null, '', location.pathname); }catch(e){} }
+      if(q.get('recuperar') && (q.get('email') || q.get('tel'))){
+        const tel = String(q.get('tel') || '').replace(/\D/g, '');
         Login.abrir();
-        Login.verNovaSenha(q.get('email').trim().toLowerCase(), q.get('recuperar'));
+        Login.verNovaSenha(tel ? Telefone.emailDe(tel) : q.get('email').trim().toLowerCase(), q.get('recuperar'));
         return;
       }
     }catch(e){}
@@ -6538,8 +7320,11 @@ const Nucleo = {
     this.pintarPar();
     this.pintarNav();
     this.pintarTextos();
-    Rota.ir(Estado.vista);
+    let irPara = '';
+    try{ irPara = localStorage.getItem('linguai:irPara') || ''; localStorage.removeItem('linguai:irPara'); }catch(e){}
+    Rota.ir(irPara || Estado.vista);
     Interface.vigiar();
+    Minutos.comecar();
     Vigia.comecar();
     Avisos.iniciar();
     Pagamento.retomar();        // se fechou a app a meio de um pagamento
