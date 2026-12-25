@@ -1,4 +1,4 @@
-<!-- LINGUAI-VERSAO-55 · leque da semana, missões e exercícios vivos · live -->
+<!-- LINGUAI-VERSAO-56 · baralho de praticar e tradutor ao vivo · live -->
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -1104,6 +1104,87 @@ body.em-exercicio .xe{padding-bottom:190px;}
 .ggl i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--indigo);color:#fff;font:800 17px/28px 'Outfit',sans-serif;}
 .ou{display:flex;align-items:center;gap:12px;font-size:13.500px;font-weight:600;color:var(--texto-suave);margin-top:13px;}.ou::before,.ou::after{content:'';flex:1;height:1.500px;background:#D9E0C6;}
 @media (prefers-reduced-motion:reduce){.lv,.xe-q,.xo-o,.xo-par,.te,.hoje-b svg,.xe-som,.xr{animation:none!important;}}
+
+/* ══ v56 · baralho de praticar e tradutor ao vivo ══ */
+.p-traduz{background:#FF9F1C;}
+#listaPraticas{display:block;}
+.bc{position:relative;border-radius:28px 28px 0 0;margin-top:-20px;color:var(--indigo);animation:cartaSobe .5s calc(var(--i)*45ms) cubic-bezier(.3,1.250,.45,1) backwards;}
+.bc:first-child{margin-top:0;}.bc:last-child{border-radius:28px;}
+.bc + .bc{box-shadow:0 -5px 14px -5px rgba(10,10,74,.3);}
+.bc.p-percurso{color:#fff;}
+.bc-t{display:flex;align-items:center;gap:13px;width:100%;height:72px;padding:0 20px 18px;text-align:left;color:inherit;font-family:'Outfit',system-ui,sans-serif;font-size:19px;font-weight:700;letter-spacing:-.01em;transition:font-size .35s,height .35s;}
+.bc:last-child .bc-t{height:58px;padding-bottom:4px;}
+.bc-t svg{width:26px;height:26px;flex:0 0 auto;transition:transform .45s cubic-bezier(.3,1.700,.5,1);}
+.p-percurso .bc-t,.p-percurso .bc-b{color:var(--verde);}
+.bc.on .bc-t{font-size:27px;height:64px;padding-bottom:0;}
+.bc.on .bc-t svg{transform:scale(1.250) rotate(-6deg);}
+.bc-d{height:0;overflow:hidden;padding:0 20px;opacity:0;transition:height .48s cubic-bezier(.3,1.200,.4,1),opacity .25s;}
+.bc.on .bc-d{height:252px;opacity:1;}.bc.on:last-child .bc-d{height:236px;}
+.bc-d p{font-size:15px;font-weight:500;line-height:1.35;height:41px;}
+.bc-b{display:flex;align-items:center;justify-content:space-between;width:100%;height:56px;border-radius:19px;padding:0 20px;background:var(--indigo);color:#fff;font-family:'Outfit',system-ui,sans-serif;font-size:19px;font-weight:700;transition:transform .15s;}
+.bc-b:active{transform:scale(.97);}.bc-b svg{width:24px;height:24px;}
+.p-percurso .bc-b{background:var(--verde);color:var(--indigo);}
+.cn{height:104px;margin:4px 0 12px;display:flex;align-items:center;justify-content:center;gap:10px;font-family:'Outfit',system-ui,sans-serif;font-weight:700;}
+.bc:not(.on) .cn *{animation:none!important;}
+.cn svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:2.200;stroke-linecap:round;stroke-linejoin:round;}
+/* percurso: os passos acendem um a um */
+.cn-perc{gap:0;}.cn-perc i{font-style:normal;width:46px;height:46px;border-radius:50%;background:#2B2B78;color:#D5D5F2;display:flex;align-items:center;justify-content:center;font-size:20px;animation:cnAcende 4s calc(var(--n)*.5s) infinite;}
+.cn-perc i svg{width:24px;height:24px;}.cn-perc u{flex:1;max-width:22px;height:5px;background:#2B2B78;}
+@keyframes cnAcende{0%{background:#2B2B78;color:#D5D5F2;transform:none;}7%{transform:scale(1.220);}12%,50%{background:#B8F12B;color:#0A0A4A;transform:none;}58%,100%{background:#2B2B78;color:#D5D5F2;}}
+/* lições: a frase vira e mostra o significado */
+.cn-lic{perspective:700px;}.cn-vira{position:relative;width:min(230px,80%);height:88px;transform-style:preserve-3d;animation:cnVira 4.200s infinite cubic-bezier(.4,0,.2,1);}
+.cn-vira b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:24px;background:#fff;font-size:33px;backface-visibility:hidden;-webkit-backface-visibility:hidden;}
+.cn-vira b:last-child{background:var(--indigo);color:var(--amarelo);transform:rotateX(180deg);}
+@keyframes cnVira{0%,34%{transform:none;}48%,84%{transform:rotateX(180deg);}98%,100%{transform:rotateX(360deg);}}
+/* conversação: os balões respondem */
+.cn-conv{display:grid;grid-template:1fr 1fr/1fr 1fr;align-items:center;gap:0 8px;}
+.cn-conv span{font-size:20px;padding:9px 18px;border-radius:21px;animation:cnBalao 3.800s infinite;}
+.cn-conv .a{grid-area:1/2;justify-self:end;background:var(--indigo);color:#fff;border-bottom-right-radius:5px;}
+.cn-conv .b,.cn-conv .c{grid-area:2/1;justify-self:start;background:#fff;border-bottom-left-radius:5px;}
+.cn-conv .b{display:flex;gap:5px;padding:16px 18px;animation:cnPensa 3.800s infinite;}.cn-conv .b i{width:8px;height:8px;border-radius:50%;background:var(--indigo);animation:cnPonto .7s infinite alternate;}.cn-conv .b i:nth-child(2){animation-delay:.15s;}.cn-conv .b i:nth-child(3){animation-delay:.3s;}
+.cn-conv .c{animation:cnResp 3.800s infinite;}
+@keyframes cnBalao{0%{opacity:0;transform:translateY(22px) scale(.6);}9%,92%{opacity:1;transform:none;}100%{opacity:0;}}
+@keyframes cnPensa{0%,18%{opacity:0;transform:scale(.6);}24%,46%{opacity:1;transform:none;}48%,100%{opacity:0;}}
+@keyframes cnResp{0%,47%{opacity:0;transform:translateY(12px) scale(.7);}56%,92%{opacity:1;transform:none;}100%{opacity:0;}}
+@keyframes cnPonto{to{transform:translateY(-6px);}}
+/* verbos: a roda dos tempos */
+.cn-verb{font-size:34px;gap:14px;}.cn-verb em{font-style:normal;height:62px;min-width:138px;padding:0 20px;border-radius:21px;background:#fff;overflow:hidden;text-align:center;}
+.cn-verb em b{display:block;height:62px;line-height:62px;animation:cnRoda 4.500s infinite cubic-bezier(.5,0,.2,1);}
+@keyframes cnRoda{0%,22%{transform:none;}32%,55%{transform:translateY(-62px);}65%,88%{transform:translateY(-124px);}98%,100%{transform:translateY(-186px);}}
+/* escrita: o erro risca-se e corrige-se */
+.cn-esc span{background:#EDF3DA;border-radius:22px;padding:19px 20px;font-size:23px;white-space:nowrap;}
+.cn-esc s{text-decoration:none;background:linear-gradient(var(--coral),var(--coral)) 0 58%/0 4px no-repeat;animation:cnRisca 3.800s infinite;}.cn-esc b{display:inline-block;background:var(--verde);border-radius:9px;padding:1px 8px;animation:cnCerto 3.800s infinite;}
+@keyframes cnRisca{0%,18%{background-size:0 4px;}32%,92%{background-size:100% 4px;}100%{background-size:0 4px;}}
+@keyframes cnCerto{0%,34%{opacity:0;transform:scale(.4);}44%,92%{opacity:1;transform:none;}100%{opacity:0;}}
+/* vocabulário: as imagens saltam à vez */
+.cn-voc i{width:82px;height:82px;border-radius:25px;background:#fff;display:flex;align-items:center;justify-content:center;animation:cnSalta 3s infinite;}.cn-voc i:nth-child(2){animation-delay:1s;}.cn-voc i:nth-child(3){animation-delay:2s;}.cn-voc svg{width:44px;height:44px;}
+@keyframes cnSalta{0%{background:#fff;}9%{transform:translateY(-14px) rotate(-5deg);}14%,28%{background:var(--indigo);color:var(--verde);transform:none;}34%,100%{background:#fff;color:var(--indigo);transform:none;}}
+/* tradutor: a voz entra de um lado e sai do outro */
+.cn-trad{gap:12px;}.cn-trad span,.cn-trad b{font-size:23px;padding:13px 16px;border-radius:20px;background:#fff;white-space:nowrap;}.cn-trad b{background:var(--indigo);color:var(--verde);animation:cnResp 3.200s infinite;}
+.cn-trad em{display:flex;align-items:center;gap:4px;height:46px;}.cn-trad em i{width:5px;height:100%;border-radius:3px;background:var(--indigo);transform:scaleY(.2);animation:cnOnda .62s calc(var(--n)*-.11s) infinite alternate ease-in-out;}
+@keyframes cnOnda{to{transform:scaleY(1);}}
+/* no início, um card de cada vez chama a atenção */
+#atalhoRapido .pratica .ic svg{animation:icAcena 14s infinite;}
+#atalhoRapido .pratica:nth-child(2) .ic svg{animation-delay:2s;}#atalhoRapido .pratica:nth-child(3) .ic svg{animation-delay:4s;}#atalhoRapido .pratica:nth-child(4) .ic svg{animation-delay:6s;}#atalhoRapido .pratica:nth-child(5) .ic svg{animation-delay:8s;}#atalhoRapido .pratica:nth-child(6) .ic svg{animation-delay:10s;}#atalhoRapido .pratica:nth-child(7) .ic svg{animation-delay:12s;}
+@keyframes icAcena{0%,1%,8%,100%{transform:none;}3%{transform:scale(1.280) rotate(-10deg);}5%{transform:scale(1.150) rotate(9deg);}}
+
+/* Tradutor ao vivo */
+.tr-lado{font-size:15px;}
+.tv-p{display:flex;flex-direction:column;align-items:center;background:var(--indigo);border-radius:30px;padding:22px 18px 18px;margin-top:12px;color:#fff;}
+.tv-p .gr-botao{width:96px;height:96px;background:var(--verde);}.tv-p .gr-botao svg{fill:var(--indigo);width:36px;height:36px;}
+.tv-p .gr-botao.a-gravar{background:var(--fogo);animation:tvPulsa 1.300s ease-in-out infinite;}
+@keyframes tvPulsa{50%{box-shadow:0 0 0 15px rgba(255,114,98,.25);}}
+.tv-ondas{display:flex;align-items:center;justify-content:center;gap:5px;height:34px;margin-top:14px;}
+.tv-ondas i{width:6px;height:100%;border-radius:4px;background:var(--verde);transform:scaleY(.16);transition:transform .3s;}
+.tv-p:has(.a-gravar) .tv-ondas i{animation:cnOnda .55s calc(var(--n)*-.13s) infinite alternate ease-in-out;}
+.tv-p .gr-dica{color:#fff;font-size:16px;font-weight:600;margin-top:10px;}.tv-p .gr-dica-erro{color:#FFB3A8;}
+.tv-parcial{font-style:normal;font-size:17px;font-weight:500;color:var(--indigo);text-align:center;margin:12px 6px 0;}
+.tv-seg{border-radius:24px;padding:16px 18px;animation:cartaSobe .42s cubic-bezier(.3,1.300,.45,1) backwards;}
+.tv-trad{font-family:'Outfit',system-ui,sans-serif;font-size:25px;font-weight:700;line-height:1.2;letter-spacing:-.015em;}
+.tv-orig{font-size:15px;font-weight:500;margin-top:6px;}
+.tv-seg:last-child{background:var(--verde);}.tv-seg:last-child .tv-orig{color:var(--indigo);}
+.tv-saida-r{font-size:14px;}.tv-saida-op button{font-size:14px;min-height:46px;}.tv-saida-n,.tv-vazio{font-size:14px;}
+@media (prefers-reduced-motion:reduce){.bc,.cn *,.pratica .ic svg,.tv-ondas i,.tv-seg{animation:none!important;}.bc-d,.bc-t{transition:none;}}
 </style>
 </head>
 <body>
@@ -1193,7 +1274,7 @@ body.em-exercicio .xe{padding-bottom:190px;}
    │  Resend) estão nos segredos das Edge Functions.        │
    └────────────────────────────────────────────────────────┘ */
 // Aparece no fundo do ecrã de entrada, para se saber que versão está aberta
-const VERSAO_APP = '55';
+const VERSAO_APP = '56';
 
 const CFG = {
   google:false,        // passa a true quando a entrada com Google estiver configurada
@@ -1895,8 +1976,7 @@ const Ecras = {
 
   // ── Praticar ────────────────────────────────────────
   praticar(){
-    document.getElementById('listaPraticas').innerHTML =
-      PRATICAS.map(p => this.botaoPratica(p)).join('');
+    Baralho.pintar(document.getElementById('listaPraticas'));
     this.ligarPraticas();
   },
 
@@ -5802,6 +5882,54 @@ const Estudo = {
 };
 
 /* ══════════════════════════════════════════════════════════
+   BARALHO — o menu de praticar. O card tocado cresce, empurra os
+   outros e mostra, em movimento, o que se faz lá dentro.
+   ══════════════════════════════════════════════════════════ */
+const Baralho = {
+  aberto(){ try{ const a = localStorage.getItem('linguai:cardAberto'); return PRATICAS.some(p => p.id === a) ? a : 'percurso'; }catch(e){ return 'percurso'; } },
+
+  // Pequena cena de cada card (só a do card aberto se mexe)
+  cena(id){
+    const d = acharIdioma(Estado.destino, IDIOMAS[1]).c, o = acharIdioma(Estado.origem, IDIOMAS[0]).c;
+    const la = (OLA[d] || OLA.en)[0], ca = (OLA[o] || OLA.pt)[0];
+    return {
+      percurso:`<div class="cn cn-perc">${[1,2,3,4,5].map(i => `<i style="--n:${i}">${i < 5 ? i : '<svg viewBox="0 0 24 24"><path d="M7 21V4h11l-2.500 4L18 12H7"/></svg>'}</i>`).join('<u></u>')}</div>`,
+      licoes:`<div class="cn cn-lic"><span class="cn-vira"><b>${la}</b><b>${ca}</b></span></div>`,
+      conversa:`<div class="cn cn-conv"><span class="a">${la}!</span><span class="b"><i></i><i></i><i></i></span><span class="c">${la}!</span></div>`,
+      verbos:`<div class="cn cn-verb"><span>eu</span><em><b>falo</b><b>falei</b><b>falarei</b><b>falo</b></em></div>`,
+      escrita:`<div class="cn cn-esc"><span>Eu <s>gosta</s> <b>gosto</b> de ler</span></div>`,
+      vocab:`<div class="cn cn-voc"><i><svg viewBox="0 0 24 24"><path d="M4 11.500 12 5l8 6.500V20H4zM10 20v-5h4v5"/></svg></i><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.200"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.700 5.700l1.400 1.400M16.900 16.900l1.400 1.400M18.300 5.700l-1.400 1.400M7.100 16.900l-1.400 1.400"/></svg></i><i><svg viewBox="0 0 24 24"><path d="M12 8c-2-2.500-7-1.500-7 3.500 0 5 4 9 5.500 9 .8 0 1-.5 1.500-.5s.7.500 1.500.500c1.500 0 5.500-4 5.500-9 0-5-5-6-7-3.500zM12 8c0-2 1-4 3-4.500"/></svg></i></div>`,
+      traduz:`<div class="cn cn-trad"><span>${ca}</span><em>${[1,2,3,4,5,6,7].map(i => `<i style="--n:${i}"></i>`).join('')}</em><b>${la}</b></div>`
+    }[id] || '';
+  },
+
+  pintar(raiz){
+    const ab = this.aberto();
+    raiz.innerHTML = `<div class="ba-m">${PRATICAS.map((p, i) => `
+      <section class="bc ${p.cls} ${p.id === ab ? 'on' : ''}" data-card="${p.id}" style="--i:${i};z-index:${i + 1}">
+        <button class="bc-t" aria-expanded="${p.id === ab}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${p.ic}</svg><span>${t(p.k)}</span></button>
+        <div class="bc-d" ${p.id === ab ? '' : 'inert'}><p>${t(p.k + '_d')}</p><div data-conteudo>${this.cena(p.id)}</div>
+          <button class="bc-b" data-pratica="${p.id}"><span>Começar</span>${SETA}</button></div>
+      </section>`).join('')}</div>`;
+    raiz.querySelectorAll('.bc-t').forEach(b => b.onclick = () => this.abrir(raiz, b.parentElement));
+  },
+
+  abrir(raiz, c){
+    // Tocar outra vez no que já está aberto entra
+    if(c.classList.contains('on')) return Rota.abrirPratica(c.dataset.card);
+    raiz.querySelectorAll('.bc').forEach(x => {
+      const eu = x === c;
+      x.classList.toggle('on', eu);
+      x.querySelector('.bc-t').setAttribute('aria-expanded', eu);
+      x.querySelector('.bc-d').toggleAttribute('inert', !eu);
+    });
+    try{ localStorage.setItem('linguai:cardAberto', c.dataset.card); }catch(e){}
+    Som.toque(); Gestos.vibrar(8);
+    setTimeout(() => { if(!c.isConnected) return; const r = c.getBoundingClientRect(); if(r.bottom > innerHeight - 104) scrollBy({top:r.bottom - innerHeight + 112, behavior:Mascote.calmo() ? 'auto' : 'smooth'}); }, 430);
+  }
+};
+
+/* ══════════════════════════════════════════════════════════
    MÓDULO: JOGO (XP · sequência · conquistas · meta diária)
    ══════════════════════════════════════════════════════════ */
 const XP_POR = {
@@ -7397,8 +7525,8 @@ const Tradutor = {
 
   abas(){
     return `<div class="cv-abas">
-      <button class="cv-aba ${this.modo !== 'vivo' ? 'on' : ''}" data-trmodo="normal">✍️ Normal</button>
-      <button class="cv-aba ${this.modo === 'vivo' ? 'on' : ''}" data-trmodo="vivo">🎙 Em tempo real</button>
+      <button class="cv-aba ${this.modo !== 'vivo' ? 'on' : ''}" data-trmodo="normal">Escrever</button>
+      <button class="cv-aba ${this.modo === 'vivo' ? 'on' : ''}" data-trmodo="vivo">Falar ao vivo</button>
     </div>`;
   },
 
@@ -7466,29 +7594,30 @@ const Tradutor = {
         <span class="tr-lado">${this.para().b} ${this.para().n}</span>
       </div>
 
-      <div class="gr-palco" style="padding-top:4px;">
+      <div class="tv-p">
         <button class="gr-botao" id="tvBotao" aria-label="Ouvir">
-          <svg viewBox="0 0 24 24" fill="#fff" width="26" height="26">
+          <svg viewBox="0 0 24 24" width="26" height="26">
             <path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3z"/>
             <path d="M18 11a6 6 0 0 1-12 0H4a8 8 0 0 0 7 7.9V22h2v-3.1A8 8 0 0 0 20 11z"/>
           </svg>
         </button>
+        <div class="tv-ondas" aria-hidden="true">${[1,2,3,4,5,6,7,8,9].map(i => `<i style="--n:${i}"></i>`).join('')}</div>
         <div class="gr-dica" id="tvEstado">Toca para começar a ouvir</div>
       </div>
 
+      <div class="tv-parcial" id="tvParcial" data-conteudo></div>
+
+      <div class="tv-fio" id="tvFio"></div>
       <div class="tv-saida">
         <div class="tv-saida-r">Voz da tradução</div>
         <div class="tv-saida-op">
           <button data-saida="nenhuma" class="${this.saida === 'nenhuma' ? 'on' : ''}">Desligada</button>
-          <button data-saida="auriculares" class="${this.saida === 'auriculares' ? 'on' : ''}">🎧 Auriculares</button>
-          <button data-saida="altifalante" class="${this.saida === 'altifalante' ? 'on' : ''}">🔊 Altifalante</button>
+          <button data-saida="auriculares" class="${this.saida === 'auriculares' ? 'on' : ''}">Auriculares</button>
+          <button data-saida="altifalante" class="${this.saida === 'altifalante' ? 'on' : ''}">Altifalante</button>
         </div>
         ${this.saida === 'altifalante'
           ? '<div class="tv-saida-n">Com o altifalante, o microfone pausa enquanto a tradução fala.</div>' : ''}
       </div>
-
-      <div class="tv-fio" id="tvFio"></div>
-      <div class="tv-parcial" id="tvParcial" data-conteudo></div>
 
       <div class="tv-acoes">
         <button class="btn btn-calmo" id="tvCopiar">Copiar tudo</button>
