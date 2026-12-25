@@ -1,13 +1,13 @@
 {
-  "name": "Lingu.AI — aprende línguas com IA",
-  "short_name": "Lingu.AI",
+  "name": "Linguai — aprende línguas com IA",
+  "short_name": "Linguai",
   "description": "Aprende qualquer língua, explicada na tua.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#F7FAFC",
-  "theme_color": "#081B44",
+  "background_color": "#B8F12B",
+  "theme_color": "#0A0A4A",
   "lang": "pt",
   "icons": [
     {
