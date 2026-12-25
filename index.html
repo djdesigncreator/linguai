@@ -1,4 +1,4 @@
-<!-- LINGUAI-VERSAO-59 · cards de nível com vida e entrada com Google · live -->
+<!-- LINGUAI-VERSAO-60 · cards de nível com vida e entrada com Google · live -->
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -695,7 +695,7 @@ body.em-login .pwa-barra{display:none!important;}
 .plano-fita-meu{background:var(--teal);left:auto;right:20px;}
 .plano-nome{font-family:'Outfit',system-ui,sans-serif;font-size:17px;margin-bottom:10px;}
 .plano-preco{display:flex;align-items:baseline;gap:8px;margin-bottom:18px;flex-wrap:wrap;}
-.plano-preco .v{font-family:'Outfit',system-ui,sans-serif;font-size:29px;color:var(--indigo);}
+.plano-preco .v{white-space:nowrap;font-family:'Outfit',system-ui,sans-serif;font-size:29px;color:var(--indigo);}
 .plano-preco .p{font-size:12.5px;color:var(--texto-suave);}
 .plano-itens{list-style:none;margin-bottom:20px;}
 .plano-itens li{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px;font-size:13.5px;line-height:1.45;}
@@ -1309,7 +1309,7 @@ body.em-exercicio .xe{padding-bottom:190px;}
    │  Resend) estão nos segredos das Edge Functions.        │
    └────────────────────────────────────────────────────────┘ */
 // Aparece no fundo do ecrã de entrada, para se saber que versão está aberta
-const VERSAO_APP = '59';
+const VERSAO_APP = '60';
 
 const CFG = {
   google:true,         // entrada com Google (função linguai-google)
@@ -3015,11 +3015,11 @@ const Entrada = {
 const MINUTOS_GRATIS = 30;
 
 const PLANOS = [
-  {id:'semanal',  nome:'Plano Semanal',  periodo:'por semana',    valor:150, preco:'MZN 150',
+  {id:'semanal',  nome:'Plano Semanal',  periodo:'por semana',    valor:99, preco:'99 meticais',
    itens:['Lições ilimitadas por nível','Correção de pronúncia com IA','Conversação ao vivo','Correção de escrita']},
-  {id:'quinzenal',nome:'Plano Quinzenal',periodo:'a cada 15 dias',valor:390, preco:'MZN 390',
+  {id:'quinzenal',nome:'Plano Quinzenal',periodo:'a cada 15 dias',valor:299, preco:'299 meticais',
    itens:['Tudo do plano Semanal','Ideal para experimentar sem compromisso longo','Acompanhamento de progresso']},
-  {id:'mensal',   nome:'Plano Mensal',   periodo:'por mês',       valor:750, preco:'MZN 750', destaque:true,
+  {id:'mensal',   nome:'Plano Mensal',   periodo:'por mês',       valor:699, preco:'699 meticais', destaque:true,
    itens:['Tudo do Semanal e Quinzenal','Acompanhamento de progresso','Suporte prioritário']}
 ];
 
@@ -3412,7 +3412,7 @@ const Pagamento = {
       try{ if(codigo) localStorage.setItem('linguai:checkout', JSON.stringify({codigo, plano:this.plano.id, em:Date.now()})); }catch(e){}
 
       this.mostrarQuadro(url, metodo.nome,
-        'Confirma o pagamento no teu telemóvel.<br><b>Vais pagar ' + this.plano.preco + ' (meticais).</b>');
+        'Confirma o pagamento no teu telemóvel.<br><b>Vais pagar ' + this.plano.preco + '.</b>');
 
     }catch(e){
       this.folha(this.topo(metodo.nome, this.plano.preco, true) +
@@ -3464,7 +3464,7 @@ const Pagamento = {
       try{ localStorage.setItem('linguai:checkout', JSON.stringify({codigo:this.codigo, plano:this.plano.id, em:Date.now(), via:'cartao'})); }catch(e){}
       this.mostrarQuadro(r.url, 'Cartão Visa / Mastercard',
         'Preenche os dados do cartão acima para concluir.<br><b>Vais pagar ' + this.plano.preco +
-        ' (meticais).</b> Cartões estrangeiros são convertidos pelo teu banco.', true);
+        '.</b> Cartões estrangeiros são convertidos pelo teu banco.', true);
       // Documentação: checkout num quadro de 400×450 dentro do popup
       const caixa = document.getElementById('pgCaixa'), quadro = document.getElementById('pgFrame');
       if(caixa){ caixa.style.width = '400px'; caixa.style.maxWidth = '100%'; caixa.style.margin = '0 auto'; }
