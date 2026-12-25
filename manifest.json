@@ -28,5 +28,26 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "id": "/",
+  "categories": [
+    "education"
+  ],
+  "prefer_related_applications": false,
+  "screenshots": [
+    {
+      "src": "./ecra-1.png",
+      "sizes": "780x1688",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "O teu dia e o leque da semana"
+    },
+    {
+      "src": "./ecra-2.png",
+      "sizes": "780x1688",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Escolhe o que praticar"
+    }
   ]
 }

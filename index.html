@@ -1,4 +1,4 @@
-<!-- LINGUAI-VERSAO-61 · cards de nível com vida e entrada com Google · live -->
+<!-- LINGUAI-VERSAO-62 · baralho também no início e instalar a app · live -->
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -1220,6 +1220,13 @@ body.em-exercicio .xe{padding-bottom:190px;}
 .ggl{border-color:#747775;color:#1F1F1F;font-weight:600;}.ggl svg{width:22px;height:22px;flex:0 0 auto;}.ggl:disabled{opacity:.6;}
 @media (max-height:600px){.nc{display:none;}}
 @media (prefers-reduced-motion:reduce){.nc *{animation:none!important;}.ne-t{stroke-dashoffset:0;}.ne-l{transform:translate(338px,124px);}.nq-d,.nq-k,.nq-v{opacity:0;}}
+
+/* ══ v62 · o baralho também no início ══ */
+#atalhoRapido{display:block;}
+.inst{display:flex;align-items:center;gap:14px;background:var(--indigo);color:#fff;border-radius:26px;padding:15px 16px;margin-bottom:9px;width:100%;text-align:left;}
+.inst img{width:52px;height:52px;border-radius:15px;flex:0 0 auto;}
+.inst b{display:block;font-family:'Outfit',system-ui,sans-serif;font-size:18px;font-weight:700;color:var(--verde);}
+.inst span span{display:block;font-size:14px;font-weight:500;margin-top:2px;line-height:1.35;}
 </style>
 </head>
 <body>
@@ -1309,7 +1316,7 @@ body.em-exercicio .xe{padding-bottom:190px;}
    │  Resend) estão nos segredos das Edge Functions.        │
    └────────────────────────────────────────────────────────┘ */
 // Aparece no fundo do ecrã de entrada, para se saber que versão está aberta
-const VERSAO_APP = '61';
+const VERSAO_APP = '62';
 
 const CFG = {
   google:true,         // entrada com Google (função linguai-google)
@@ -1970,6 +1977,7 @@ const Ecras = {
       <div class="seccao-titulo">${t('praticar')}</div>
       <div id="atalhoRapido"></div>
       <div style="height:9px"></div>
+      <div id="instCartao">${Instalar.cartao()}</div>
       ${Avisos.inscrito() ? '' : Avisos.cartao()}`;
 
     requestAnimationFrame(() => {
@@ -1991,7 +1999,8 @@ const Ecras = {
     const bm = alvo.querySelector('#barraMeta');
     if(bm) bm.onclick = () => Jogo.escolherMeta();
 
-    document.getElementById('atalhoRapido').innerHTML = PRATICAS.map(p => this.botaoPratica(p)).join('');
+    Baralho.pintar(document.getElementById('atalhoRapido'));
+    Instalar.ligar();
     this.ligarPraticas();
   },
 
@@ -8500,12 +8509,32 @@ const Nucleo = {
   }
 };
 
+/* Instalar como app a sério (e não como atalho do Chrome) */
+const Instalar = {
+  dentro(){ try{ return matchMedia('(display-mode:standalone)').matches || navigator.standalone === true; }catch(e){ return false; } },
+  cartao(){
+    if(this.dentro() || !convitePWA) return '';
+    return `<button class="inst" id="instBtn"><img src="icone-192.png" alt=""><span><b>Instalar a Linguai</b><span>Fica no teu ecrã como uma app, sem precisar do navegador.</span></span></button>`;
+  },
+  ligar(){ const b = document.getElementById('instBtn'); if(b) b.onclick = () => this.pedir(); },
+  mostrar(){ const c = document.getElementById('instCartao'); if(c){ c.innerHTML = this.cartao(); this.ligar(); } },
+  async pedir(){
+    const c = convitePWA; if(!c) return;
+    convitePWA = null;
+    document.getElementById('pwaBarra').classList.remove('on');
+    c.prompt();
+    try{ await c.userChoice; }catch(e){}
+    this.mostrar();
+  }
+};
+
 /* ── Instalação no ecrã principal ──────────────────────── */
 let convitePWA = null;
 
 window.addEventListener('beforeinstallprompt', ev => {
   ev.preventDefault();
   convitePWA = ev;
+  Instalar.mostrar();
   try{ if(localStorage.getItem('linguai:semPwa') === 'sim') return; }catch(e){}
   setTimeout(() => {
     const b = document.getElementById('pwaBarra');
@@ -8519,14 +8548,11 @@ window.addEventListener('beforeinstallprompt', ev => {
   }, 12000);
 });
 
-document.getElementById('pwaSim').onclick = async () => {
-  const b = document.getElementById('pwaBarra');
-  b.classList.remove('on');
-  if(!convitePWA) return;
-  convitePWA.prompt();
-  await convitePWA.userChoice;
-  convitePWA = null;
-};
+document.getElementById('pwaSim').onclick = () => Instalar.pedir();
+window.addEventListener('appinstalled', () => {
+  convitePWA = null; Instalar.mostrar();
+  document.getElementById('pwaBarra').classList.remove('on');
+});
 
 document.getElementById('pwaNao').onclick = () => {
   document.getElementById('pwaBarra').classList.remove('on');
