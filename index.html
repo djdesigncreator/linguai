@@ -1,4 +1,4 @@
-<!-- LINGUAI-VERSAO-57 · baralho de praticar e tradutor ao vivo · live -->
+<!-- LINGUAI-VERSAO-58 · cards de nível com vida e entrada com Google · live -->
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -1185,6 +1185,41 @@ body.em-exercicio .xe{padding-bottom:190px;}
 .tv-seg:first-child{background:var(--verde);}.tv-seg:first-child .tv-orig{color:var(--indigo);}
 .tv-saida-r{font-size:14px;}.tv-saida-op button{font-size:14px;min-height:46px;}.tv-saida-n,.tv-vazio{font-size:14px;}
 @media (prefers-reduced-motion:reduce){.bc,.cn *,.pratica .ic svg,.tv-ondas i,.tv-seg{animation:none!important;}.bc-d,.bc-t{transition:none;}}
+
+/* ══ v58 · cenas dos cards de nível e entrada com Google ══ */
+.ni button:not(#mSaltar){min-height:0;overflow:hidden;gap:10px;}
+.ni{grid-template-rows:1.120fr 1.050fr auto;}
+.nc{flex:1 1 0;min-height:0;width:100%;max-height:176px;overflow:visible;}
+.nc text{font-family:'Outfit',system-ui,sans-serif;font-weight:800;text-anchor:middle;}
+.nq-r{fill:#23236E;}.nq-c{fill:#3A3A92;}.nq-l{font-size:15px;fill:#fff;}.nq-b{fill:#6A6AC0;}
+.nq-i{font-size:54px;fill:#0A0A4A;}.nq-k,.nq-v{fill:none;stroke:#0A0A4A;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;}.nq-v{stroke-width:5;}
+.nq-p,.nq-f,.ne-v,.nq-i,.nq-k{transform-box:fill-box;transform-origin:center;}
+.nq-p{animation:nqP 4.600s infinite;}.nq-i{animation:nqI 4.600s infinite;}.nq-k{animation:nqK 4.600s infinite;}.nq-v{animation:nqK 4.600s infinite;}
+.nq-1{animation:nqF 4.600s infinite;}.nq-1 .nq-r{animation:nqR 4.600s infinite;}.nq-1 .nq-b{animation:nqB 4.600s infinite;}.nq-1 .nq-c{animation:nqC 4.600s infinite;}
+.nq-d{animation:nqD 4.600s infinite cubic-bezier(.4,0,.2,1);}
+@keyframes nqP{0%,8%,40%,100%{transform:none;}4%{transform:translateY(-7px) rotate(-5deg);}47%{transform:scale(1.130) rotate(4deg);}54%{transform:none;}}
+@keyframes nqI{0%,41%{opacity:1;transform:none;}45%,94%{opacity:0;transform:scale(.3);}100%{opacity:1;transform:none;}}
+@keyframes nqK{0%,42%{opacity:0;transform:scale(.3);}49%,92%{opacity:1;transform:none;}96%,100%{opacity:0;transform:scale(.3);}}
+@keyframes nqF{0%,37%{transform:none;}40%{transform:scale(.95);}47%{transform:scale(1.060);}54%,100%{transform:none;}}
+@keyframes nqR{0%,39%{fill:#23236E;}43%,92%{fill:#B8F12B;}97%,100%{fill:#23236E;}}
+@keyframes nqB{0%,39%{fill:#6A6AC0;}43%,92%{fill:#0A0A4A;}97%,100%{fill:#6A6AC0;}}
+@keyframes nqC{0%,39%{fill:#3A3A92;}43%,92%{fill:#0A0A4A;}97%,100%{fill:#3A3A92;}}
+@keyframes nqD{0%{transform:translate(282px,150px);opacity:0;}10%{transform:translate(236px,111px);opacity:1;}16%{transform:translate(236px,111px);}25%{transform:translate(226px,19px);}30%{transform:translate(226px,19px);}37%{transform:translate(232px,65px);}40%{transform:translate(232px,65px) scale(.7);}45%{transform:translate(232px,65px);opacity:1;}56%,100%{transform:translate(282px,150px);opacity:0;}}
+.ne-t{fill:none;stroke:#0A0A4A;stroke-width:5;stroke-linecap:round;stroke-dasharray:1 1.200;stroke-dashoffset:1.050;}
+.ne-0{animation:neT0 5.600s infinite linear;}.ne-1{animation:neT1 5.600s infinite linear;}.ne-2{animation:neT2 5.600s infinite linear;}
+@keyframes neT0{0%,4%{stroke-dashoffset:1.050;}22%,93%{stroke-dashoffset:0;opacity:1;}98%,100%{stroke-dashoffset:0;opacity:0;}}
+@keyframes neT1{0%,29%{stroke-dashoffset:1.050;}45%,93%{stroke-dashoffset:0;opacity:1;}98%,100%{stroke-dashoffset:0;opacity:0;}}
+@keyframes neT2{0%,52%{stroke-dashoffset:1.050;}66%,93%{stroke-dashoffset:0;opacity:1;}98%,100%{stroke-dashoffset:0;opacity:0;}}
+.ne-v path{fill:none;stroke:#0A0A4A;stroke-width:3.600;stroke-linecap:round;stroke-linejoin:round;}
+.ne-v0{animation:neV0 5.600s infinite;}.ne-v1{animation:neV1 5.600s infinite;}.ne-v2{animation:neV2 5.600s infinite;}
+@keyframes neV0{0%,22%{transform:scale(0);}26%{transform:scale(1.300);}29%,94%{transform:none;}98%,100%{transform:scale(0);}}
+@keyframes neV1{0%,45%{transform:scale(0);}49%{transform:scale(1.300);}52%,94%{transform:none;}98%,100%{transform:scale(0);}}
+@keyframes neV2{0%,66%{transform:scale(0);}70%{transform:scale(1.300);}73%,94%{transform:none;}98%,100%{transform:scale(0);}}
+.ne-l{animation:neL 5.600s infinite linear;}
+@keyframes neL{0%,4%{transform:translate(34px,35px);}22%{transform:translate(320px,35px);}29%{transform:translate(34px,71px);}45%{transform:translate(294px,71px);}52%{transform:translate(34px,107px);}66%{transform:translate(242px,107px);}74%,90%{transform:translate(338px,124px) rotate(14deg);}100%{transform:translate(34px,35px);}}
+.ggl{border-color:#747775;color:#1F1F1F;font-weight:600;}.ggl svg{width:22px;height:22px;flex:0 0 auto;}.ggl:disabled{opacity:.6;}
+@media (max-height:600px){.nc{display:none;}}
+@media (prefers-reduced-motion:reduce){.nc *{animation:none!important;}.ne-t{stroke-dashoffset:0;}.ne-l{transform:translate(338px,124px);}.nq-d,.nq-k,.nq-v{opacity:0;}}
 </style>
 </head>
 <body>
@@ -1274,7 +1309,7 @@ body.em-exercicio .xe{padding-bottom:190px;}
    │  Resend) estão nos segredos das Edge Functions.        │
    └────────────────────────────────────────────────────────┘ */
 // Aparece no fundo do ecrã de entrada, para se saber que versão está aberta
-const VERSAO_APP = '57';
+const VERSAO_APP = '58';
 
 const CFG = {
   google:false,        // passa a true quando a entrada com Google estiver configurada
@@ -1797,7 +1832,7 @@ const Rede = {
   },
 
   // Eventos que não precisam de sessão
-  PUBLICOS:['criar_conta','entrar','confirmar_codigo','reenviar_codigo','recuperar_senha','nova_senha','renovar'],
+  PUBLICOS:['criar_conta','entrar','confirmar_codigo','reenviar_codigo','recuperar_senha','nova_senha','renovar','entrar_google'],
 
   async pedir(evento, dados, funcao){
     const cabecalhos = {'Content-Type':'application/json', 'apikey':CFG.chave};
@@ -2742,6 +2777,25 @@ const PERG_ESCRITA = [
   'What would you do if you won a lot of money? Explain why.'
 ];
 
+// Cenas dos cards "Qual é o teu nível?": mostram, sem palavras, o que se vai fazer
+const CenaNivel = {
+  quiz(ola){
+    const fila = (i, y, w) => `<g transform="translate(112 ${y})"><g class="nq-f nq-${i}"><rect class="nq-r" width="188" height="36" rx="13"/><circle class="nq-c" cx="20" cy="18" r="12"/><text class="nq-l" x="20" y="23.500">${'ABC'[i]}</text><rect class="nq-b" x="42" y="14" width="${w}" height="8" rx="4"/>${i === 1 ? '<path class="nq-v" d="M156 18l7 7.500 12-14"/>' : ''}</g></g>`;
+    return `<svg class="nc nc-q" viewBox="0 0 300 130" aria-hidden="true">
+      <g class="nq-p"><path d="M20 22h62a18 18 0 0 1 18 18v36a18 18 0 0 1-18 18H46l-20 17V94h-6A18 18 0 0 1 2 76V40a18 18 0 0 1 18-18z" fill="#B8F12B"/><text class="nq-i" x="51" y="76">?</text><path class="nq-k" d="M33 58l13 14 24-27"/></g>
+      ${fila(0, 1, 92)}${fila(1, 47, 74)}${fila(2, 93, 104)}
+      <g class="nq-d"><circle r="13" fill="rgba(255,255,255,.35)" stroke="#fff" stroke-width="3"/></g></svg>`;
+  },
+  escrita(){
+    // Três linhas = três perguntas; o lápis escreve e cada uma recebe o visto
+    const onda = (y, n) => { let d = `M34 ${y}`; for(let i = 0; i < n; i++) d += `q6.500 ${i % 3 ? -13 : -19} 13 0t13 0`; return d; };
+    return `<svg class="nc nc-e" viewBox="0 0 404 130" aria-hidden="true">
+      <rect x="8" y="3" width="388" height="124" rx="20" fill="#fff"/>
+      ${[[35, 11], [71, 10], [107, 8]].map(([y, n], i) => `<path d="M34 ${y + 8}H330" stroke="#E4E0C8" stroke-width="3" stroke-linecap="round"/><path class="ne-t ne-${i}" pathLength="1" d="${onda(y, n)}"/><g transform="translate(364 ${y})"><g class="ne-v ne-v${i}"><circle r="13" fill="#B8F12B"/><path d="M-6 .5l4.500 4.800L6.500-5"/></g></g>`).join('')}
+      <g class="ne-l"><g transform="rotate(38) scale(.88) translate(0 -1)"><path d="M0 0l-7.500-17h15z" fill="#FFE3B8"/><path d="M0 0l-3-7h6z" fill="#0A0A4A"/><rect x="-7.500" y="-59" width="15" height="42" fill="#FF7262"/><rect x="-2.500" y="-59" width="5" height="42" fill="#F04548"/><rect x="-7.500" y="-65" width="15" height="7" fill="#C9D0E4"/><rect x="-7.500" y="-76" width="15" height="12" rx="5" fill="#C2A8FF"/></g></g></svg>`;
+  }
+};
+
 const Entrada = {
   origem:null, destino:null, nivel:'',
   perguntas:[], pergIdx:0, respostas:[],
@@ -2795,8 +2849,8 @@ const Entrada = {
       <div class="pal-barra"><button class="pal-volta" id="entVoltar" aria-label="${T.voltar}">${SETA_VOLTA}</button>${Mascote.nome()}</div>
       <div class="fo-topo"><h1>${T.nivel}</h1>${Mascote.svg()}</div>
       <div class="ni">
-        <button id="mQuiz" style="--i:0;--c:#0A0A4A;--t:#B8F12B">${T.quiz}<small>${T.quizSub}</small></button>
-        <button id="mEscrita" style="--i:1;--c:#FFD12E;--t:#0A0A4A">${T.escrever}<small>${T.escreverSub}</small></button>
+        <button id="mQuiz" style="--i:0;--c:#0A0A4A;--t:#B8F12B"><span>${T.quiz}</span>${CenaNivel.quiz()}<small>${T.quizSub}</small></button>
+        <button id="mEscrita" style="--i:1;--c:#FFD12E;--t:#0A0A4A"><span>${T.escrever}</span>${CenaNivel.escrita()}<small>${T.escreverSub}</small></button>
         <button id="mSaltar" style="--i:2;--c:#fff;--t:#0A0A4A">${T.saltar}</button>
       </div></div>`, ev);
 
@@ -6326,7 +6380,7 @@ const Login = {
         ${esqueci ? 'Enviar link' : criar ? 'Criar conta' : 'Entrar'}
       </button>
 
-      ${CFG.google && !esqueci ? `<div class="ou">ou</div><button class="ggl" id="lgGoogle" type="button"><i>G</i>Continuar com Google</button>` : ''}
+      ${CFG.google && !esqueci ? `<div class="ou">ou</div><button class="ggl" id="lgGoogle" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.4a5.5 5.5 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.6-5.2 3.6-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6H1.3a12 12 0 0 0 0 10.8l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9z"/></svg><span>Continuar com Google</span></button>` : ''}
 
       ${!esqueci ? `<button class="lg-link" id="lgEsqueci">Esqueci-me da palavra-passe</button>` : ''}
 
@@ -6367,6 +6421,8 @@ const Login = {
       };
     });
     Telefone.ligarCampo();
+    const gg = document.getElementById('lgGoogle');
+    if(gg) gg.onclick = () => this.irAoGoogle(gg);
 
     document.getElementById('lgAcao').onclick = e => this.agir(e.currentTarget);
 
@@ -6374,6 +6430,41 @@ const Login = {
       const el = document.getElementById(id);
       if(el) el.onkeydown = ev => { if(ev.key === 'Enter') document.getElementById('lgAcao').click(); };
     });
+  },
+
+  // ── Google ────────────────────────────────────────────
+  // A pessoa vai ao Google e volta com a sessão no endereço (#access_token=…)
+  irAoGoogle(b){
+    b.disabled = true;
+    b.lastElementChild.textContent = 'A abrir o Google…';
+    try{ localStorage.setItem('linguai:google', String(Date.now())); }catch(e){}
+    setTimeout(() => { if(b.isConnected){ b.disabled = false; b.lastElementChild.textContent = 'Continuar com Google'; } }, 8000);
+    location.href = `${CFG.supabase}/auth/v1/authorize?provider=google&prompt=select_account&redirect_to=${encodeURIComponent(location.origin + '/')}`;
+  },
+
+  // Devolve '' se entrou ou se não há nada a tratar; senão, o recado a mostrar
+  async voltarDoGoogle(){
+    const h = new URLSearchParams(location.hash.slice(1)), q = new URLSearchParams(location.search);
+    const token = h.get('access_token'), falha = h.get('error') || (q.get('error') && q.get('error_description') ? q.get('error') : '');
+    if(!token && !falha) return '';
+    // A sessão sai logo do endereço, para não ficar no histórico
+    try{ history.replaceState(null, '', location.pathname); }catch(e){}
+    let pedido = 0;
+    try{ pedido = Number(localStorage.getItem('linguai:google')) || 0; localStorage.removeItem('linguai:google'); }catch(e){}
+    // Só conta se foi este aparelho a pedir, há menos de 20 minutos
+    if(Date.now() - pedido > 12e5) return '';
+    if(falha) return falha === 'access_denied' ? 'Não chegaste a escolher a conta Google. Tenta outra vez.' : 'O Google não deixou entrar. Tenta outra vez ou usa o teu email.';
+    try{
+      const d = await Rede.pedir('entrar_google', {token, renovacao:h.get('refresh_token'), convite:Convites.pendente()}, 'linguai-google');
+      const r = d.response || {};
+      if(!r.token) throw new Error('sem token');
+      Rede.guardarToken(r.token); Rede.guardarRenovacao(r.renovacao); Sessao.guardar(r.sessao);
+      Convites.limpar();
+      try{ localStorage.removeItem('linguai:porConfirmar'); }catch(e){}
+      return '';
+    }catch(e){
+      return e.estado === 403 && /bloqueada/.test(e.message) ? 'Esta conta foi suspensa. Se achas que é engano, fala connosco.' : 'Não consegui entrar com o Google. Tenta outra vez ou usa o teu email.';
+    }
   },
 
   // Chega-se aqui pelo link do email: ?recuperar=CODIGO&email=...
@@ -8358,12 +8449,22 @@ const Nucleo = {
       }
     }catch(e){}
 
+    const recadoGoogle = await Login.voltarDoGoogle();
+
     // Primeiro confirmar quem é; só depois usar o que está no aparelho
     await this.carregarUtilizador();
 
     if(!Estado.utilizador){
       let pendente = null;
       try{ pendente = localStorage.getItem('linguai:porConfirmar'); }catch(e){}
+      if(recadoGoogle){
+        document.body.classList.add('em-login');
+        document.querySelectorAll('.vista').forEach(v => v.classList.remove('on'));
+        document.getElementById('v-login').classList.add('on');
+        Login.modo = 'entrar'; Login.ver();
+        const er = document.getElementById('lgErro'); er.textContent = recadoGoogle; er.style.display = 'block';
+        return;
+      }
       Login.abrir();
       if(pendente) Login.verConfirmar(pendente);
       return;
