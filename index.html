@@ -1,4 +1,4 @@
-<!-- LINGUAI-VERSAO-60 · cards de nível com vida e entrada com Google · live -->
+<!-- LINGUAI-VERSAO-61 · cards de nível com vida e entrada com Google · live -->
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -1309,7 +1309,7 @@ body.em-exercicio .xe{padding-bottom:190px;}
    │  Resend) estão nos segredos das Edge Functions.        │
    └────────────────────────────────────────────────────────┘ */
 // Aparece no fundo do ecrã de entrada, para se saber que versão está aberta
-const VERSAO_APP = '60';
+const VERSAO_APP = '61';
 
 const CFG = {
   google:true,         // entrada com Google (função linguai-google)
@@ -3396,7 +3396,7 @@ const Pagamento = {
 
     try{
       // O servidor é que guarda o token e o código da carteira. A app só pede.
-      const r = await Rede.correr('pagar_checkout', {
+      const r = await Rede.noutra(CFG.cartao, 'pagar_checkout', {
         plano:   this.plano.id,
         metodo:  metodo.id,          // mpesa | emola
         numero:  dados.numero,
