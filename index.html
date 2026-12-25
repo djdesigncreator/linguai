@@ -1,4 +1,4 @@
-<!-- LINGUAI-VERSAO-56 · baralho de praticar e tradutor ao vivo · live -->
+<!-- LINGUAI-VERSAO-57 · baralho de praticar e tradutor ao vivo · live -->
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -1182,7 +1182,7 @@ body.em-exercicio .xe{padding-bottom:190px;}
 .tv-seg{border-radius:24px;padding:16px 18px;animation:cartaSobe .42s cubic-bezier(.3,1.300,.45,1) backwards;}
 .tv-trad{font-family:'Outfit',system-ui,sans-serif;font-size:25px;font-weight:700;line-height:1.2;letter-spacing:-.015em;}
 .tv-orig{font-size:15px;font-weight:500;margin-top:6px;}
-.tv-seg:last-child{background:var(--verde);}.tv-seg:last-child .tv-orig{color:var(--indigo);}
+.tv-seg:first-child{background:var(--verde);}.tv-seg:first-child .tv-orig{color:var(--indigo);}
 .tv-saida-r{font-size:14px;}.tv-saida-op button{font-size:14px;min-height:46px;}.tv-saida-n,.tv-vazio{font-size:14px;}
 @media (prefers-reduced-motion:reduce){.bc,.cn *,.pratica .ic svg,.tv-ondas i,.tv-seg{animation:none!important;}.bc-d,.bc-t{transition:none;}}
 </style>
@@ -1274,7 +1274,7 @@ body.em-exercicio .xe{padding-bottom:190px;}
    │  Resend) estão nos segredos das Edge Functions.        │
    └────────────────────────────────────────────────────────┘ */
 // Aparece no fundo do ecrã de entrada, para se saber que versão está aberta
-const VERSAO_APP = '56';
+const VERSAO_APP = '57';
 
 const CFG = {
   google:false,        // passa a true quando a entrada com Google estiver configurada
@@ -7681,16 +7681,16 @@ const Tradutor = {
     og.className = 'tv-orig';
     og.textContent = seg.orig;
     el.appendChild(tr); el.appendChild(og);
-    fio.appendChild(el);
+    fio.prepend(el);                 // a mais recente fica sempre à vista, em cima
     seg.el = el;
-    fio.scrollTop = fio.scrollHeight;
+    fio.scrollTop = 0;
   },
 
   atualizarSegmento(seg){
     if(!seg.el || !seg.el.isConnected) return;
     seg.el.querySelector('.tv-trad').textContent = seg.trad || (seg.falhou ? '—' : '…');
     const fio = document.getElementById('tvFio');
-    if(fio) fio.scrollTop = fio.scrollHeight;
+    if(fio) fio.scrollTop = 0;
   },
 
   mostrarParcial(txt){
