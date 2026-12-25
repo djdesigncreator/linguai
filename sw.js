@@ -1,7 +1,7 @@
-/* Lingu.AI — service worker (v3)
+/* Linguai — service worker (v4: já mostra os avisos)
    Guarda a casca da app, para abrir depressa e funcionar offline.
    Mudar o nome do CACHE obriga todos os telemóveis a largar a versão antiga. */
-const CACHE = 'linguai-v3';
+const CACHE = 'linguai-v4';
 const ESSENCIAIS = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', ev => {
@@ -58,5 +58,31 @@ self.addEventListener('fetch', ev => {
       }
       return r;
     }).catch(() => caches.match(pedido))
+  );
+});
+
+/* ── Avisos (Web Push, enviados pela função linguai-avisos) ── */
+self.addEventListener('push', ev => {
+  let d = {};
+  try { d = ev.data ? ev.data.json() : {}; } catch (e) { d = { c: ev.data ? ev.data.text() : '' }; }
+  ev.waitUntil(self.registration.showNotification(d.t || 'Linguai', {
+    body: d.c || '',
+    icon: './icone-192.png',
+    badge: './icone-aviso.png',
+    tag: 'linguai',            // um aviso novo substitui o anterior
+    renotify: true,
+    data: { u: d.u || '/' }
+  }));
+});
+
+self.addEventListener('notificationclick', ev => {
+  ev.notification.close();
+  const destino = new URL((ev.notification.data && ev.notification.data.u) || '/', self.location.origin);
+  const url = destino.origin === self.location.origin ? destino.href : self.location.origin + '/';
+  ev.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(js => {
+      const aberta = js.find(j => new URL(j.url).pathname !== '/admin.html');
+      return aberta ? aberta.focus() : self.clients.openWindow(url);
+    })
   );
 });

@@ -1,4 +1,4 @@
-<!-- LINGUAI-VERSAO-63 · emails de conta pela linguai-conta · live -->
+<!-- LINGUAI-VERSAO-64 · línguas da nossa terra, avisos próprios e ecrãs mais simples · live -->
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -1227,6 +1227,43 @@ body.em-exercicio .xe{padding-bottom:190px;}
 .inst img{width:52px;height:52px;border-radius:15px;flex:0 0 auto;}
 .inst b{display:block;font-family:'Outfit',system-ui,sans-serif;font-size:18px;font-weight:700;color:var(--verde);}
 .inst span span{display:block;font-size:14px;font-weight:500;margin-top:2px;line-height:1.35;}
+
+/* ══ v64 · línguas da nossa terra, avisos e ecrãs mais simples ══ */
+.p-terra{background:#2FBF8F;}
+.bc.p-terra.on .bc-t{font-size:23px;}
+.ter-faixa{height:34px;background:
+  conic-gradient(from 135deg at 50% 0,#FFD12E 90deg,transparent 0) 0 0/34px 17px repeat-x,
+  conic-gradient(from -45deg at 50% 100%,#FF7262 90deg,transparent 0) 17px 17px/34px 17px repeat-x,#0A0A4A;}
+.ter-cab{background:var(--indigo);color:#fff;border-radius:28px;overflow:hidden;margin-bottom:12px;}
+.ter-cab h1{font-size:26px;padding:16px 20px 2px;color:#fff;}.ter-cab p{padding:0 20px 18px;font-size:15.500px;font-weight:500;}.ter-cab p b{color:var(--verde);}
+.ter-ajuda{display:block;width:100%;text-align:left;background:var(--lilas);color:var(--indigo);border-radius:22px;padding:17px 18px;margin-top:14px;font-size:15px;}
+.ter-ajuda b{display:block;font-family:'Outfit',system-ui,sans-serif;font-size:17.500px;margin-bottom:2px;}
+.ter-nota{font-size:13.500px;line-height:1.45;color:var(--texto-suave);margin:14px 4px 0;}
+.ter-pos{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:15px;font-weight:600;}.ter-pos b{font-family:'Outfit',system-ui,sans-serif;font-size:19px;}
+.ter-carta{background:#fff;border-radius:30px;overflow:hidden;text-align:center;margin-bottom:14px;animation:flCresce .34s cubic-bezier(.3,1.300,.45,1);}
+.ter-f{font-family:'Outfit',system-ui,sans-serif;font-weight:700;font-size:clamp(30px,10vw,42px);line-height:1.12;letter-spacing:-.02em;padding:34px 18px 10px;overflow-wrap:break-word;}
+.ter-s{font-size:20px;font-weight:600;padding:0 18px 26px;}
+.ter-p{background:var(--c);color:var(--indigo);padding:14px 18px 16px;}.ter-p span{display:block;font-size:13.500px;font-weight:600;margin-bottom:3px;}.ter-p b{font-size:20px;letter-spacing:.01em;}
+.ter-folha h3{font-size:22px;margin-bottom:6px;}.ter-folha p{font-size:16px;margin-bottom:12px;}.ter-folha .campo{margin:0 0 10px;}.ter-folha .cv-niveis{margin:10px 0 12px;}
+.cn-ter{flex-direction:column;gap:0;border-radius:22px;overflow:hidden;background:#fff;}.cn-ter .ter-faixa{width:100%;flex:0 0 34px;}
+.cn-ter em{font-style:normal;height:70px;overflow:hidden;font-size:31px;text-align:center;}.cn-ter em b{display:block;height:70px;line-height:68px;animation:cnRodaT 5s infinite cubic-bezier(.5,0,.2,1);}
+@keyframes cnRodaT{0%,22%{transform:none;}32%,55%{transform:translateY(-70px);}65%,88%{transform:translateY(-140px);}98%,100%{transform:translateY(-210px);}}
+.av-testar{margin-left:auto;font-size:15px;font-weight:700;padding:10px 14px;border-radius:14px;background:#EDF3DA;color:var(--indigo);}
+.av-cartao .av-t{font-size:18px;font-weight:700;}.av-cartao .av-d{font-size:15px;}.av-cartao .btn{margin-top:14px;}
+.mais{background:#fff;border-radius:24px;margin-bottom:9px;color:var(--indigo);}
+.mais summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:62px;padding:8px 18px;font-size:16.500px;font-weight:600;cursor:pointer;list-style:none;}
+.mais summary::-webkit-details-marker{display:none;}
+.mais summary::after{content:'';width:10px;height:10px;border:solid currentColor;border-width:0 2.600px 2.600px 0;transform:rotate(45deg) translate(-3px,-3px);transition:transform .2s;flex:0 0 auto;margin-right:5px;}
+.mais[open] summary::after{transform:rotate(225deg) translate(-3px,-3px);}
+.mais summary small{margin-left:auto;font-size:14px;font-weight:600;color:var(--texto-suave);}
+.mais-c{padding:2px 12px 14px;}.mais-c .cartao{box-shadow:none;border:0;padding:6px;margin:0;}
+.mais .conq:not(.tem){background:#F1F5E4;}
+.pf-idioma{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:58px;text-align:left;font-size:16.500px;font-weight:600;color:var(--indigo);}
+.pf-idioma + .pf-idioma{border-top:1.500px solid #E6ECD3;}.pf-idioma small{display:block;font-size:13.500px;font-weight:500;color:var(--texto-suave);margin-bottom:2px;}.pf-idioma u{font-size:15px;font-weight:700;text-underline-offset:3px;}
+.in-topo p{font-size:16px;}
+.topo-dois{display:flex;justify-content:space-between;gap:10px;}
+#txPraticarD,#txAsstD{display:none;}#txPraticarT,#txAsstT{margin-bottom:16px!important;}
+.ter-folha .pg-erro{margin:0 0 10px;}
 </style>
 </head>
 <body>
@@ -1316,7 +1353,7 @@ body.em-exercicio .xe{padding-bottom:190px;}
    │  Resend) estão nos segredos das Edge Functions.        │
    └────────────────────────────────────────────────────────┘ */
 // Aparece no fundo do ecrã de entrada, para se saber que versão está aberta
-const VERSAO_APP = '63';
+const VERSAO_APP = '64';
 
 const CFG = {
   google:true,         // entrada com Google (função linguai-google)
@@ -1335,8 +1372,7 @@ const CFG = {
   // Lista das 154 palavras (as imagens vivem na pasta vocabulario/)
   vocabulario: 'vocabulario.json',
 
-  // Notificações (OneSignal)
-  onesignal: 'a329634b-cfb2-4748-80b6-115f652d0627'
+  avisos: 'linguai-avisos'
 };
 
 const API = {
@@ -1390,7 +1426,7 @@ const Estado = {
 // Tradução da interface. Cai para português quando a chave não veio.
 const RESERVA = {
   // Navegação
-  inicio:'Início', perfil:'Perfil', praticar:'Praticar', planos:'Planos', assistente:'Assistente',
+  inicio:'Início', perfil:'Perfil', praticar:'Praticar', planos:'Planos', assistente:'Perguntar',
   // Comuns
   voltar:'Voltar', continuar:'Continuar', anterior:'Anterior', seguinte:'Seguinte',
   fechar:'Fechar', trocar:'Trocar', a_carregar:'A carregar',
@@ -1404,14 +1440,15 @@ const RESERVA = {
   dias:'dias', conquistas:'conquistas',
   meta_hoje:'Meta de hoje', meta_feita:'Meta de hoje cumprida',
   // Praticar
-  praticar_hoje:'O que praticamos hoje?', praticar_sub:'Escolhe por onde queres começar.',
-  p_licoes:'Lições do dia a dia', p_licoes_d:'Frases reais por tema e nível, com áudio.',
-  p_conversa:'Conversação', p_conversa_d:'Fala e a professora responde por voz.',
-  p_verbos:'Conjugação de verbos', p_verbos_d:'Aprende a conjugar, com exemplos.',
-  p_escrita:'Escrita corrigida', p_escrita_d:'Escreve e recebe cada erro explicado.',
-  p_vocab:'Vocabulário', p_vocab_d:'Palavras novas com imagens, por categoria.',
-  p_traduz:'Tradutor', p_traduz_d:'Traduz por voz, texto ou ficheiro.',
-  p_percurso:'O teu percurso', p_percurso_d:'Um guia de aulas feito para ti, passo a passo.',
+  praticar_hoje:'O que praticamos hoje?',
+  p_licoes:'Lições do dia a dia', p_licoes_d:'Ouve, repete e joga com frases do dia a dia.',
+  p_conversa:'Conversar', p_conversa_d:'Fala. A professora responde com voz.',
+  p_verbos:'Verbos', p_verbos_d:'Eu falo, eu falei, eu vou falar.',
+  p_escrita:'Escrever', p_escrita_d:'Escreve. Mostramos os erros e como corrigir.',
+  p_vocab:'Palavras com imagens', p_vocab_d:'Vê a imagem e escolhe a palavra.',
+  p_traduz:'Tradutor', p_traduz_d:'Fala ou escreve. Nós traduzimos.',
+  p_terra:'Línguas da nossa terra', p_terra_d:'Aprende Xichangana (língua bantu).',
+  p_percurso:'O teu percurso', p_percurso_d:'Aulas feitas para ti, uma de cada vez.',
   x_pc_titulo:'O teu percurso', x_pc_para_que:'Para que precisas da língua?',
   x_pc_escolhe:'Escolhe o que quiseres — o percurso é montado à tua medida.',
   x_pc_montar:'Montar o meu percurso', x_pc_outro:'Montar outro percurso',
@@ -1491,13 +1528,12 @@ const RESERVA = {
   pagamento_recebido:'Pagamento recebido', ja_ativo:'já está ativo.',
   continuar_aprender:'Continuar a aprender',
   // Assistente
-  tira_duvidas:'Tira as tuas dúvidas',
-  assistente_sub:'Gramática, vocabulário, pronúncia — pergunta à vontade.',
+  tira_duvidas:'O que queres saber?',
   escreve_duvida:'Escreve a tua dúvida...',
   ola:'Olá!', assistente_vazio:'Pergunta-me o que quiseres — posso explicar, dar exemplos, e até propor um exercício.',
   sug_gramatica:'Regra de gramática', sug_diferenca:'Diferença de palavras', sug_pronuncia:'Como pronunciar',
   // PWA
-  instalar:'Instalar aplicativo', instalar_t:'Instalar a Linguai',
+  instalar:'Instalar', instalar_t:'Instalar a Linguai',
   instalar_d:'Fica no teu ecrã principal, como uma app.'
 };
 const EXTRA_PT = {
@@ -1642,6 +1678,15 @@ Object.assign(RESERVA, {
   x_av_d_off:'Bloqueaste as notificações neste browser. Para as voltar a ligar, muda nas definições do site.',
   x_av_ligar:'Ligar lembretes', x_av_sim:'Sim, avisa-me', x_av_nao:'Agora não',
   x_av_perder:'Queres que te avisemos antes de a perderes?'
+});
+// v64: textos novos ou encurtados
+Object.assign(RESERVA, {
+  y_pontos:'pontos', y_sons:'Sons', y_conv:'Falar', y_ver_ex:'Ver exemplos', y_mais:'Ver mais', y_corrigir:'Corrigir', y_verbos:'Verbos', y_mais_v:'Mais verbos',
+  y_escolher:'Escolher', y_meu_plano:'É o teu plano', y_cupao:'Tens um cupão?', y_sair:'Sair da conta', y_quero:'Quero aprender', y_explicar:'Explicar em',
+  y_prog:'O meu progresso', y_hist:'Ver o que já estudei', y_perguntar:'Perguntar à professora', y_outra:'Tentar outra vez', y_uma:'Escolhe uma ou mais.', y_criar:'Criar as minhas aulas',
+  y_terra:'Línguas da nossa terra', y_le:'Lê assim', y_jogar:'Jogar', y_naodiz:'Não se diz assim?', y_ensina:'Ensina-nos uma frase.', y_seguir:'A seguir', y_aqui:'Começa aqui',
+  y_lemb:'Lembretes', y_lemb_q:'Queres um lembrete?', y_lemb_d:'Avisamos-te às 18h, se ainda não estudaste.', y_testar:'Testar',
+  y_sug1:'Como digo “obrigado”?', y_sug2:'Ensina-me 5 frases para o trabalho', y_sug3:'Corrige a minha frase', y_paga:'Pagas com M-Pesa, e-Mola ou cartão. Só voltas a pagar se quiseres.'
 });
 const t = ch => Estado.textos[ch] || RESERVA[ch] || ch;
 
@@ -1940,6 +1985,7 @@ const PRATICAS = [
   {id:'verbos',   cls:'p-verbos',   cor:'#C4564A', k:'p_verbos', ic:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9.5a4 4 0 0 1 0 5"/>'},
   {id:'escrita',  cls:'p-escrita',  cor:'#B8860B', k:'p_escrita', ic:'<path d="m4 20 4-1L20 7l-3-3L5 16z"/>'},
   {id:'vocab',    cls:'p-vocab',    cor:'#2F5E9E', k:'p_vocab', ic:'<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M8 9h8M8 13h5"/>'},
+  {id:'terra',    cls:'p-terra',    cor:'#0A0A4A', k:'p_terra', ic:'<path d="M12 21V11"/><path d="M12 11c-1-4-4.500-6-9-5 .5 4 4 6 9 5zM12 11c1-4 4.500-6 9-5-.5 4-4 6-9 5z"/><path d="M12 11c-2-2.500-2-5.500 0-8 2 2.500 2 5.500 0 8zM7 21h10"/>'},
   {id:'traduz',   cls:'p-traduz',   cor:'#6B4A99', k:'p_traduz', ic:'<path d="M4 13v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="13" width="4.5" height="7" rx="2"/><rect x="17" y="13" width="4.5" height="7" rx="2"/>'}
 ];
 
@@ -1967,22 +2013,21 @@ const Ecras = {
 
     alvo.innerHTML = `
       <div class="in-topo"><div><h1>Olá, ${(u.nome || 'Aluno').trim().split(' ')[0]}</h1>
-        <p>${dest.n} · ${u.nivel || t('iniciante')} · ${(() => {
+        <p>${dest.n} · ${(() => {
           const r = Rota.restante();
-          return r ? 'faltam ' + r + (u.plano ? '' : ' de teste') : (u.plano ? 'plano terminado' : 'o teu tempo gratuito terminou');
+          return r ? 'faltam ' + r + (u.plano ? '' : ' de teste') : 'escolhe um plano';
         })()}</p></div>${Mascote.svg('fala')}</div>
       ${Estudo.heroi()}
-      <button class="in-meta" id="barraMeta"><div><b>${pct}%</b><span>${metaFeita ? '✓ ' + t('meta_feita') : t('meta_hoje')}<br>${Jogo.e.xpHoje}/${meta.xp} XP</span></div>
+      <button class="in-meta" id="barraMeta"><div><b>${pct}%</b><span>${metaFeita ? '✓ ' + t('meta_feita') : t('meta_hoje')}<br>${Jogo.e.xpHoje} de ${meta.xp} pontos</span></div>
         <div class="barra"><div class="barra-fill" id="barraFill"></div></div></button>
       ${Missoes.html()}
-      ${Jogo.cartao()}
 
       ${Percurso.repor() ? Percurso.cartao() : ''}
       <div class="seccao-titulo">${t('praticar')}</div>
       <div id="atalhoRapido"></div>
       <div style="height:9px"></div>
       <div id="instCartao">${Instalar.cartao()}</div>
-      ${Avisos.inscrito() ? '' : Avisos.cartao()}`;
+      <div class="av-lugar" data-onde="inicio">${Avisos.convite()}</div>`;
 
     requestAnimationFrame(() => {
       const f = document.getElementById('barraFill');
@@ -2039,44 +2084,19 @@ const Ecras = {
         <div><h1>${u.nome || 'Aluno'}</h1><p>${u.nivel || t('iniciante')} · ${dst.n}</p></div></div>
       <div class="hoje"><div class="hoje-l">${Leque.svg()}</div>
         <h2>${Jogo.e.sequencia} ${Jogo.e.sequencia === 1 ? 'dia seguido' : 'dias seguidos'}</h2>
-        <p>Abre as 7 varetas da semana e ganhas +${Missoes.SEMANA} XP.</p></div>
+        <p>Estuda 7 dias e ganhas ${Missoes.SEMANA} pontos.</p></div>
 
-      <div class="seccao-titulo">Conquistas</div>
-      ${Jogo.painelConquistas()}
-
-      <div class="seccao-titulo">Os teus idiomas</div>
-      <div class="cartao" style="display:flex;align-items:center;justify-content:space-between;gap:14px;">
-        <div>
-          <div style="font-size:12px;color:var(--texto-suave);margin-bottom:3px;">Explicações em</div>
-          <div style="font-size:16px;">${org.b} ${org.n}</div>
-        </div>
-        <button class="btn btn-calmo" style="width:auto;padding:10px 16px;font-size:13px;" data-trocar="origem">Trocar</button>
-      </div>
-      <div class="cartao" style="display:flex;align-items:center;justify-content:space-between;gap:14px;">
-        <div>
-          <div style="font-size:12px;color:var(--texto-suave);margin-bottom:3px;">A aprender</div>
-          <div style="font-size:16px;">${dst.b} ${dst.n}</div>
-        </div>
-        <button class="btn btn-calmo" style="width:auto;padding:10px 16px;font-size:13px;" data-trocar="destino">Trocar</button>
-      </div>
-
-      ${Certificado.cartao()}
+      <div class="cartao">
+        <button class="pf-idioma" data-trocar="destino"><span><small>Quero aprender</small>${dst.b} ${dst.n}</span><u>Trocar</u></button>
+        <button class="pf-idioma" data-trocar="origem"><span><small>Explicar em</small>${org.b} ${org.n}</span><u>Trocar</u></button></div>
+      <div class="av-lugar" data-onde="perfil">${Avisos.cartao()}</div>
+      <div class="cartao pf-lin"><b>Sons</b><button class="chave ${Som.ligado() ? 'on' : ''}" id="perfSom" role="switch" aria-checked="${Som.ligado()}" aria-label="Sons"></button></div>
+      <details class="mais"><summary>Conquistas<small>${Jogo.e.conquistas.length} de ${CONQUISTAS.length}</small></summary><div class="mais-c">${Jogo.painelConquistas()}</div></details>
+      <details class="mais"><summary>O meu progresso</summary><div class="mais-c"><div id="progressoPerfil"><div class="cartao" style="text-align:center;">A carregar…</div></div>
+        <button class="btn btn-calmo" id="perfHist" style="margin-top:10px;">Ver o que já estudei</button></div></details>
       <div id="conviteCartao"></div>
-
-      <div class="seccao-titulo">O teu progresso</div>
-      <div id="progressoPerfil"><div class="cartao" style="text-align:center;color:var(--texto-suave);font-size:13px;">A carregar…</div></div>
-
-      <div class="seccao-titulo">Atividade</div>
-      <div class="cartao" style="display:flex;text-align:center;gap:8px;">
-        <div style="flex:1;"><div style="font-family:'Outfit',system-ui,sans-serif;font-size:23px;color:var(--coral);">${u.licoes ?? 0}</div><div style="font-size:11.5px;color:var(--texto-suave);margin-top:3px;">${t('licoes')}</div></div>
-        <div style="flex:1;"><div style="font-family:'Outfit',system-ui,sans-serif;font-size:23px;color:var(--teal);">${u.conversas ?? 0}</div><div style="font-size:11.5px;color:var(--texto-suave);margin-top:3px;">${t('conversas')}</div></div>
-        <div style="flex:1;"><div style="font-family:'Outfit',system-ui,sans-serif;font-size:23px;color:var(--indigo);">${u.escritas ?? 0}</div><div style="font-size:11.5px;color:var(--texto-suave);margin-top:3px;">${t('escritas')}</div></div>
-      </div>
-
-      <button class="btn btn-calmo" id="perfHist" style="margin-bottom:16px;">Ver histórico</button>
-      <div class="cartao pf-lin"><b>Sons da app</b><button class="chave ${Som.ligado() ? 'on' : ''}" id="perfSom" role="switch" aria-checked="${Som.ligado()}" aria-label="Sons da app"></button></div>
-      ${Avisos.cartao()}
-      <button class="btn btn-calmo" id="perfSair">Terminar sessão</button>`;
+      ${Certificado.cartao()}
+      <button class="btn btn-calmo" id="perfSair">Sair da conta</button>`;
 
     Avisos.ligarCartao();
     Certificado.ligar();
@@ -2095,6 +2115,7 @@ const Ecras = {
 
     const bs = document.getElementById('perfSair');
     if(bs) bs.onclick = async () => {
+      await Avisos.desligar();
       try{ await Rede.correr('sair'); }catch(e){}
       Rede.guardarToken('');
       try{ localStorage.clear(); }catch(e){}
@@ -2211,7 +2232,7 @@ const Seletor = {
 const Rota = {
   ir(vista){
     if(typeof Tradutor !== 'undefined' && Tradutor.vivo) Tradutor.pararVivo();
-    Estado.vista = vista;
+    Estado.vista = vista; Terra.muda = false;
     document.body.classList.remove('em-exercicio');
     document.querySelectorAll('.vista').forEach(v => v.classList.remove('on'));
     const alvo = document.getElementById('v-' + vista);
@@ -2225,7 +2246,7 @@ const Rota = {
   },
 
   mostrarModulo(){
-    Estado.vista = 'modulo';
+    Estado.vista = 'modulo'; Terra.muda = false;
     document.body.classList.remove('em-exercicio');
     document.querySelectorAll('.vista').forEach(v => v.classList.remove('on'));
     document.getElementById('v-modulo').classList.add('on');
@@ -2270,7 +2291,8 @@ const Rota = {
       verbos:  () => Verbos.abrir(),
       traduz:  () => Tradutor.abrir(),
       vocab:   () => Vocabulario.abrir(),
-      conversa:() => Conversa.abrir()
+      conversa:() => Conversa.abrir(),
+      terra:   () => Terra.abrir()
     };
     if(modulos[id]) return modulos[id]();
     this.mostrarModulo();
@@ -2356,10 +2378,10 @@ const Licoes = {
     const lote = this.temas.slice(ini, ini + this.POR_PAG);
 
     this.alvo().innerHTML = `
-      <button class="voltar" data-mudar-nivel>← ${t('qual_nivel')}</button>
+      <div class="topo-dois"><button class="voltar" data-ir-praticar onclick="Rota.ir('praticar')">← ${t('voltar')}</button><button class="voltar" data-mudar-nivel>${this.nivel || t('iniciante')} ▾</button></div>
       <h1 style="font-size:22px;margin-bottom:6px;">${t('escolhe_tema')}</h1>
       ${(() => { const f = this.temas.length - Feitos.quantosFaltam(this.nivel, this.temas); return `
-      <p style="font-size:15px;font-weight:600;">${t({'Iniciante':'iniciante','Intermédio':'intermedio','Avançado':'avancado'}[this.nivel] || 'iniciante')} · ${f} de ${this.temas.length} temas estudados</p>
+      <p style="font-size:15px;font-weight:600;">${f} de ${this.temas.length} feitos</p>
       <div class="te-barra"><i style="width:${Math.max(4, f / this.temas.length * 100)}%"></i></div>`; })()}
       <div>
         ${lote.map((x, i) => {
@@ -2428,9 +2450,10 @@ const Licoes = {
       if(!this.licao.audio) this.pedirAudio();
     }catch(e){
       this.alvo().innerHTML = `
-        <button class="voltar" data-voltar-temas>← ${t('escolhe_tema')}</button>
-        <div class="aviso"><b>Não consegui preparar a lição.</b><br>${e.message}</div>`;
+        <button class="voltar" data-voltar-temas>← ${t('voltar')}</button>
+        <div class="aviso"><b>Não consegui preparar a lição.</b><br>Vê se tens internet e tenta outra vez.</div><button class="btn" id="licOutra" style="margin-top:12px;">Tentar outra vez</button>`;
       this.alvo().querySelector('[data-voltar-temas]').onclick = () => this.verTemas();
+      document.getElementById('licOutra').onclick = () => this.gerar(tema);
     }
   },
 
@@ -2461,11 +2484,11 @@ const Licoes = {
     const lote = L.frases.slice(ini, ini + this.FRASES_POR_PAG);
 
     this.alvo().innerHTML = `
-      <button class="voltar" data-voltar-temas>← ${t('escolhe_tema')}</button>
+      <button class="voltar" data-voltar-temas>← ${t('voltar')}</button>
       <h1 style="font-size:22px;margin-bottom:16px;">${L.tema}</h1>
 
       ${L.explicacao ? `<div class="lic-ex">${L.explicacao}
-        <button class="dv-botao" id="licDuvida">Tirar dúvidas sobre este tema</button>
+        <button class="dv-botao" id="licDuvida">Perguntar à professora</button>
       </div>` : ''}
 
       ${!L.audio ? `<div class="lic-audio-espera">
@@ -2633,7 +2656,7 @@ const Licoes = {
 
   // O botão que está a falar fica assinalado, para se saber qual é
   falar(texto, botao){
-    if(!window.speechSynthesis) return;
+    if(!window.speechSynthesis || Terra.muda) return;   // não há voz de telemóvel para as línguas da terra
     texto = this.semAlgarismos(texto);
     document.querySelectorAll('.a-falar').forEach(x => x.classList.remove('a-falar'));
     speechSynthesis.cancel();
@@ -3028,18 +3051,18 @@ const Entrada = {
 const MINUTOS_GRATIS = 30;
 
 const PLANOS = [
-  {id:'semanal',  nome:'Plano Semanal',  periodo:'por semana',    valor:99, preco:'99 meticais',
-   itens:['Lições ilimitadas por nível','Correção de pronúncia com IA','Conversação ao vivo','Correção de escrita']},
-  {id:'quinzenal',nome:'Plano Quinzenal',periodo:'a cada 15 dias',valor:299, preco:'299 meticais',
-   itens:['Tudo do plano Semanal','Ideal para experimentar sem compromisso longo','Acompanhamento de progresso']},
-  {id:'mensal',   nome:'Plano Mensal',   periodo:'por mês',       valor:699, preco:'699 meticais', destaque:true,
-   itens:['Tudo do Semanal e Quinzenal','Acompanhamento de progresso','Suporte prioritário']}
+  {id:'semanal',  nome:'Plano Semanal',  periodo:'7 dias',    valor:99, preco:'99 meticais',
+   itens:['Lições sem limite','Fala com a professora','Corrigimos a tua voz e os teus textos']},
+  {id:'quinzenal',nome:'Plano Quinzenal',periodo:'15 dias',valor:299, preco:'299 meticais',
+   itens:['Tudo do Semanal, por 15 dias']},
+  {id:'mensal',   nome:'Plano Mensal',   periodo:'30 dias',       valor:699, preco:'699 meticais', destaque:true,
+   itens:['Tudo do Semanal, por 30 dias','Ajuda mais rápida']}
 ];
 
 const METODOS = [
   {id:'mpesa', nome:'M-Pesa',            sub:'Vodacom · 84 ou 85', cor:'#F04548', tipo:'telefone'},
   {id:'emola', nome:'e-Mola',            sub:'Movitel · 86, 87 ou 88', cor:'#F5A623', tipo:'telefone'},
-  {id:'cartao',nome:'Visa / Mastercard', sub:'Cartão de crédito ou débito', cor:'#2F5E9E', tipo:'cartao'}
+  {id:'cartao',nome:'Visa / Mastercard', sub:'Cobrado em meticais', cor:'#2F5E9E', tipo:'cartao'}
 ];
 
 const Planos = {
@@ -3077,16 +3100,13 @@ const Planos = {
         return '';
       })()}
 
-      <p style="color:var(--texto-suave);font-size:14px;line-height:1.6;margin-bottom:8px;">
-        Assina de qualquer parte do mundo. Estuda onde estiveres, a qualquer hora.
-      </p>
       <div class="pl-paises" role="group" aria-label="País">
         <button type="button" data-plpais="MZ" class="${ao ? '' : 'on'}" aria-pressed="${!ao}">Moçambique</button>
         <button type="button" data-plpais="AO" class="${ao ? 'on' : ''}" aria-pressed="${ao}">Angola</button>
       </div>
       <p class="pg-moeda">${ao
-        ? 'Preços em kwanzas (Kz). Pagas com Multicaixa Express ou por Referência.'
-        : 'Os preços são em meticais (MZN): M-Pesa, e-Mola ou cartão. Se pagares com cartão estrangeiro, o teu banco converte ao câmbio do dia.'}</p>
+        ? 'Pagas com Multicaixa Express ou Referência. Só voltas a pagar se quiseres.'
+        : 'Pagas com M-Pesa, e-Mola ou cartão. Só voltas a pagar se quiseres.'}</p>
 
       ${PLANOS.map(p => `
         <div class="plano ${p.destaque ? 'plano-top' : ''}">
@@ -3098,13 +3118,9 @@ const Planos = {
             ${p.itens.map(i => `<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg><span>${i}</span></li>`).join('')}
           </ul>
           <button class="btn ${p.destaque ? '' : 'btn-calmo'}" data-plano="${p.id}" ${atual === p.id ? 'disabled' : ''}>
-            ${atual === p.id ? 'Plano ativo' : 'Assinar plano'}
+            ${atual === p.id ? 'É o teu plano' : 'Escolher'}
           </button>
         </div>`).join('')}
-
-      <p style="text-align:center;font-size:12px;color:var(--texto-suave);margin-top:4px;">
-        Podes mudar ou cancelar quando quiseres.
-      </p>
 
       ${Cupao.html()}`;
 
@@ -3633,9 +3649,9 @@ const Pagamento = {
    MÓDULO: ASSISTENTE
    ══════════════════════════════════════════════════════════ */
 const SUGESTOES = [
-  {r:'Regra de gramática',    m:'Explica-me uma regra de gramática'},
-  {r:'Diferença de palavras', m:'Qual a diferença entre estas duas palavras?'},
-  {r:'Como pronunciar',       m:'Como pronuncio esta palavra?'}
+  {r:'Como digo “obrigado”?',      m:'Como digo “obrigado”?'},
+  {r:'Ensina-me 5 frases para o trabalho', m:'Ensina-me 5 frases para o trabalho'},
+  {r:'Corrige a minha frase',      m:'Quero que corrijas uma frase minha'}
 ];
 
 const Assistente = {
@@ -3651,7 +3667,7 @@ const Assistente = {
             <path d="M18 11a6 6 0 0 1-12 0H4a8 8 0 0 0 7 7.9V22h2v-3.1A8 8 0 0 0 20 11z"/>
           </svg>
         </button>
-        <textarea id="asstTexto" rows="1" placeholder="Escreve a tua dúvida..."></textarea>
+        <textarea id="asstTexto" rows="1" placeholder="Escreve aqui…"></textarea>
         <button id="asstEnviar" aria-label="Enviar">
           <svg viewBox="0 0 24 24" fill="#fff"><path d="M2 21 23 12 2 3v7l15 2-15 2z"/></svg>
         </button>
@@ -3672,8 +3688,6 @@ const Assistente = {
 
   boasVindas(){
     return `<div class="asst-vazio">
-      <div class="t">Olá! 👋</div>
-      <p>Pergunta-me o que quiseres — posso explicar, dar exemplos, e até propor um exercício.</p>
       <div class="asst-sugs">
         ${SUGESTOES.map(s => `<button class="asst-sug" data-sug="${s.m}">${s.r}</button>`).join('')}
       </div></div>`;
@@ -3795,7 +3809,7 @@ const Assistente = {
 
 
 /* ══════════════════════════════════════════════════════════
-   AVISOS — lembretes no telemóvel (OneSignal)
+   AVISOS — lembretes no telemóvel (função linguai-avisos)
    ══════════════════════════════════════════════════════════ */
 /* ══════════════════════════════════════════════════════════
    CRESCER — convites, cupões, progresso, minutos e certificado
@@ -3857,8 +3871,8 @@ const Convites = {
     const texto = `Estou a aprender idiomas com a Linguai, uma professora de IA que ouve e corrige. Experimenta 30 minutos grátis com o meu convite: ${r.link}`;
     alvo.innerHTML = `
       <div class="cartao cv-cartao">
-        <div class="cv-t">🎁 Convida amigos, ganha ${r.dias} dias</div>
-        <p class="cv-d">Quando um amigo entrar com o teu link e assinar um plano, ganhas <b>${r.dias} dias grátis</b>.</p>
+        <div class="cv-t">Convida amigos, ganha ${r.dias} dias</div>
+        <p class="cv-d">Manda o teu link. Se o amigo assinar, ganhas <b>${r.dias} dias grátis</b>.</p>
         <div class="cv-codigo"><span>O teu código</span><b>${escHTML(r.codigo)}</b></div>
         <div class="cv-botoes">
           <a class="btn cv-wa" href="https://wa.me/?text=${encodeURIComponent(texto)}" target="_blank" rel="noopener">Partilhar no WhatsApp</a>
@@ -3896,9 +3910,9 @@ const Progresso = {
     alvo.innerHTML = `
       <div class="cartao pg-prog">
         <div class="prog-nums">
-          <div><b>${r.minutos_total || 0}</b><span>minutos de prática</span></div>
-          <div><b>${semana}</b><span>min. nos últimos 7 dias</span></div>
-          <div><b>${r.pronuncia_media == null ? '—' : r.pronuncia_media + '%'}</b><span>pronúncia média</span></div>
+          <div><b>${r.minutos_total || 0}</b><span>minutos ao todo</span></div>
+          <div><b>${semana}</b><span>minutos esta semana</span></div>
+          <div><b>${r.pronuncia_media == null ? '—' : r.pronuncia_media + '%'}</b><span>a falar bem</span></div>
         </div>
         <div class="prog-t">Minutos por dia</div>
         <div class="prog-barras">${dias.map(d => `<div title="${d}: ${mins[d] || 0} min" style="height:${Math.max(4, (mins[d] || 0) / maxM * 100)}%;${mins[d] ? '' : 'opacity:.25;'}"></div>`).join('')}</div>
@@ -3907,7 +3921,7 @@ const Progresso = {
           <div class="prog-t" style="margin-top:16px;">A tua pronúncia</div>
           <div class="prog-barras prog-pron">${pron.slice(-14).map(x => `<div title="${x.dia}: ${x.media}% (${x.n})" style="height:${Math.max(4, x.media)}%;background:${x.media >= 80 ? 'var(--teal)' : x.media >= 55 ? '#F5A623' : 'var(--coral)'};"></div>`).join('')}</div>
           <div class="prog-eixo"><span>${pron.length > 1 ? 'primeiro dia' : ''}</span><span>${r.gravacoes} ${r.gravacoes === 1 ? 'gravação' : 'gravações'}</span></div>`
-        : '<p class="prog-vazio">Grava frases nas lições para veres aqui a tua pronúncia a melhorar.</p>'}
+        : '<p class="prog-vazio">Grava a tua voz nas lições e vê-la melhorar aqui.</p>'}
       </div>`;
   }
 };
@@ -3915,14 +3929,13 @@ const Progresso = {
 /* Cupões: o aluno escreve o código na página de Planos */
 const Cupao = {
   html(){
-    return `<div class="cartao cp-cartao">
-      <div class="cp-t">Tens um cupão?</div>
+    return `<details class="mais"><summary>Tens um cupão?</summary><div class="mais-c">
       <div class="cp-linha">
         <input id="cpCodigo" class="campo" placeholder="Escreve o código" maxlength="30" autocapitalize="characters" autocomplete="off">
         <button class="btn" id="cpUsar">Usar</button>
       </div>
       <div id="cpMsg" class="cp-msg"></div>
-    </div>`;
+    </div></details>`;
   },
   ligar(){
     const b = document.getElementById('cpUsar');
@@ -4052,185 +4065,120 @@ const Certificado = {
 };
 
 const Avisos = {
-  pronto:false, erro:'', falhou:'',
+  sub:null, falhou:false, FN:'linguai-avisos',
 
-  disponivel(){ return typeof Notification !== 'undefined' && !!CFG.onesignal; },
+  disponivel(){ return typeof Notification !== 'undefined' && 'serviceWorker' in navigator && 'PushManager' in window; },
+  // No iPhone só há avisos depois de a app estar no ecrã principal
+  iphonePorInstalar(){ return /iphone|ipad|ipod/i.test(navigator.userAgent) && !Instalar.dentro(); },
   concedida(){ return this.disponivel() && Notification.permission === 'granted'; },
-
-  // A autorização do browser não chega: é preciso o OneSignal ter registado o aparelho
-  inscrito(){
-    try{ return !!(window.OneSignal && OneSignal.User && OneSignal.User.PushSubscription.id); }
-    catch(e){ return false; }
-  },
+  inscrito(){ return this.concedida() && !!this.sub; },
   recusada(){ return this.disponivel() && Notification.permission === 'denied'; },
   porPerguntar(){ return this.disponivel() && Notification.permission === 'default'; },
+  desligado(){ try{ return localStorage.getItem('linguai:avisosOff') === 'sim'; }catch(e){ return false; } },
 
-  refrescar(){ if(Estado.vista === 'inicio' || Estado.vista === 'perfil') Rota.ir(Estado.vista); },
-
-  iniciar(){
-    if(!this.disponivel() || window.OneSignalDeferred) return;
-    window.OneSignalDeferred = [];
-    const s = document.createElement('script');
-    s.src = 'https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';
-    s.defer = true;
-    s.onerror = () => { this.erro = 'Não consegui carregar o serviço de notificações (OneSignal). Verifica a internet.'; };
-    document.head.appendChild(s);
-
-    window.OneSignalDeferred.push(async OneSignal => {
-      try{
-        await OneSignal.init({
-          appId: CFG.onesignal,
-          serviceWorkerPath: 'push/onesignal/OneSignalSDKWorker.js',
-          serviceWorkerParam: {scope: '/push/onesignal/'}
-        });
-        this.pronto = true;
-        this.erro = '';
-        // Quando o registo do aparelho termina (pode demorar uns segundos), o cartão actualiza-se
-        try{ OneSignal.User.PushSubscription.addEventListener('change', () => { this.falhou = ''; this.refrescar(); }); }catch(e){}
-        await this.identificar();
-        // Depois de "Reparar": tenta registar outra vez, sem pedir nada à pessoa
-        let reparar = false;
-        try{ reparar = localStorage.getItem('linguai:avisosReparar') === 'sim'; localStorage.removeItem('linguai:avisosReparar'); }catch(e){}
-        if(reparar && this.concedida()) await this.pedir();
-        this.refrescar();
-      }catch(e){
-        this.erro = String((e && e.message) || e || 'erro desconhecido');
-        console.warn('[Linguai] Avisos:', this.erro);
-        this.refrescar();
-      }
-    });
+  refrescar(){
+    document.querySelectorAll('.vista.on .av-lugar').forEach(l => { l.innerHTML = l.dataset.onde === 'inicio' ? this.convite() : this.cartao(); });
+    this.ligarCartao();
   },
 
-  // Liga este telemóvel à conta, para o servidor saber a quem enviar
-  async identificar(){
-    const id = Estado.utilizador && Estado.utilizador.id;
-    if(!id || !window.OneSignal || !this.pronto) return;
-    try{ await window.OneSignal.login(String(id)); }catch(e){}
+  async iniciar(){
+    if(!this.disponivel()) return;
+    try{
+      // Limpa o registo do serviço antigo, para não haver avisos a dobrar
+      for(const r of await navigator.serviceWorker.getRegistrations()){
+        if(r.scope.indexOf('/push/') < 0) continue;
+        try{ const s = await r.pushManager.getSubscription(); if(s) await s.unsubscribe(); }catch(e){}
+        await r.unregister();
+      }
+    }catch(e){}
+    // Quem já tinha dado autorização fica ligado sem ter de fazer nada
+    if(this.concedida() && !this.desligado()){ await this.registar(); this.refrescar(); }
+  },
+
+  bytes(b){ const s = atob(b.replace(/-/g, '+').replace(/_/g, '/').padEnd(Math.ceil(b.length / 4) * 4, '=')); return Uint8Array.from(s, c => c.charCodeAt(0)); },
+
+  async registar(){
+    try{
+      const reg = await Promise.race([
+        navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready),
+        new Promise((_, nao) => setTimeout(() => nao(new Error('demorou')), 12000))]);
+      const chave = this.bytes((await Rede.noutra(this.FN, 'chave_publica', {})).chave);
+      let s = await reg.pushManager.getSubscription();
+      // Uma inscrição feita com outra chave não serve: troca-se
+      if(s && s.options && s.options.applicationServerKey && String(new Uint8Array(s.options.applicationServerKey)) !== String(chave)){ await s.unsubscribe(); s = null; }
+      if(!s) s = await reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:chave});
+      await Rede.noutra(this.FN, 'subscrever', {subscricao:s.toJSON()});
+      this.sub = s; this.falhou = false;
+      return true;
+    }catch(e){
+      this.sub = null; this.falhou = true;
+      console.warn('[Linguai] Avisos:', (e && e.message) || e);
+      return false;
+    }
   },
 
   async pedir(){
-    if(!window.OneSignal || !this.pronto) return false;
-    try{ await window.OneSignal.Notifications.requestPermission(); }catch(e){}
-    if(!this.concedida()) return false;
-    try{ await window.OneSignal.User.PushSubscription.optIn(); }catch(e){ this.erro = String((e && e.message) || e); }
-    await this.identificar();
-    return this.inscrito();
+    if(!this.disponivel()) return false;
+    try{ localStorage.removeItem('linguai:avisosOff'); }catch(e){}
+    try{ await Notification.requestPermission(); }catch(e){}
+    const ok = this.concedida() && await this.registar();
+    if(ok) Toast.mostrar('Lembretes ligados.');
+    this.refrescar();
+    return ok;
   },
 
-  // Porque é que o registo não terminou? Em palavras simples, com o detalhe técnico ao lado
-  async diagnostico(){
-    const detalhe = [];
-    let simples = 'O teu telemóvel autorizou, mas o registo no serviço de notificações não terminou.';
-    if(this.erro){
-      detalhe.push(this.erro);
-      if(/can only be used on|only be used on/i.test(this.erro)){
-        simples = 'O serviço de notificações está configurado para outro endereço do site.';
-      }else if(/carregar/i.test(this.erro)){
-        simples = this.erro;
-      }
-    }
-    if(!this.pronto && !this.erro) detalhe.push('OneSignal ainda não arrancou');
-    try{
-      if(navigator.serviceWorker){
-        const reg = await navigator.serviceWorker.getRegistration('/push/onesignal/');
-        if(!reg) detalhe.push('sem service worker em /push/onesignal/');
-        else{
-          const sub = await reg.pushManager.getSubscription();
-          if(!sub) detalhe.push('o browser não criou a subscrição push');
-        }
-      }else detalhe.push('este browser não tem service workers');
-    }catch(e){ detalhe.push(String(e.message || e)); }
-    return {simples, detalhe: detalhe.join(' · ')};
+  async desligar(guardar){
+    const s = this.sub; this.sub = null;
+    if(guardar) try{ localStorage.setItem('linguai:avisosOff', 'sim'); }catch(e){}
+    if(!s) return;
+    try{ await Rede.noutra(this.FN, 'desligar', {endpoint:s.endpoint}); }catch(e){}
+    try{ await s.unsubscribe(); }catch(e){}
   },
 
-  // Limpa registos antigos (por exemplo, do tempo do Bubble) e recomeça
-  async reparar(){
-    try{
-      const regs = navigator.serviceWorker ? await navigator.serviceWorker.getRegistrations() : [];
-      for(const r of regs){
-        try{ const sub = await r.pushManager.getSubscription(); if(sub) await sub.unsubscribe(); }catch(e){}
-        if(r.scope.indexOf('/push/') > -1){ try{ await r.unregister(); }catch(e){} }
-      }
-    }catch(e){}
-    try{ localStorage.setItem('linguai:avisosReparar', 'sim'); }catch(e){}
-    location.reload();
+  async testar(b){
+    b.disabled = true; b.textContent = 'A enviar…';
+    let ok = false;
+    try{ ok = (await Rede.noutra(this.FN, 'testar', {endpoint:this.sub.endpoint})).ok > 0; }catch(e){}
+    b.disabled = false; b.textContent = 'Testar';
+    Toast.mostrar(ok ? 'Enviado. Olha para o topo do ecrã.' : 'Não consegui enviar. Tenta outra vez.');
   },
 
-  // Cartão do Perfil
+  // No início só aparece quando há alguma coisa para fazer
+  convite(){ return (this.porPerguntar() || (this.concedida() && this.falhou)) ? this.cartao() : ''; },
+
   cartao(){
-    if(!this.disponivel()) return '';
-    if(this.concedida() && !this.inscrito()){
-      return `<div class="cartao av-cartao" id="avCartao">
-        <div class="av-t">🔔 Quase lá</div>
-        <p class="av-d">Autorizaste as notificações, mas o registo ainda não terminou.</p>
-        ${this.falhou ? `<div class="av-erro">${this.falhou}</div>` : ''}
-        <button class="btn" id="avLigar" style="margin-top:14px;">${this.falhou ? 'Reparar e tentar outra vez' : 'Terminar registo'}</button>
-      </div>`;
-    }
-    if(this.concedida()){
-      return `<div class="cartao av-cartao av-on">
-        <div class="av-t">🔔 Lembretes ligados</div>
-        <p class="av-d">Avisamos-te antes de perderes a sequência, e quando faltar pouco para a tua meta.</p>
-      </div>`;
-    }
-    if(this.recusada()){
-      return `<div class="cartao av-cartao">
-        <div class="av-t">🔕 Lembretes desligados</div>
-        <p class="av-d">Bloqueaste as notificações neste browser. Para as voltar a ligar, muda nas definições do site.</p>
-      </div>`;
-    }
-    return `<div class="cartao av-cartao">
-      <div class="av-t">🔔 Queres que te lembremos?</div>
-      <p class="av-d">Avisamos-te antes de perderes a sequência de dias, e quando faltar pouco para a meta.</p>
-      <button class="btn" id="avLigar" style="margin-top:14px;">Ligar lembretes</button>
-    </div>`;
+    const c = (tt, d, b) => `<div class="cartao av-cartao"><div class="av-t">${tt}</div>${d ? `<p class="av-d">${d}</p>` : ''}${b || ''}</div>`;
+    if(!this.disponivel()) return this.iphonePorInstalar() ? c('Lembretes', 'No iPhone: toca em Partilhar e depois em “Adicionar ao ecrã principal”.') : '';
+    if(this.recusada()) return c('Lembretes desligados', Instalar.dentro()
+      ? 'Para ligar: definições do telemóvel, Aplicações, Linguai, Notificações.'
+      : 'Para ligar: toca no sinal ao lado do endereço, lá em cima, e permite as notificações.');
+    if(this.inscrito()) return `<div class="cartao pf-lin av-cartao av-on"><b>Lembretes</b><button class="av-testar" id="avTestar">Testar</button><button class="chave on" id="avDesligar" role="switch" aria-checked="true" aria-label="Lembretes"></button></div>`;
+    if(this.concedida() && this.falhou && !this.desligado()) return c('Lembretes', 'Não consegui ligar. Vê se tens internet.', '<button class="btn" id="avLigar">Tentar outra vez</button>');
+    return c('Queres um lembrete?', 'Avisamos-te às 18h, se ainda não estudaste.', '<button class="btn" id="avLigar">Ligar lembretes</button>');
   },
 
   ligarCartao(){
-    const b = document.getElementById('avLigar');
-    if(!b) return;
-    b.onclick = async () => {
-      // Já falhou uma vez: limpa os registos antigos e recomeça
-      if(this.falhou){ b.disabled = true; b.textContent = 'A reparar…'; return this.reparar(); }
-      b.disabled = true;
-      b.textContent = 'A registar…';
-      await this.pedir();
-      // O registo fecha um instante depois: esperar por ele, até 10 segundos
-      for(let i = 0; i < 20 && !this.inscrito(); i++){
-        await new Promise(r => setTimeout(r, 500));
-      }
-      if(this.concedida() && !this.inscrito()){
-        const d = await this.diagnostico();
-        const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-        this.falhou = esc(d.simples) + (d.detalhe ? `<small>${esc(d.detalhe)}</small>` : '');
-        console.warn('[Linguai] Avisos não registados:', d.simples, '|', d.detalhe);
-      }
-      Rota.ir(Estado.vista === 'perfil' ? 'perfil' : 'inicio');
-    };
+    // Só no ecrã aberto: o Início e o Perfil podem ter o mesmo cartão
+    const q = i => document.querySelector('.vista.on #' + i), l = q('avLigar'), d = q('avDesligar'), x = q('avTestar');
+    if(l) l.onclick = () => { l.disabled = true; l.textContent = 'A ligar…'; this.pedir(); };
+    if(d) d.onclick = async () => { d.classList.remove('on'); await this.desligar(true); this.refrescar(); };
+    if(x) x.onclick = () => this.testar(x);
   },
 
   // Convite discreto, depois de uma sequência começar
   convidar(){
     if(!this.porPerguntar() || Jogo.e.sequencia < 1 || document.querySelector('.folha-fundo') || document.body.classList.contains('em-exercicio')) return;
     try{ if(localStorage.getItem('linguai:semAvisos') === 'sim') return; }catch(e){}
-
     const f = document.createElement('div');
     f.className = 'folha-fundo';
     f.innerHTML = `<div class="folha" style="text-align:center;padding-top:28px;">
-      <div style="font-size:46px;margin-bottom:14px;">🔥</div>
-      <div style="font-family:'Outfit',system-ui,sans-serif;font-size:19px;margin-bottom:8px;">${Jogo.e.sequencia} ${Jogo.e.sequencia === 1 ? 'dia' : 'dias'} seguidos</div>
-      <p style="font-size:13.5px;color:var(--texto-suave);line-height:1.6;margin-bottom:22px;">
-        Queres que te avisemos antes de a perderes?</p>
+      <div style="font-family:'Outfit',system-ui,sans-serif;font-size:22px;font-weight:700;margin-bottom:8px;">Queres um lembrete?</div>
+      <p style="font-size:15px;color:var(--texto-suave);line-height:1.5;margin-bottom:22px;">Avisamos-te às 18h, se ainda não estudaste.</p>
       <button class="btn" id="avSim">Sim, avisa-me</button>
-      <button class="lg-link" id="avNao">Agora não</button>
-    </div>`;
+      <button class="lg-link" id="avNao">Agora não</button></div>`;
     document.body.appendChild(f);
-
-    f.querySelector('#avSim').onclick = async () => { f.remove(); await this.pedir(); };
-    f.querySelector('#avNao').onclick = () => {
-      f.remove();
-      try{ localStorage.setItem('linguai:semAvisos', 'sim'); }catch(e){}
-    };
+    f.querySelector('#avSim').onclick = () => { f.remove(); this.pedir(); };
+    f.querySelector('#avNao').onclick = () => { f.remove(); try{ localStorage.setItem('linguai:semAvisos', 'sim'); }catch(e){} };
   }
 };
 
@@ -4283,7 +4231,7 @@ const Duvidas = {
       </div>
 
       <div class="asst-barra">
-        <textarea id="dvTexto" rows="1" placeholder="Escreve a tua dúvida..."></textarea>
+        <textarea id="dvTexto" rows="1" placeholder="Escreve aqui…"></textarea>
         <button id="dvEnviar" aria-label="Enviar">
           <svg viewBox="0 0 24 24" fill="#fff"><path d="M2 21 23 12 2 3v7l15 2-15 2z"/></svg>
         </button>
@@ -4442,11 +4390,11 @@ const Percurso = {
       <button class="voltar" id="pcSair">← ${t('voltar')}</button>
       <h1 style="font-size:22px;margin-bottom:6px;">Para que precisas da língua?</h1>
       <p style="color:var(--texto-suave);font-size:13.5px;margin-bottom:18px;">
-        Escolhe o que quiseres — o percurso é montado à tua medida.</p>
+        Escolhe uma ou mais.</p>
       <div class="pc-tags">
         ${op.map(x => `<button class="pc-tag" data-int="${x}">${x}</button>`).join('')}
       </div>
-      <button class="btn" id="pcGerar" style="margin-top:20px;">Montar o meu percurso</button>`;
+      <button class="btn" id="pcGerar" style="margin-top:20px;">Criar as minhas aulas</button>`;
 
     document.getElementById('pcSair').onclick = () => Rota.ir('praticar');
     document.querySelectorAll('#v-modulo [data-int]').forEach(b => {
@@ -5564,7 +5512,7 @@ const Exercicios = {
     if(fr.length < 4) return false;
 
     const outras = (certa, campo) => [...new Set(this.baralhar(fr.filter(f => f !== certa)).map(campo))].filter(x => x !== campo(certa)).slice(0, 3);
-    const voz = this.temVoz();
+    const voz = !licao.terra && this.temVoz();
     const base = this.baralhar(fr); while(base.length < 8) base.push(...this.baralhar(fr)); base.length = 8;
     const ordem = ['traduzir', 'pares', 'completar', 'ouvir', 'ordenar', 'dizer', 'completar', 'ordenar'];
 
@@ -5619,6 +5567,7 @@ const Exercicios = {
       return Licoes.verLicao();
     }
     Rota.mostrarModulo();
+    Terra.muda = !!licao.terra;
     this.ver();
   },
 
@@ -5638,14 +5587,14 @@ const Exercicios = {
         <div class="xe-t"><h2>${this.NOME[e.tipo]}</h2>${Mascote.svg(e.tipo === 'ouvir' ? 'fala' : '')}</div>
         ${e.tipo === 'ouvir' ? `<button class="xe-som" id="exSom" aria-label="Ouvir outra vez">${seta}</button>`
           : e.tipo === 'pares' ? ''
-          : `<div class="xe-f" data-conteudo>${texto}</div>${e.tipo === 'completar' ? `<p data-conteudo>${escHTML(e.origem)}</p>` : ''}${e.tipo === 'traduzir' ? `<button class="xe-ouve" id="exSom">${seta}Ouvir</button>` : ''}`}
+          : `<div class="xe-f" data-conteudo>${texto}</div>${e.tipo === 'completar' ? `<p data-conteudo>${escHTML(e.origem)}</p>` : ''}${e.tipo === 'traduzir' && !this.licao.terra ? `<button class="xe-ouve" id="exSom">${seta}Ouvir</button>` : ''}`}
       </div>
       <div id="exOpcoes" class="xo x-${e.tipo}" data-conteudo>${this.corpo(e)}</div>
       <div id="exReacao"></div></div>`;
     document.body.classList.add('em-exercicio');
     window.scrollTo(0, 0);
 
-    document.getElementById('exSair').onclick = () => { document.body.classList.remove('em-exercicio'); Licoes.verLicao(); };
+    document.getElementById('exSair').onclick = () => { document.body.classList.remove('em-exercicio'); this.licao.terra ? Terra.abrir() : Licoes.verLicao(); };
     const som = document.getElementById('exSom');
     if(som){ som.onclick = () => Licoes.falar(e.alvo); if(e.tipo === 'ouvir') setTimeout(() => this.lista[this.idx] === e && !this.fechado && Licoes.falar(e.alvo), 420); }
     if(e.tipo === 'ordenar') this.ligarOrdem(e);
@@ -5756,22 +5705,23 @@ const Exercicios = {
     const total = this.total, pct = Math.round(this.acertos / total * 100), primeiro = !Jogo.estudouHoje();
     const xp = Jogo.premiar('exercicio', {acertos:this.acertos, total, tema:this.licao.tema});
     if(!this.licao._contada){ this.licao._contada = true; Estatisticas.registar('licao'); }
-    Percurso.marcar('exercicios');
-    Feitos.marcar(Licoes.nivel, this.licao.tema);
+    if(this.licao.terra) Terra.marcar(this.licao.terra);
+    else{ Percurso.marcar('exercicios'); Feitos.marcar(Licoes.nivel, this.licao.tema); }
     Historico.registar({tipo:'exercicio', titulo:this.licao.tema, pontuacao:pct, detalhe:this.acertos + '/' + total});
-    Desempenho.avaliar();
+    if(!this.licao.terra) Desempenho.avaliar();
 
     const titulo = pct >= 90 ? 'Impecável!' : pct >= 70 ? 'Muito bem!' : pct >= 50 ? 'Estás quase lá!' : 'Bom treino!';
     const hj = Leque.hoje(), meta = Jogo.metaAtual(), falta = Math.max(0, meta.xp - Jogo.e.xpHoje);
     const amanha = hj < 6 ? `Volta amanhã para abrir a de ${Leque.NOMES[hj + 1]}.` : 'Amanhã começa um leque novo.';
-    const s = Licoes.temaSeguinte(), alvo = document.getElementById('v-modulo');
+    const ter = this.licao.terra, ta = ter && Terra.seguinte(), alvo = document.getElementById('v-modulo');
+    const s = ter ? {tema:ta ? ta.t : 'Rever tudo', pos:Terra.feitas().length + (ta ? 1 : 0), total:TERRA.aulas.length} : Licoes.temaSeguinte();
 
     alvo.innerHTML = `<div class="xf">
       <div class="xf-cab">${Mascote.svg('fala')}<div><h1>${titulo}</h1><p>Acertaste ${this.acertos} de ${total}${this.maior > 2 ? ' · ' + this.maior + ' seguidas' : ''}</p></div></div>
-      <div class="xf-xp"><b id="xfXp">+${xp}</b><span>XP</span></div>
+      <div class="xf-xp"><b id="xfXp">+${xp}</b><span>pontos</span></div>
       <div class="hoje"><div class="hoje-l">${Leque.svg(primeiro ? hj : -1)}</div>
         <h2>${primeiro ? (hj > 4 ? 'Abriste o ' : 'Abriste a ') + Leque.NOMES[hj] + '!' : Jogo.e.sequencia + (Jogo.e.sequencia === 1 ? ' dia seguido' : ' dias seguidos')}</h2>
-        <p>${falta ? `Faltam ${falta} XP para a meta de hoje.` : 'Meta de hoje feita. ' + amanha}</p></div>
+        <p>${falta ? `Faltam ${falta} pontos para a meta de hoje.` : 'Meta de hoje feita. ' + amanha}</p></div>
       ${s ? `<button class="btn xf-b" id="exSeguinte"><span>${falta ? 'Mais uma' : 'Continuar'}: ${s.tema}</span><small>${s.pos} de ${s.total}</small></button>`
           : `<div class="ex-fim"><div class="ex-fim-t">Terminaste o nível ${Licoes.nivel}!</div><div class="ex-fim-d">Estudaste os ${Licoes.temasDoNivel().length} temas deste nível.</div></div>
              <button class="btn" id="exSubir">Passar ao nível seguinte</button><button class="btn btn-calmo" id="exMaisTemas">Estudar mais temas deste nível</button>`}
@@ -5797,9 +5747,9 @@ const Exercicios = {
     });
     // Recomeça a lista: as lições são sempre geradas de novo
     liga('exMaisTemas', () => { Feitos.limpar(Licoes.nivel); Licoes.idxTema = -1; Rota.mostrarModulo(); Licoes.verTemas(); });
-    liga('exSeguinte', () => { const x = Licoes.temaSeguinte(); if(!x) return; Rota.mostrarModulo(); Licoes.gerar(x.tema); });
+    liga('exSeguinte', () => { if(ter) return ta ? Terra.ver(ta, 0) : Terra.abrir(); const x = Licoes.temaSeguinte(); if(!x) return; Rota.mostrarModulo(); Licoes.gerar(x.tema); });
     liga('exRepetir', () => this.abrir(this.licao));
-    liga('exVoltar', () => Licoes.verLicao());
+    liga('exVoltar', () => ter ? Terra.ver(Terra.aula, 0) : Licoes.verLicao());
   },
 
   contar(el, n){
@@ -5886,7 +5836,7 @@ const Missoes = {
   feita(m){ return !!(Jogo.e.fez && Jogo.e.fez.dia === Jogo.hoje() && Jogo.e.fez[m.id]); },
   html(){
     const l = this.lista(), n = l.filter(m => this.feita(m)).length;
-    return `<div class="mi"><div class="mi-topo"><b>Missões de hoje</b><span>${n === 3 ? 'Feitas! +' + this.PREMIO + ' XP' : n + ' de 3 · prémio +' + this.PREMIO + ' XP'}</span></div>
+    return `<div class="mi"><div class="mi-topo"><b>Missões de hoje</b><span>${n === 3 ? 'Feitas!' : n + ' de 3'}</span></div>
       ${l.map(m => `<button class="mi-l ${this.feita(m) ? 'ok' : ''}" data-missao="${m.ir}"><i><svg viewBox="0 0 24 24"><path d="m6 12.500 4 4 8-9"/></svg></i><span>${m.n}</span><svg class="mi-s" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>`).join('')}</div>`;
   },
   ligar(raiz){
@@ -5933,7 +5883,7 @@ const Estudo = {
     const e = Jogo.e, meta = Jogo.metaAtual(), hj = Leque.hoje(), falta = 7 - Leque.feitos().filter(Boolean).length;
     if(Jogo.estudouHoje()){
       if(!falta) return ['Leque completo!', 'Estudaste os 7 dias da semana.'];
-      if(e.xpHoje < meta.xp) return ['Boa, já abriste a de hoje!', `Faltam ${meta.xp - e.xpHoje} XP para a tua meta.`];
+      if(e.xpHoje < meta.xp) return ['Boa, já abriste a de hoje!', `Faltam ${meta.xp - e.xpHoje} pontos para a tua meta.`];
       return ['Dia feito!', hj < 6 ? `Volta amanhã para abrir a de ${Leque.NOMES[hj + 1]}.` : 'Amanhã começa um leque novo.'];
     }
     if(e.sequencia > 1) return [`${e.sequencia} dias seguidos`, 'Estuda hoje para não os perderes.'];
@@ -5945,6 +5895,129 @@ const Estudo = {
     return `<div class="hoje"><div class="hoje-l">${Leque.svg()}</div>
       <h2>${r[0]}</h2><p>${r[1]}</p>
       <button class="hoje-b" id="btnEstudar"><span><b>${p.t}</b><small>${p.tema}</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6.500 6.500 6.500-6.500 6.500"/></svg></button></div>`;
+  }
+};
+
+/* ══════════════════════════════════════════════════════════
+   LÍNGUAS DA NOSSA TERRA (BANTU)
+   Frases fixas, tiradas de gramáticas, manuais e guias publicados.
+   Nada aqui é inventado pela IA, e só há som quando houver voz de verdade.
+   Uma frase de cada vez, um botão grande, e depois o jogo.
+   ══════════════════════════════════════════════════════════ */
+const TERRA = {id:'xichangana', nome:'Xichangana', aulas:[
+  {id:'ola', t:'Cumprimentar', f:[
+    ['Avuxeni','Bom dia','a-vu-CHÉ-ni'],['Inhlikanhi','Boa tarde','in-hli-CÁ-nhi'],['Riperile','Boa noite','ri-pe-RI-le'],
+    ['Kunjhani?','Como estás?','cun-JÁ-ni'],['Ndzi kona','Estou bem','ndzi CÓ-na'],['Hoyo-hoyo','Bem-vindo','hó-io HÓ-io']]},
+  {id:'educado', t:'Ser educado', f:[
+    ['Khanimambo','Obrigado','ca-ni-MÁM-bo'],['Khanimambo ngopfu','Muito obrigado','ca-ni-mám-bo NGÓ-pfu'],['Ndza kombela','Por favor','ndza com-BÉ-la'],
+    ['Ndzi khomeleni','Desculpe','ndzi co-me-LÉ-ni'],['Ina','Sim','Í-na'],['A ndzi tivi','Não sei','a ndzi TÍ-vi']]},
+  {id:'conhecer', t:'Conhecer alguém', f:[
+    ['I mani vito ra wena?','Como te chamas?','i MÁ-ni VÍ-to ra UÉ-na'],['U huma kwihi?','De onde és?','u HÚ-ma CUÍ-hi'],['Ndzi huma eMaputo','Sou de Maputo','ndzi HÚ-ma e-ma-PU-to'],
+    ['Na swi twisisa','Percebo','na sui tui-SÍ-sa'],['A ni swi twisisi','Não percebo','a ni sui tui-SÍ-si'],['Ndza ku rhandza','Amo-te','ndza cu RÁN-dza']]},
+  {id:'familia', t:'A família', f:[
+    ['Manana','Mãe','ma-NÁ-na'],['Tatana','Pai','ta-TÁ-na'],['Makwerhu','Irmão ou irmã','ma-CUÉ-ru'],['Kokwana','Avó ou avô','co-CUÁ-na'],
+    ["N'wana",'Criança','NUÁ-na'],['Wansati','Mulher','uan-SÁ-ti'],['Wanuna','Homem','ua-NÚ-na'],['Munhu','Pessoa','MÚ-nhu']]},
+  {id:'comida', t:'Comer e beber', f:[
+    ['Mati','Água','MÁ-ti'],['Xinkwa','Pão','CHÍN-cua'],['Nyama','Carne','NHÁ-ma'],['Vuswa','Xima','VÚ-sua'],
+    ['Miroho','Verduras','mi-RÓ-ho'],['Swakudya','Comida','sua-CÚ-dia'],['Ku dya','Comer','cu DIÁ'],['Ku nwa','Beber','cu NUÁ']]},
+  {id:'comprar', t:'No mercado', f:[
+    ['I malimuni?','Quanto custa?','i ma-li-MÚ-ni'],['U lava yini?','O que queres?','u LÁ-va Í-ni'],['Ndzi kombela mati','Queria água, por favor','ndzi com-BÉ-la MÁ-ti'],['Swi chipa swinene','É muito barato','sui CHÍ-pa sui-NÉ-ne'],
+    ['Mali','Dinheiro','MÁ-li'],['Ku xava','Comprar','cu CHÁ-va'],['Ku xavisa','Vender','cu cha-VÍ-sa'],['Ku hakela','Pagar','cu ha-QUÉ-la']]},
+  {id:'numeros', t:'Contar até 10', f:[
+    ["N'we",'Um','NUÉ'],['Mbirhi','Dois','MBÍ-ri'],['Nharhu','Três','NHÁ-ru'],['Mune','Quatro','MÚ-ne'],['Ntlhanu','Cinco','n-TLHÁ-nu'],
+    ['Ntsevu','Seis','n-TSÉ-vu'],['Nkombo','Sete','n-CÓM-bo'],['Nhungu','Oito','NHÚN-gu'],['Nkaye','Nove','n-CÁ-ie'],['Khume','Dez','CÚ-me']]},
+  {id:'adeus', t:'Ir embora', f:[
+    ['Famba kahle','Vai bem','FÁM-ba CÁ-hle'],['Sala kahle','Fica bem','SÁ-la CÁ-hle'],['Hambanini','Adeus','ham-ba-NÍ-ni'],
+    ['Hita vonana mundzuku','Até amanhã','hí-ta vo-NÁ-na mun-DZÚ-cu'],['U ya kwihi?','Onde vais?','u iá CUÍ-hi'],['Nghena','Entra','n-GUÉ-na']]}
+]};
+
+const Terra = {
+  muda:false, aula:null, i:0,
+  alvo(){ return document.getElementById('v-modulo'); },
+  feitas(){ try{ return JSON.parse(localStorage.getItem('linguai:terra') || '[]'); }catch(e){ return []; } },
+  marcar(id){ const f = this.feitas(); if(!f.includes(id)) f.push(id); try{ localStorage.setItem('linguai:terra', JSON.stringify(f)); }catch(e){} },
+  seguinte(){ const f = this.feitas(); return TERRA.aulas.find(a => !f.includes(a.id)); },
+  // Faixa de capulana, desenhada
+  faixa(){ return '<div class="ter-faixa" aria-hidden="true"></div>'; },
+
+  abrir(){
+    Rota.mostrarModulo(); this.muda = true; this.aula = null;
+    const f = this.feitas(), s = this.seguinte();
+    this.alvo().innerHTML = `
+      <button class="voltar" id="terSair">← ${t('voltar')}</button>
+      <div class="ter-cab">${this.faixa()}<h1>Línguas da nossa terra</h1><p>Línguas bantu · <b data-conteudo>${TERRA.nome}</b></p></div>
+      ${TERRA.aulas.map((a, n) => { const ok = f.includes(a.id), eu = a === s;
+        return `<button class="te ${ok ? 'feito' : eu ? 'seguinte' : ''}" style="--n:${n}" data-aula="${n}">
+          <i>${ok ? '<svg viewBox="0 0 24 24"><path d="m6 12.500 4 4 8-9"/></svg>' : n + 1}</i><span>${eu ? `<small>${n ? 'A seguir' : 'Começa aqui'}</small>` : ''}${a.t}</span></button>`; }).join('')}
+      <button class="ter-ajuda" id="terEnsina"><b>Falas Emakhuwa, Cisena ou outra?</b><span>Ensina-nos uma frase.</span></button>
+      <p class="ter-nota">Ainda sem voz. As frases vêm de livros e guias. Se vires um erro, avisa-nos.</p>`;
+    window.scrollTo(0, 0);
+    document.getElementById('terSair').onclick = () => Rota.ir('praticar');
+    document.getElementById('terEnsina').onclick = () => this.ensinar();
+    this.alvo().querySelectorAll('[data-aula]').forEach(b => b.onclick = () => { Som.toque(); this.ver(TERRA.aulas[Number(b.dataset.aula)], 0); });
+  },
+
+  // Uma frase de cada vez
+  ver(a, i){
+    if(Estado.vista !== 'modulo') Rota.mostrarModulo();
+    document.body.classList.remove('em-exercicio');
+    this.muda = true; this.aula = a; this.i = i;
+    const f = a.f[i], fim = i === a.f.length - 1;
+    this.alvo().innerHTML = `
+      <button class="voltar" id="terSair">← ${i ? 'Anterior' : t('voltar')}</button>
+      <div class="ter-pos"><b>${a.t}</b><span>${i + 1} de ${a.f.length}</span></div>
+      <div class="te-barra"><i style="width:${(i + 1) / a.f.length * 100}%"></i></div>
+      <div class="ter-carta" style="--c:${Leque.CORES[i % 4]}">${this.faixa()}
+        <div class="ter-f" data-conteudo>${escHTML(f[0])}</div>
+        <div class="ter-s">${escHTML(f[1])}</div>
+        <div class="ter-p"><span>Lê assim</span><b data-conteudo>${escHTML(f[2])}</b></div></div>
+      <button class="btn" id="terSeg">${fim ? 'Jogar' : 'Seguinte'}</button>
+      <button class="lg-link" id="terErro">Não se diz assim?</button>`;
+    window.scrollTo(0, 0);
+    document.getElementById('terSair').onclick = () => i ? this.ver(a, i - 1) : this.abrir();
+    document.getElementById('terSeg').onclick = () => { Som.toque(); fim ? this.jogar(a) : this.ver(a, i + 1); };
+    document.getElementById('terErro').onclick = () => this.corrigir(f);
+  },
+
+  jogar(a){
+    Exercicios.abrir({terra:a.id, tema:a.t, frases:a.f.map(f => ({alvo:f[0], origem:f[1], pronuncia:f[2]}))});
+  },
+
+  folha(html, enviar){
+    const d = document.createElement('div');
+    d.className = 'folha-fundo';
+    d.innerHTML = `<div class="folha ter-folha">${html}<div class="pg-erro" id="terMsg" style="display:none;"></div>
+      <button class="btn" id="terEnv">Enviar</button><button class="lg-link" id="terNao">Fechar</button></div>`;
+    document.body.appendChild(d);
+    d.querySelector('#terNao').onclick = () => d.remove();
+    d.onclick = e => { if(e.target === d) d.remove(); };
+    const b = d.querySelector('#terEnv'), m = d.querySelector('#terMsg'), diz = x => { m.textContent = x; m.style.display = 'block'; };
+    b.onclick = async () => {
+      const dados = enviar(d); if(!dados) return diz('Escreve primeiro a frase.');
+      b.disabled = true; b.textContent = 'A enviar…';
+      try{ await Rede.noutra('linguai-avisos', 'corrigir', dados); d.remove(); Toast.mostrar('Recebemos. Khanimambo!'); }
+      catch(e){ b.disabled = false; b.textContent = 'Enviar'; diz('Não enviou. Vê se tens internet e tenta outra vez.'); }
+    };
+  },
+  corrigir(f){
+    this.folha(`<h3>Como se diz?</h3><p>${escHTML(f[1])}</p>
+      <input class="campo" id="terTx" maxlength="200" autocomplete="off" aria-label="Como se diz">`, d => {
+      const v = d.querySelector('#terTx').value.trim();
+      return v.length > 1 && {lingua:TERRA.id, frase:f[0] + ' = ' + f[1], sugestao:v};
+    });
+  },
+  ensinar(){
+    let l = 'Emakhuwa';
+    this.folha(`<h3>Ensina-nos uma frase</h3>
+      <div class="cv-niveis">${['Emakhuwa', 'Cisena', 'Outra'].map((x, i) => `<button class="cv-nivel ${i ? '' : 'on'}" data-l="${x}" data-conteudo>${x}</button>`).join('')}</div>
+      <input class="campo" id="terPt" maxlength="100" autocomplete="off" placeholder="Em português">
+      <input class="campo" id="terTx" maxlength="200" autocomplete="off" placeholder="Na tua língua">`, d => {
+      const p = d.querySelector('#terPt').value.trim(), v = d.querySelector('#terTx').value.trim();
+      return p && v.length > 1 && {lingua:l, frase:p, sugestao:v};
+    });
+    document.querySelectorAll('.ter-folha [data-l]').forEach(b => b.onclick = () => {
+      l = b.dataset.l; document.querySelectorAll('.ter-folha [data-l]').forEach(x => x.classList.toggle('on', x === b));
+    });
   }
 };
 
@@ -5966,6 +6039,7 @@ const Baralho = {
       verbos:`<div class="cn cn-verb"><span>eu</span><em><b>falo</b><b>falei</b><b>falarei</b><b>falo</b></em></div>`,
       escrita:`<div class="cn cn-esc"><span>Eu <s>gosta</s> <b>gosto</b> de ler</span></div>`,
       vocab:`<div class="cn cn-voc"><i><svg viewBox="0 0 24 24"><path d="M4 11.500 12 5l8 6.500V20H4zM10 20v-5h4v5"/></svg></i><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.200"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.700 5.700l1.400 1.400M16.900 16.900l1.400 1.400M18.300 5.700l-1.400 1.400M7.100 16.900l-1.400 1.400"/></svg></i><i><svg viewBox="0 0 24 24"><path d="M12 8c-2-2.500-7-1.500-7 3.500 0 5 4 9 5.500 9 .8 0 1-.5 1.500-.5s.7.500 1.500.500c1.500 0 5.500-4 5.500-9 0-5-5-6-7-3.500zM12 8c0-2 1-4 3-4.500"/></svg></i></div>`,
+      terra:`<div class="cn cn-ter">${Terra.faixa()}<em><b>Avuxeni</b><b>Khanimambo</b><b>Hoyo-hoyo</b><b>Avuxeni</b></em></div>`,
       traduz:`<div class="cn cn-trad"><span>${ca}</span><em>${[1,2,3,4,5,6,7].map(i => `<i style="--n:${i}"></i>`).join('')}</em><b>${la}</b></div>`
     }[id] || '';
   },
@@ -6012,7 +6086,7 @@ const CONQUISTAS = [
   {id:'escritor',  c:'escritas', n:1, ic:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.500L16 4.500l3.500 3.500-11 11zM13.500 7l3.500 3.500"/></svg>', nome:'Primeiro texto',    d:'Escreveste e foste corrigido',         ver:e => e.escritas >= 1},
   {id:'semana',    c:'sequencia', n:7, ic:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s5.500 4.500 5.500 10a5.500 5.500 0 0 1-11 0c0-2.200 1-3.800 2-5 .4 1.600 1.200 2.400 2 2.600C10.500 8 11 5 12 3z"/></svg>', nome:'Uma semana',        d:'7 dias seguidos a praticar',           ver:e => e.sequencia >= 7},
   {id:'mes',       c:'sequencia', n:30, ic:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2.500 5 13.500h6l-1 8 8-11h-6z"/></svg>', nome:'Um mês',            d:'30 dias seguidos — impressionante',    ver:e => e.sequencia >= 30},
-  {id:'mil',       c:'xp', n:1000, ic:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.500 4h11L21.500 9.500 12 20.500 2.500 9.500zM2.500 9.500h19M9 9.500l3 11 3-11"/></svg>', nome:'Mil XP',            d:'Somaste 1000 pontos',                  ver:e => e.xp >= 1000},
+  {id:'mil',       c:'xp', n:1000, ic:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.500 4h11L21.500 9.500 12 20.500 2.500 9.500zM2.500 9.500h19M9 9.500l3 11 3-11"/></svg>', nome:'Mil pontos',            d:'Somaste 1000 pontos',                  ver:e => e.xp >= 1000},
   {id:'perfeito',  c:'perfeitos', n:1, ic:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v6a5 5 0 0 1-10 0zM7 6H3.500c0 3.500 1.500 5 3.800 5M17 6h3.500c0 3.500-1.500 5-3.800 5M12 15v4M8 20.500h8"/></svg>', nome:'Sem falhar uma',    d:'100% num conjunto de exercícios',      ver:e => e.perfeitos >= 1}
 ];
 
@@ -6088,9 +6162,9 @@ const Jogo = {
     // Missões do dia e leque da semana dão prémio uma só vez
     if(!this.e.fez || this.e.fez.dia !== h) this.e.fez = {dia:h};
     this.e.fez[tipo] = 1;
-    if(!this.e.fez.premio && Missoes.lista().every(m => Missoes.feita(m))){ this.e.fez.premio = 1; extra += Missoes.PREMIO; aviso = `Missões feitas! +${Missoes.PREMIO} XP`; }
+    if(!this.e.fez.premio && Missoes.lista().every(m => Missoes.feita(m))){ this.e.fez.premio = 1; extra += Missoes.PREMIO; aviso = `Missões feitas! +${Missoes.PREMIO} pontos`; }
     const sem = Leque.semana()[0];
-    if(this.e.semanaPremio !== sem && Leque.feitos().every(Boolean)){ this.e.semanaPremio = sem; extra += Missoes.SEMANA; aviso = `Leque completo! +${Missoes.SEMANA} XP`; }
+    if(this.e.semanaPremio !== sem && Leque.feitos().every(Boolean)){ this.e.semanaPremio = sem; extra += Missoes.SEMANA; aviso = `Leque completo! +${Missoes.SEMANA} pontos`; }
 
     this.e.xp += xp + extra;
     this.e.xpHoje += xp + extra;
@@ -6113,6 +6187,8 @@ const Jogo = {
   },
 
   mostrarConquista(c){
+    // Já começou outra coisa: não se tapa o ecrã a meio
+    if(document.body.classList.contains('em-exercicio')) return Toast.mostrar('Nova conquista: ' + c.nome);
     const f = document.createElement('div');
     f.className = 'folha-fundo';
     f.innerHTML = `
@@ -6126,25 +6202,6 @@ const Jogo = {
     document.body.appendChild(f);
     f.querySelector('#conqOk').onclick = () => f.remove();
     f.onclick = ev => { if(ev.target === f) f.remove(); };
-  },
-
-  // Cartão para o ecrã Início
-  cartao(){
-    const meta = this.metaAtual();
-    const pct = Math.min(100, Math.round(this.e.xpHoje / meta.xp * 100));
-    const feito = this.e.xpHoje >= meta.xp;
-
-    return `
-      <div class="jogo-linha">
-        <button class="vira" onclick="this.classList.toggle('virada')"><span class="fr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3s5.500 4.500 5.500 10a5.500 5.500 0 0 1-11 0c0-2.200 1-3.800 2-5 .4 1.600 1.200 2.400 2 2.600C10.500 8 11 5 12 3z"/></svg><span><b>${this.e.sequencia}</b><small>${this.e.sequencia === 1 ? 'dia' : 'dias'} seguidos</small></span></span>
-          <span class="ve"><b>${this.e.sequencia ? 'Não pares!' : 'Começa hoje'}</b>${this.e.sequencia ? 'Pratica amanhã e chegas aos ' + (this.e.sequencia + 1) + ' dias.' : 'Faz uma lição e acende a chama.'}</span></button>
-        <button class="vira" onclick="this.classList.toggle('virada')"><span class="fr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M13 2.500 5 13.500h6l-1 8 8-11h-6z"/></svg><span><b>${this.e.xp}</b><small>XP no total</small></span></span>
-          <span class="ve"><b>${feito ? 'Meta feita!' : 'Faltam ' + (meta.xp - this.e.xpHoje) + ' XP'}</b>${feito ? 'Hoje já ganhaste ' + this.e.xpHoje + ' XP.' : 'para a meta de hoje.'}</span></button>
-        <button class="vira" onclick="this.classList.toggle('virada')"><span class="fr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="9" r="5.500"/><path d="m8.500 13.500-1.500 7.500 5-2.700 5 2.700-1.500-7.500"/></svg><span><b>${this.e.conquistas.length}</b><small>conquistas</small></span></span>
-          <span class="ve"><b>${this.e.conquistas.length} de ${CONQUISTAS.length}</b>Vê todas no teu perfil.</span></button>
-      </div>
-
-`;
   },
 
   // Ecrã de conquistas, para o Perfil
@@ -6177,7 +6234,7 @@ const Jogo = {
           ${METAS.map(m => `
             <button class="escolha" data-meta="${m.id}" style="${m.id === this.e.meta ? 'border-color:var(--teal);background:rgba(11,115,80,.06);' : ''}">
               <span><span style="display:block;">${m.nome}</span>
-              <span style="display:block;font-size:12px;color:var(--texto-suave);font-weight:400;margin-top:2px;">${m.xp} XP · ${m.d}</span></span>
+              <span style="display:block;font-size:12px;color:var(--texto-suave);font-weight:400;margin-top:2px;">${m.xp} pontos · ${m.d}</span></span>
             </button>`).join('')}
         </div>
       </div>`;
@@ -6767,6 +6824,7 @@ const Conversa = {
   abrir(){
     Rota.mostrarModulo();
     try{ this.modo = localStorage.getItem('linguai:convModo') || 'vivo'; }catch(e){}
+    this.nivel = Estudo.nivel() || 'Iniciante'; this.todos = false;
     this.ver();
   },
 
@@ -6776,8 +6834,8 @@ const Conversa = {
     return `
       <button class="voltar" id="cvSair">← ${t('voltar')}</button>
       <div class="cv-abas">
-        <button class="cv-aba ${this.modo === 'vivo' ? 'on' : ''}" data-modo="vivo">💬 Ao vivo</button>
-        <button class="cv-aba ${this.modo === 'modelos' ? 'on' : ''}" data-modo="modelos">📖 Exemplos</button>
+        <button class="cv-aba ${this.modo === 'vivo' ? 'on' : ''}" data-modo="vivo">Falar</button>
+        <button class="cv-aba ${this.modo === 'modelos' ? 'on' : ''}" data-modo="modelos">Ver exemplos</button>
       </div>`;
   },
 
@@ -6802,24 +6860,18 @@ const Conversa = {
   verTemas(){
     document.getElementById('v-modulo').innerHTML = this.cabeca() + `
       <h1 style="font-size:22px;margin-bottom:6px;">Sobre o que queres falar?</h1>
-      <p style="color:var(--texto-suave);font-size:13.5px;margin-bottom:16px;">
-        Tu falas, a professora responde por voz.</p>
-
-      <div class="cv-niveis">
-        ${['Iniciante','Intermédio','Avançado'].map(n =>
-          `<button class="cv-nivel ${this.nivel===n?'on':''}" data-nv="${n}">${n}</button>`).join('')}
-      </div>
 
       <div class="escolhas" style="margin-top:16px;">
-        ${TEMAS_CONVERSA.map((x,i) => `
+        ${TEMAS_CONVERSA.map((x,i) => ({x,i})).sort((a,b) => (b.x.n === this.nivel) - (a.x.n === this.nivel)).slice(0, this.todos ? 99 : 6).map(({x,i}) => `
           <button class="escolha" data-tema="${i}">
             <span><span style="display:block;">${x.t}</span>
             <span style="display:block;font-size:12px;color:var(--texto-suave);font-weight:400;margin-top:2px;">${x.d}</span></span>
-            <span class="n">${x.n}</span>
           </button>`).join('')}
-      </div>`;
+      </div>${this.todos ? '' : '<button class="btn btn-calmo" id="cvMais" style="margin-top:12px;">Ver mais</button>'}`;
 
     this.ligarCabeca();
+    const mais = document.getElementById('cvMais');
+    if(mais) mais.onclick = () => { this.todos = true; this.verTemas(); };
     document.querySelectorAll('#v-modulo [data-nv]').forEach(b => {
       b.onclick = () => { this.nivel = b.dataset.nv; this.ver(); };
     });
@@ -6835,7 +6887,7 @@ const Conversa = {
   // ── Sala de conversa ──────────────────────────────────
   verSala(){
     document.getElementById('v-modulo').innerHTML = `
-      <button class="voltar" id="cvSair">← Escolher outro tema</button>
+      <button class="voltar" id="cvSair">← ${t('voltar')}</button>
       <div class="cv-topo">
         <div>
           <div class="cv-tema">${this.tema}</div>
@@ -7047,7 +7099,7 @@ const Conversa = {
           <div class="ex-anel-n">${pontuacao}</div>
         </div>` : '<div style="height:16px;"></div>'}
 
-        <div class="ex-xp">+${xp} XP</div>
+        <div class="ex-xp">+${xp} pontos</div>
       </div>
 
       ${fortes ? `<div class="cartao" style="border-color:rgba(11,115,80,.4);background:rgba(11,115,80,.05);">
@@ -7312,7 +7364,7 @@ const Vocabulario = {
           </svg>
           <div class="ex-anel-n">${pct}%</div>
         </div>
-        <div class="ex-xp">+${xp} XP</div>
+        <div class="ex-xp">+${xp} pontos</div>
       </div>
       ${this.falhadas.length ? `
         <div class="seccao-titulo">Palavras a rever</div>
@@ -7380,7 +7432,7 @@ const Escrita = {
     const dest = acharIdioma(Estado.destino, IDIOMAS[1]);
 
     document.getElementById('v-modulo').innerHTML = `
-      <button class="voltar" id="esNivel">← ${t('qual_nivel')}</button>
+      <div class="topo-dois"><button class="voltar" data-ir-praticar onclick="Rota.ir('praticar')">← ${t('voltar')}</button><button class="voltar" id="esNivel">${this.nivel || t('iniciante')} ▾</button></div>
       <h1 style="font-size:22px;margin-bottom:6px;">Escreve em ${dest.n}</h1>
       <p style="color:var(--texto-suave);font-size:13.5px;margin-bottom:18px;">${this.nivel} · a professora corrige e explica.</p>
 
@@ -7392,7 +7444,7 @@ const Escrita = {
 
       <textarea id="esTexto" class="es-area" placeholder="Escreve aqui…"></textarea>
       <div class="es-conta"><span id="esN">0</span> palavras</div>
-      <button class="btn" id="esAvaliar">Avaliar a minha escrita</button>`;
+      <button class="btn" id="esAvaliar">Corrigir</button>`;
 
     document.getElementById('esNivel').onclick = () => {
       try{ localStorage.removeItem('linguai:nivel'); }catch(e){}
@@ -7436,7 +7488,7 @@ const Escrita = {
       this.verResultado(Number(r.pontuacao)||0, r.versao_corrigida||'', erros||[], r.feedback||'');
     }catch(e){
       botao.disabled = false;
-      botao.textContent = 'Avaliar a minha escrita';
+      botao.textContent = 'Corrigir';
       alert(tp('Não consegui avaliar. Tenta outra vez.'));
     }
   },
@@ -7457,7 +7509,7 @@ const Escrita = {
           </svg>
           <div class="ex-anel-n">${pontuacao}</div>
         </div>
-        <div class="ex-xp">+${xp} XP</div>
+        <div class="ex-xp">+${xp} pontos</div>
       </div>
 
       ${corrigida ? `<div class="cartao">
@@ -7550,9 +7602,9 @@ const Verbos = {
     const lote = this.lista.slice(ini, ini + this.POR_PAG);
 
     document.getElementById('v-modulo').innerHTML = `
-      <button class="voltar" id="vbNivel">← ${t('qual_nivel')}</button>
-      <h1 style="font-size:22px;margin-bottom:6px;">Conjugação</h1>
-      <p style="color:var(--texto-suave);font-size:13.5px;margin-bottom:18px;">${this.nivel} · ${this.lista.length} verbos</p>
+      <div class="topo-dois"><button class="voltar" data-ir-praticar onclick="Rota.ir('praticar')">← ${t('voltar')}</button><button class="voltar" id="vbNivel">${this.nivel || t('iniciante')} ▾</button></div>
+      <h1 style="font-size:22px;margin-bottom:6px;">Verbos</h1>
+      <p style="color:var(--texto-suave);font-size:13.5px;margin-bottom:18px;">${this.nivel} · ${this.lista.length} ${this.lista.length === 1 ? 'verbo' : 'verbos'}</p>
 
       ${lote.map((v,i) => this.cartaoVerbo(v, ini+i)).join('')}
 
@@ -7562,7 +7614,7 @@ const Verbos = {
         <button class="btn btn-calmo" style="width:auto;padding:11px 16px;font-size:13px;" data-vp="1" ${this.pagina>=total-1?'disabled':''}>→</button>
       </div>` : ''}
 
-      <button class="btn" id="vbMais" style="margin-top:8px;">Gerar mais verbos</button>`;
+      <button class="btn" id="vbMais" style="margin-top:8px;">Mais verbos</button>`;
 
     document.getElementById('vbNivel').onclick = () => {
       try{ localStorage.removeItem('linguai:nivel'); }catch(e){}
@@ -7658,10 +7710,10 @@ const Tradutor = {
         <span class="tr-lado">${this.para().b} ${this.para().n}</span>
       </div>
 
-      <textarea id="trTexto" class="es-area" style="min-height:110px;" placeholder="Escreve ou grava…"></textarea>
+      <textarea id="trTexto" class="es-area" style="min-height:110px;" placeholder="Escreve aqui…"></textarea>
 
       <div style="display:flex;gap:10px;margin-top:12px;">
-        <button class="btn btn-calmo" id="trGravar" style="flex:0 0 auto;width:58px;padding:14px 0;">🎤</button>
+        <button class="btn btn-calmo" id="trGravar" aria-label="Falar" style="flex:0 0 auto;width:58px;padding:14px 0;display:flex;align-items:center;justify-content:center;"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.300" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.500a3 3 0 0 0-3 3V11a3 3 0 0 0 6 0V6.500a3 3 0 0 0-3-3zM5.500 11a6.500 6.500 0 0 0 13 0M12 17.500V21"/></svg></button>
         <button class="btn" id="trTraduzir" style="flex:1;">Traduzir</button>
       </div>
       <div class="gr-dica" id="trDica" style="text-align:center;"></div>
@@ -8274,7 +8326,7 @@ const Gravacao = {
           <div class="ex-anel-n">${pontuacao}</div>
         </div>
 
-        <div class="ex-xp" style="margin-bottom:20px;">+${xp} XP</div>
+        <div class="ex-xp" style="margin-bottom:20px;">+${xp} pontos</div>
       </div>
 
       ${transcricao ? `<div class="gr-ouvido">
@@ -8373,8 +8425,8 @@ const Nucleo = {
   // Textos fixos dos ecrãs, pintados de cada vez que a língua muda
   pintarTextos(){
     const pares = [
-      ['txPraticarT','praticar_hoje'], ['txPraticarD','praticar_sub'],
-      ['txAsstT','tira_duvidas'],      ['txAsstD','assistente_sub'],
+      ['txPraticarT','praticar_hoje'],
+      ['txAsstT','tira_duvidas'],
       ['txPlanosT','planos'],
       ['txPwaT','instalar_t'],         ['txPwaD','instalar_d'],
       ['pwaSim','instalar']
@@ -8518,7 +8570,7 @@ const Instalar = {
   dentro(){ try{ return matchMedia('(display-mode:standalone)').matches || navigator.standalone === true; }catch(e){ return false; } },
   cartao(){
     if(this.dentro() || !convitePWA) return '';
-    return `<button class="inst" id="instBtn"><img src="icone-192.png" alt=""><span><b>Instalar a Linguai</b><span>Fica no teu ecrã como uma app, sem precisar do navegador.</span></span></button>`;
+    return `<button class="inst" id="instBtn"><img src="icone-192.png" alt=""><span><b>Instalar a Linguai</b><span>Abre mais depressa, como o WhatsApp.</span></span></button>`;
   },
   ligar(){ const b = document.getElementById('instBtn'); if(b) b.onclick = () => this.pedir(); },
   mostrar(){ const c = document.getElementById('instCartao'); if(c){ c.innerHTML = this.cartao(); this.ligar(); } },
