@@ -8,7 +8,7 @@
 <title>Lingu.AI · Administração</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<!-- LINGUAI-ADMIN-VERSAO-2 -->
+<!-- LINGUAI-ADMIN-VERSAO-3 -->
 <style>
 :root{
   --navy:#002693; --azul:#0167EE; --verde:#13A815; --lima:#7CF43C; --vermelho:#CC092F; --amarelo:#FFCB00;
@@ -218,6 +218,8 @@ const relativo = v => {
   return data(v, false);
 };
 const MOEDA = {MZN:'MT', AOA:'Kz'};
+// Contas de telemóvel têm um email interno <número>@tel.linguai.top: mostra-se o número
+const conta = e => { const m = String(e || '').match(/^(\d{9,15})@tel\.linguai\.top$/); return m ? '📱 +' + m[1] : (e || ''); };
 const dinheiro = (v, m) => (v == null || v === '') ? '—' :
   Number(v).toLocaleString('pt-PT', {maximumFractionDigits: 2, useGrouping: 'always'}) + ' ' + (MOEDA[m] || m || '');
 const PLANO = {semanal:'Semanal', quinzenal:'Quinzenal', mensal:'Mensal'};
@@ -402,7 +404,7 @@ async function listarU(){
         <thead><tr><th>Conta</th><th>Acesso</th><th>Idioma</th><th>Actividade</th><th>Última visita</th><th>Criada</th></tr></thead>
         <tbody>${r.lista.map(u => `
           <tr class="click" data-id="${esc(u.id)}">
-            <td><div class="nome">${esc(u.nome || '(sem nome)')} ${u.admin ? '<span class="etq info">admin</span>' : ''}</div><div class="sub">${esc(u.email)}</div></td>
+            <td><div class="nome">${esc(u.nome || '(sem nome)')} ${u.admin ? '<span class="etq info">admin</span>' : ''}</div><div class="sub">${esc(conta(u.email))}</div></td>
             <td data-r="Acesso">${estadoConta(u)}</td>
             <td data-r="Idioma">${esc(u.lingua_destino_nome || '—')}${u.nivel ? ` <span class="sub">· ${esc(u.nivel)}</span>` : ''}</td>
             <td data-r="Actividade" class="num">${u.licoes || 0} lições · ${u.conversas || 0} conv.</td>
@@ -450,7 +452,7 @@ async function abrirUtilizador(id){
   catch(e){ camada.querySelector('.painel-corpo').innerHTML = `<div class="erro">${esc(msgErro(e))}</div>`; return; }
   const u = r.perfil;
   camada.querySelector('.painel-cab').innerHTML = `
-    <div style="min-width:0"><div class="nome">${esc(u.nome || '(sem nome)')}</div><div class="sub">${esc(u.email)}</div>
+    <div style="min-width:0"><div class="nome">${esc(u.nome || '(sem nome)')}</div><div class="sub">${esc(conta(u.email))}</div>
       <div style="margin-top:8px">${estadoConta(u)}</div></div>
     <button class="fechar" id="pX2" aria-label="Fechar">✕</button>`;
   $('#pX2').onclick = fechar;
@@ -575,7 +577,7 @@ async function pagamentos(){
     alvo.innerHTML = r.lista.length ? `<div class="tabela"><table>
       <thead><tr><th>Conta</th><th>Plano</th><th>Valor</th><th>Meio</th><th>Estado</th><th>Criado</th><th>Confirmado</th></tr></thead>
       <tbody>${r.lista.map(p => `<tr ${p.utilizador ? `class="click" data-id="${esc(p.utilizador)}"` : ''}>
-        <td><div class="nome">${esc(p.conta?.nome || '—')}</div><div class="sub">${esc(p.conta?.email || p.email_pagador || '')}</div></td>
+        <td><div class="nome">${esc(p.conta?.nome || '—')}</div><div class="sub">${esc(conta(p.conta?.email || p.email_pagador || ''))}</div></td>
         <td data-r="Plano">${esc(PLANO[p.plano] || p.plano)}</td>
         <td data-r="Valor" class="num"><b>${esc(dinheiro(p.valor, p.moeda))}</b></td>
         <td data-r="Meio">${esc(origemTxt(p))}</td>
@@ -618,7 +620,7 @@ async function angola(){
         <td data-r="Plano">${esc(PLANO[a.plano] || a.plano || '?')}</td>
         <td data-r="Valor" class="num"><b>${esc(dinheiro(a.valor, a.moeda || 'AOA'))}</b></td>
         <td data-r="Situação">${etqSituacao(a.situacao)}${a.estado ? `<div class="sub">${esc(a.estado)}</div>` : ''}</td>
-        <td data-r="Conta">${a.conta ? `<div class="nome">${esc(a.conta.email)}</div><div class="sub">${esc(comoTxt[a.como] || '')}${a.activado_por && a.activado_por !== 'webhook' ? ' · ' + esc(a.activado_por) : ''}</div>` : '—'}</td>
+        <td data-r="Conta">${a.conta ? `<div class="nome">${esc(conta(a.conta.email))}</div><div class="sub">${esc(comoTxt[a.como] || '')}${a.activado_por && a.activado_por !== 'webhook' ? ' · ' + esc(a.activado_por) : ''}</div>` : '—'}</td>
         <td><div class="accoes">
           ${['por_associar','por_rever','nao_pago','ignorado'].includes(a.situacao) ? `<button class="btn verde peq" data-assoc="${a.id}">Associar</button>` : ''}
           ${['por_associar','por_rever'].includes(a.situacao) ? `<button class="btn sec peq" data-ign="${a.id}">Ignorar</button>` : ''}
@@ -688,7 +690,7 @@ async function historico(){
     if(fonteH === 'registo'){
       alvo.innerHTML = r.lista.length ? `<div class="tabela"><table><thead><tr><th>Quando</th><th>Administrador</th><th>Acção</th><th>Conta</th><th>Motivo</th></tr></thead>
         <tbody>${r.lista.map(x => `<tr ${x.alvo ? `class="click" data-id="${esc(x.alvo)}"` : ''}><td class="num">${esc(data(x.em))}</td><td data-r="Admin">${esc(x.admin_email)}</td>
-          <td data-r="Acção"><b>${esc(accaoTxt(x))}</b></td><td data-r="Conta">${esc(x.alvo_email || '—')}</td><td data-r="Motivo">${esc(x.detalhe?.motivo || '—')}</td></tr>`).join('')}</tbody></table></div>
+          <td data-r="Acção"><b>${esc(accaoTxt(x))}</b></td><td data-r="Conta">${esc(conta(x.alvo_email) || '—')}</td><td data-r="Motivo">${esc(x.detalhe?.motivo || '—')}</td></tr>`).join('')}</tbody></table></div>
         ${paginas(r, paginaH, n => { paginaH = n; historico(); })}` : '<div class="tabela"><div class="vazio">Ainda não houve acções.</div></div>';
     }else{
       alvo.innerHTML = r.lista.length ? `<div class="tabela"><table><thead><tr><th>Recebido</th><th>Estado</th><th>Código</th><th>Resultado</th><th></th></tr></thead>
