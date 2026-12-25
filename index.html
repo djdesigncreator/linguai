@@ -1,4 +1,4 @@
-<!-- LINGUAI-VERSAO-62 · baralho também no início e instalar a app · live -->
+<!-- LINGUAI-VERSAO-63 · emails de conta pela linguai-conta · live -->
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -1316,7 +1316,7 @@ body.em-exercicio .xe{padding-bottom:190px;}
    │  Resend) estão nos segredos das Edge Functions.        │
    └────────────────────────────────────────────────────────┘ */
 // Aparece no fundo do ecrã de entrada, para se saber que versão está aberta
-const VERSAO_APP = '62';
+const VERSAO_APP = '63';
 
 const CFG = {
   google:true,         // entrada com Google (função linguai-google)
@@ -1841,7 +1841,11 @@ const Rede = {
   // Eventos que não precisam de sessão
   PUBLICOS:['criar_conta','entrar','confirmar_codigo','reenviar_codigo','recuperar_senha','nova_senha','renovar','entrar_google'],
 
+  // Estes três mandam emails: vivem na sua própria função
+  EMAILS:{criar_conta:'linguai-conta', reenviar_codigo:'linguai-conta', recuperar_senha:'linguai-conta'},
+
   async pedir(evento, dados, funcao){
+    funcao = funcao || this.EMAILS[evento];
     const cabecalhos = {'Content-Type':'application/json', 'apikey':CFG.chave};
     const t = this.token();
     if(t && this.PUBLICOS.indexOf(evento) < 0) cabecalhos['Authorization'] = 'Bearer ' + t;
@@ -6677,7 +6681,7 @@ const Login = {
         this.folha(`
           <div class="lg-topo" style="padding-top:60px;">
             <div class="lg-nome" style="font-size:20px;">Verifica o teu email</div>
-            <p class="lg-lema">Se houver conta com <b>${email}</b>, enviámos um link para criares uma nova palavra-passe.</p>
+            <p class="lg-lema">Se houver conta com <b>${email}</b>, enviámos um link para criares uma nova palavra-passe. Se não o vires, procura também no <b>spam</b>.</p>
           </div>
           <button class="btn btn-calmo" id="lgVoltar" style="margin-top:22px;">Voltar</button>`, {cor:'#B9DC3A', fala:'Já está!'});
         document.getElementById('lgVoltar').onclick = () => { this.modo = 'entrar'; this.ver(); };
