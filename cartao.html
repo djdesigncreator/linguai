@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pagamento com cartão · Linguai</title><meta name="robots" content="noindex"><meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="preconnect" href="https://millenniumbim.gateway.mastercard.com">
+<script src="https://millenniumbim.gateway.mastercard.com/static/checkout/checkout.min.js" async onload="window.PRONTO=1;window.andar&&andar()" onerror="window.FALHOU=1;window.andar&&andar()"></script>
+<style>
+html,body{margin:0;background:#fff;font-family:Inter,system-ui,-apple-system,Roboto,sans-serif;color:#0A0A4A;}
+#payment-embed{min-height:420px;}
+#espera{position:fixed;inset:0;background:#fff;padding:18px;transition:opacity .25s;display:flex;flex-direction:column;gap:14px;}
+#espera.fora{opacity:0;pointer-events:none;}
+.b{border-radius:12px;background:linear-gradient(100deg,#EEF2F6 40%,#F8FAFC 50%,#EEF2F6 60%) 0 0/220% 100%;animation:b 1.1s linear infinite;height:52px;}
+.c{height:22px;width:42%;}.d{display:flex;gap:14px;}.d .b{flex:1;}.g{height:58px;background:#0A0A4A;opacity:.16;animation:none;}
+@keyframes b{from{background-position:120% 0}to{background-position:-100% 0}}
+@media (prefers-reduced-motion:reduce){.b{animation:none}}
+#erro{display:none;text-align:center;padding:60px 20px;font-size:16px;line-height:1.5;}#erro button{font:700 16px inherit;border:0;border-radius:16px;background:#0A0A4A;color:#fff;padding:15px 26px;margin-top:16px;}
+</style></head><body>
+<div id="payment-embed"></div>
+<div id="espera" role="status" aria-label="A abrir o cartão"><div class="b c"></div><div class="b"></div><div class="d"><div class="b"></div><div class="b"></div></div><div class="b"></div><div class="b g"></div></div>
+<div id="erro">O formulário do cartão não abriu.<br><button onclick="location.reload()">Tentar outra vez</button></div>
+<script>
+// Só mostra o formulário do banco (Millennium BIM / Mastercard). Os dados do cartão ficam no banco:
+// esta página nunca os vê. A sessão vem no endereço (?s=) ou da app, por mensagem.
+(function(){
+  var casa = location.origin, sessao = '', posto = false, ei = document.getElementById('espera');
+  function valida(s){ return /^SESSION[0-9A-Z]{10,60}$/.test(s || '') ? s : ''; }
+  function diz(t){ if(parent !== window) parent.postMessage({linguaiCartao:t}, casa); }
+  function erro(){ ei.className = 'fora'; document.getElementById('erro').style.display = 'block'; diz('falhou'); }
+  window.andar = function(){
+    if(window.FALHOU) return erro();
+    if(!window.PRONTO || !sessao || posto) return;
+    if(typeof Checkout === 'undefined') return erro();
+    posto = true;
+    var alvo = document.getElementById('payment-embed'), visto = false;
+    var mostra = function(){ if(visto) return; visto = true; ei.className = 'fora'; diz('aberto'); };
+    new MutationObserver(function(){ var f = alvo.querySelector('iframe'); if(f && !f.linguai){ f.linguai = 1; f.addEventListener('load', function(){ setTimeout(mostra, 350); }); } }).observe(alvo, {childList:true, subtree:true});
+    setTimeout(mostra, 9000);
+    try{ Checkout.configure({session:{id:sessao}}); Checkout.showEmbeddedPage('#payment-embed'); }catch(e){ erro(); }
+  };
+  addEventListener('message', function(e){
+    if(e.origin !== casa || e.source !== parent || !e.data || !e.data.linguaiSessao) return;
+    if(!sessao) sessao = valida(e.data.linguaiSessao); andar();
+  });
+  sessao = valida(new URLSearchParams(location.search).get('s'));
+  if(!sessao && parent === window) erro();
+  diz('pronto'); andar();
+})();
+</script></body></html>

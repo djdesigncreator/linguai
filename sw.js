@@ -30,7 +30,7 @@ self.addEventListener('fetch', ev => {
   // Só ficheiros da própria app. O servidor (Supabase), os pagamentos
   // e as notificações passam sempre directos, sem tocar na cache.
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.includes('/push/')) return;
+  if (url.pathname.includes('/push/') || url.pathname.endsWith('/cartao.html')) return;
 
   // As imagens do vocabulário nunca mudam: guardam-se e reaproveitam-se
   if (url.pathname.includes('/vocabulario/')) {

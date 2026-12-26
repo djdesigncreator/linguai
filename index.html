@@ -1,4 +1,4 @@
-<!-- LINGUAI-VERSAO-78 · entrada com Facebook (aparece quando estiver ligada no Supabase) · live -->
+<!-- LINGUAI-VERSAO-79 · cartão rápido, sem passar pela página do Bubble · live -->
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -1527,6 +1527,10 @@ input,textarea,[contenteditable],.asst-bolha,#trSaida,.tv-seg,.cv-fala-t,.es-cor
 .pop:focus{outline:none;}
 .hi-a.a-falar,.hi-l.d .hi-a.a-falar{background:#B8F12B!important;color:#0A0A4A!important;}
 .ggl.fbk{background:#1877F2!important;border-color:#1877F2;color:#fff;}.ggl[hidden]{display:none;}
+.pg-cartao{width:100%;border:0;height:470px;max-height:none;display:block;opacity:1;background:#fff;border-radius:18px;}
+.pg-anda{display:flex;align-items:center;justify-content:center;gap:9px;}.pg-anda::before{content:'';width:15px;height:15px;border-radius:50%;border:2.5px solid #C9D2E3;border-top-color:#0A0A4A;animation:pgRoda .7s linear infinite;flex:0 0 auto;}
+@keyframes pgRoda{to{transform:rotate(1turn)}}
+.pg-fora[hidden]{display:none;}
 </style>
 </head>
 <body>
@@ -1622,7 +1626,7 @@ try{ if(localStorage.getItem('linguai:token') && !sessionStorage.getItem('lingua
    │  Resend) estão nos segredos das Edge Functions.        │
    └────────────────────────────────────────────────────────┘ */
 // Aparece no fundo do ecrã de entrada, para se saber que versão está aberta
-const VERSAO_APP = '78';
+const VERSAO_APP = '79';
 
 const CFG = {
   google:true,         // entrada com Google (função linguai-google)
@@ -3241,6 +3245,13 @@ const Pagamento = {
 
     this.ligarTopo();
     this.ligarPais();
+    if(!direto && !document.getElementById('preBanco')){
+      const ult = ultimo;
+      const l = document.createElement('link'); l.id = 'preBanco'; l.rel = ult === 'cartao' ? 'prefetch' : 'preconnect';
+      l.href = 'https://millenniumbim.gateway.mastercard.com' + (ult === 'cartao' ? '/static/checkout/checkout.min.js' : ''); if(ult === 'cartao') l.as = 'script';
+      document.head.appendChild(l);
+    }
+    Rede.noutra(CFG.cartao, 'saude').catch(() => {});
     this.fundo.querySelectorAll('[data-metodo]').forEach(b => {
       b.onclick = () => {
         const m = METODOS.find(x => x.id === b.dataset.metodo);
@@ -3471,32 +3482,52 @@ const Pagamento = {
   },
 
   /* ── Cartão: igual ao que já estava ── */
+  /* O formulário do banco abre na nossa página (cartao.html), que é leve. Enquanto ele
+     carrega, o servidor cria a sessão: as duas coisas ao mesmo tempo, não uma a seguir à outra */
   async cartao(){
-    this.folha(this.topo('Cartão', this.plano.preco, true) +
-      '<div class="carregar" style="padding:52px 0;">A abrir o pagamento seguro<span class="pontos"><i></i><i></i><i></i></span></div>');
-    this.ligarTopo(() => this.pedirDados());
+    this.pararVigia();
+    const vez = this.vezCartao = (this.vezCartao || 0) + 1, eu = () => vez === this.vezCartao && document.getElementById('pgFrame');
+    this.recortado = false;
+    this.folha(this.topo('Visa / Mastercard', this.plano.preco, true) +
+      `<div class="pg-caixa" id="pgCaixa"><iframe id="pgFrame" class="pg-cartao" src="cartao.html" title="Pagamento com cartão" allow="payment"></iframe></div>
+       <div class="pg-nota" id="pgNota"></div><a class="pg-fora" id="pgFora" target="_blank" rel="noopener" hidden>Abrir noutro separador</a>`);
+    const quadro = document.getElementById('pgFrame'), nota = (t, anda) => { const n = document.getElementById('pgNota'); if(n){ n.textContent = t; n.classList.toggle('pg-anda', !!anda); } };
+    let sessao = '', abriu = false, cargas = 0;
+    const dar = () => { if(sessao && eu()) try{ quadro.contentWindow.postMessage({linguaiSessao:sessao}, location.origin); }catch(e){} };
+    const ouvir = e => {
+      if(!eu()) return removeEventListener('message', ouvir);
+      if(e.source !== quadro.contentWindow || e.origin !== location.origin || !e.data) return;
+      if(e.data.linguaiCartao === 'pronto') dar();
+      if(e.data.linguaiCartao === 'aberto') abriu = true;
+    };
+    addEventListener('message', ouvir);
+    // Depois de pagar, o banco leva o quadro para outra página: é sinal de que está a confirmar
+    quadro.onload = () => {
+      if(!cargas++ || !eu()) return;
+      let fora = false; try{ fora = !quadro.contentWindow.location.href; }catch(e){ fora = true; }
+      if(fora) nota('A confirmar…', true);
+    };
+    this.ligarTopo(() => { this.vezCartao++; this.pararVigia(); this.pedirDados(); });
 
     try{
-      // O servidor regista o pagamento como pendente, chama /bankpayment e
-      // guarda o identificador ANTES de devolver o checkout
+      // O servidor regista o pagamento como pendente e guarda o identificador ANTES de o devolver
       const r = await Rede.noutra(CFG.cartao, 'pagar_cartao', {
         plano:this.plano.id,
         nome_cliente:(Estado.utilizador && Estado.utilizador.nome) || ''
       });
       if(r.cod !== 200 || !r.url) throw new Error(r.detalhe || 'não recebi o endereço de pagamento');
-
+      if(!eu()) return;
       this.codigo = r.codigo || '';
       try{ localStorage.setItem('linguai:checkout', JSON.stringify({codigo:this.codigo, plano:this.plano.id, em:Date.now(), via:'cartao'})); }catch(e){}
-      this.mostrarQuadro(r.url, 'Cartão Visa / Mastercard',
-        'Preenche os dados do cartão acima para concluir.<br><b>Vais pagar ' + this.plano.preco +
-        '.</b> Cartões estrangeiros são convertidos pelo teu banco.', true);
-      // Documentação: checkout num quadro de 400×450 dentro do popup
-      const caixa = document.getElementById('pgCaixa'), quadro = document.getElementById('pgFrame');
-      if(caixa){ caixa.style.width = '400px'; caixa.style.maxWidth = '100%'; caixa.style.margin = '0 auto'; }
-      if(quadro){ quadro.style.width = '100%'; quadro.style.height = '450px'; quadro.style.maxHeight = 'none'; quadro.style.display = 'block'; }
-
+      sessao = (String(r.url).match(/[?&]session_id=(SESSION[0-9A-Z]+)/) || [])[1] || '';
+      const fora = document.getElementById('pgFora');
+      if(sessao){ dar(); fora.href = 'cartao.html?s=' + sessao; }
+      else{ quadro.src = r.url; fora.href = r.url; }        // resposta diferente do costume: abre-se o que vier
+      setTimeout(() => { if(eu() && !abriu && fora.isConnected) fora.hidden = false; }, 12000);
+      this.vigiar();
     }catch(e){
-      this.folha(this.topo('Cartão', this.plano.preco, true) +
+      if(!eu()) return;
+      this.folha(this.topo('Visa / Mastercard', this.plano.preco, true) +
         '<div class="pg-erro" style="display:block;">' + this.motivo(e) + '</div>' +
         '<button class="btn" id="pgOutra" style="margin-top:14px;">Tentar outra vez</button>');
       this.ligarTopo(() => this.pedirDados());
@@ -3505,7 +3536,6 @@ const Pagamento = {
     }
   },
 
-  /* ── O iframe da página de pagamento ── */
   mostrarQuadro(url, titulo, nota, alto, passo){
     const q = PAGAMENTO.quadro;
     const seguro = String(url).replace(/"/g, '&quot;');
