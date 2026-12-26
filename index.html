@@ -1,4 +1,4 @@
-<!-- LINGUAI-VERSAO-75 · primeira lição antes da conta, dia de folga, porquê e partilhar · live -->
+<!-- LINGUAI-VERSAO-76 · o boneco vive: lambe os lábios, pisca, fala e olha; já não pisca ao mudar de página · live -->
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -69,7 +69,7 @@ button{font-family:inherit;font-size:inherit;color:inherit;border:0;background:n
 }
 .vista{display:none;animation:entra .26s cubic-bezier(.2,.7,.3,1);}
 .vista.on{display:block;}
-@keyframes entra{from{opacity:0;transform:translateY(7px);}to{opacity:1;transform:none;}}
+@keyframes entra{from{transform:translateY(7px);}to{transform:none;}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}
 
 /* ── Barra superior ───────────────────────────────────── */
@@ -815,8 +815,8 @@ body.teclado .nav{display:none;}
 /* Transições com direcção: avançar entra pela direita, voltar pela esquerda */
 body.nav-frente .vista.on,.vista.g-frente{animation:gDireita .3s cubic-bezier(.2,.8,.2,1);}
 body.nav-tras .vista.on,.vista.g-tras{animation:gEsquerda .3s cubic-bezier(.2,.8,.2,1);}
-@keyframes gDireita{from{opacity:.35;transform:translateX(34px);}to{opacity:1;transform:none;}}
-@keyframes gEsquerda{from{opacity:.35;transform:translateX(-34px);}to{opacity:1;transform:none;}}
+@keyframes gDireita{from{transform:translateX(34px);}to{opacity:1;transform:none;}}
+@keyframes gEsquerda{from{transform:translateX(-34px);}to{opacity:1;transform:none;}}
 
 /* Folhas: sobem de baixo, têm pega e arrastam-se para fechar */
 .folha-fundo{animation:gFundo .22s ease-out;}
@@ -1469,6 +1469,7 @@ input,textarea,[contenteditable],.asst-bolha,#trSaida,.tv-seg,.cv-fala-t,.es-cor
 .xf-part{display:flex;align-items:center;justify-content:center;gap:9px;}
 .xf-part svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;}
 #v-login .ggl + .ou{margin:16px 0 14px;}
+.b3 canvas.masc{background-image:none!important;}
 </style>
 </head>
 <body>
@@ -1564,7 +1565,7 @@ try{ if(localStorage.getItem('linguai:token') && !sessionStorage.getItem('lingua
    │  Resend) estão nos segredos das Edge Functions.        │
    └────────────────────────────────────────────────────────┘ */
 // Aparece no fundo do ecrã de entrada, para se saber que versão está aberta
-const VERSAO_APP = '75';
+const VERSAO_APP = '76';
 
 const CFG = {
   google:true,         // entrada com Google (função linguai-google)
@@ -2258,7 +2259,7 @@ const Ecras = {
         <p>${dest.n} · ${(() => {
           const r = Rota.restante();
           return r ? 'faltam ' + r + (u.plano ? '' : ' de teste') : 'escolhe um plano';
-        })()}</p></div>${Mascote.svg(Jogo.estudouHoje() ? 'feliz' : 'fala', 'data-volta="1"')}</div>
+        })()}</p></div>${Mascote.svg('', Jogo.estudouHoje() ? 'data-alegre="1"' : '')}</div>
       ${Estudo.heroi()}
       <div id="guiaLugar"></div>
       <button class="in-meta" id="barraMeta"><div><b>${pct}%</b><span>${metaFeita ? '✓ ' + t('meta_feita') : t('meta_hoje')}<br>${Jogo.e.xpHoje} de ${meta.xp} pontos</span></div>
@@ -2283,7 +2284,6 @@ const Ecras = {
     Missoes.ligar(alvo);
     const boneco = alvo.querySelector('.in-topo .masc');
     boneco.onclick = () => { Mascote.gesto(boneco, 'salta', 640); const o = OLA[dest.c]; if(o) Mascote.dizer(o[0], o[2]); };
-    setTimeout(() => boneco.classList.remove('fala'), 1500);
 
     const bm = alvo.querySelector('#barraMeta');
     if(bm) bm.onclick = () => Jogo.escolherMeta();
@@ -4583,7 +4583,8 @@ const LOGO = {"corpo": "M9.6 148.5C7.6 147.8 6.4 146.2 6.3 144.0C6.2 142.7 6.3 1
 const Boneco = {
   PASTA:'boneco/', L:228, A:225,
   //      colunas, quadros, por segundo
-  F:{calmo:[6, 24, 10], giro:[6, 24, 27], fala:[4, 16, 18], nao:[5, 10, 17], tapa:[5, 5, 22], feliz:[4, 16, 15], aflito:[4, 16, 9], triste:[4, 16, 8]},
+  F:{calmo:[6, 24, 10], giro:[6, 24, 27], fala:[4, 16, 18], nao:[5, 10, 17], tapa:[5, 5, 22], feliz:[4, 16, 15], aflito:[4, 16, 9], triste:[4, 16, 8],
+     lambe:[6, 24, 14], pisca:[4, 16, 14], olha:[6, 24, 11], pestana:[4, 4, 17]},
   im:{}, e:new WeakMap(), pega:null,
 
   carregar(){
@@ -4591,8 +4592,10 @@ const Boneco = {
     const um = n => new Promise(ok => { const i = new Image(); i.onload = () => (i.decode ? i.decode().catch(() => {}) : Promise.resolve()).then(() => { this.im[n] = i; ok(); }); i.onerror = ok; i.src = this.PASTA + n + '.webp'; });
     // Primeiro a app, depois as animações (até lá vê-se o boneco parado)
     const abre = document.documentElement.classList.contains('com-splash');
-    setTimeout(() => (abre ? Promise.all([um('giro'), um('ondas')]) : um('ondas')).then(() => um('calmo')).then(() => Promise.all([abre ? 0 : um('giro'), um('fala')])).then(() => Promise.all([um('nao'), um('tapa'), um('feliz'), um('aflito'), um('triste')])), abre || document.body.classList.contains('em-login') ? 0 : 350);
+    setTimeout(() => Promise.all([um('giro'), um('ondas')]).then(() => { document.documentElement.classList.add('b3'); return Promise.all([um('pestana'), um('fala')]); }).then(() => Promise.all([um('nao'), um('tapa'), um('feliz'), um('aflito'), um('triste')])).then(() => Promise.all([um('lambe'), um('pisca'), um('olha'), um('calmo')])), abre || document.body.classList.contains('em-login') ? 0 : 350);
     this.vivos = document.getElementsByClassName('m3');
+    // Página nova: o boneco é pintado antes de o ecrã se ver, na pose em que estava. Assim nunca pisca
+    new MutationObserver(() => { for(const c of this.vivos) if(!this.e.has(c)) this.quadro(c, performance.now()); }).observe(document.body, {childList:true, subtree:true});
     const passo = () => {
       if(document.hidden || !this.vivos.length) return setTimeout(passo, 250);
       const t = performance.now();
@@ -4602,47 +4605,77 @@ const Boneco = {
     passo();
   },
 
+  /* ── A vida dele ──
+     Parado fica mesmo parado. De vez em quando faz UMA coisa: pestaneja, lambe os
+     lábios, pisca de alegria, fala, olha para os lados ou dá uma volta. A vida é uma só
+     para a app toda: ao mudar de página, continua o que estava a fazer. */
+  vida:{uma:null, prox:0, saco:[], som:1},
+  SACOS:{normal:['pestana', 'lambe', 'pestana', 'olha', 'fala', 'pisca', 'pestana', 'giro'], alegre:['pisca', 'lambe', 'fala', 'pestana', 'pisca', 'giro', 'lambe']},
+  viver(t, alegre){
+    const v = this.vida;
+    if(v.uma){
+      const [, n, fps] = this.F[v.uma.n], i = Math.floor((t - v.uma.t) / 1000 * fps);
+      if(i >= 0 && i < n * v.uma.x) return [v.uma.n, i % n];
+      v.uma = null; v.prox = t + (alegre ? 900 + Math.random() * 1500 : 1700 + Math.random() * 2300);
+    }
+    if(!v.prox) v.prox = t + 1400;
+    if(t >= v.prox){
+      if(v.tipo !== alegre || !v.saco.length){ v.tipo = alegre; v.saco = Exercicios.baralhar(this.SACOS[alegre ? 'alegre' : 'normal']); if(v.saco[0] === v.ult) v.saco.reverse(); }
+      const n = v.saco.shift();
+      if(this.im[n]){ v.ult = n; v.uma = {n, t, x:n === 'fala' ? 2 : 1}; return [n, 0]; }
+    }
+    return ['giro', 0];
+  },
+
   // Que animação e que quadro mostrar agora
   escolher(c, s, t){
-    const k = c.classList, q = (n, desde) => Math.floor((t - desde) / 1000 * this.F[n][2]);
-    if(s.mao !== undefined) return ['giro', s.mao];
+    const k = c.classList, v = this.vida, q = (n, desde) => Math.floor((t - desde) / 1000 * this.F[n][2]);
+    const quieto = () => { v.uma = null; v.prox = Math.max(v.prox, t + 1500); };
+    if(s.mao !== undefined){ quieto(); return ['giro', s.mao]; }
     if(k.contains('salta') && !s.salta){ s.uma = {n:'giro', t}; } s.salta = k.contains('salta');
     if(k.contains('nao') && !s.nao){ s.uma = {n:'nao', t}; } s.nao = k.contains('nao');
     if(k.contains('tapa') !== !!s.tapa){ s.tapa = k.contains('tapa'); s.tt = t; }
-    if(s.tapa) return ['tapa', Math.min(4, q('tapa', s.tt))];
+    if(s.tapa){ quieto(); return ['tapa', Math.min(4, q('tapa', s.tt))]; }
     if(s.tt && q('tapa', s.tt) < 5) return ['tapa', 4 - q('tapa', s.tt)];
-    if(s.uma){ const i = q(s.uma.n, s.uma.t); if(i < this.F[s.uma.n][1]) return [s.uma.n, i]; s.uma = null; s.ini = t; }
-    for(const h of ['feliz', 'aflito', 'triste']) if(k.contains(h)){ if(s.humor !== h){ s.humor = h; s.th = t; } return [h, q(h, s.th) % 16]; }
-    s.humor = '';
-    if(k.contains('fala')) return ['fala', q('fala', s.ini) % 16];
+    if(s.uma){ quieto(); const i = q(s.uma.n, s.uma.t); if(i < this.F[s.uma.n][1]) return [s.uma.n, i]; s.uma = null; s.ini = t; }
+    for(const h of ['aflito', 'triste']) if(k.contains(h)){ quieto(); if(s.humor !== h){ s.humor = h; s.th = t; } return [h, q(h, s.th) % 16]; }
+    if(k.contains('feliz')){
+      // Ri-se uma vez e sai a piscar o olho; depois fica contente, mas sossegado
+      if(s.humor !== 'feliz'){ s.humor = 'feliz'; s.th = t; }
+      const i = q('feliz', s.th);
+      if(i < 16){ v.uma = null; return ['feliz', i]; }
+      if(!s.saiu){ s.saiu = true; if(this.im.pisca){ v.uma = {n:'pisca', t:t - 9 / 14 * 1000, x:1}; } }
+      return this.viver(t, true);
+    }
+    s.humor = ''; s.saiu = false;
+    if(k.contains('fala')){ quieto(); return ['fala', q('fala', s.ini) % 16]; }
     // Segue o que se escreve com o olhar
     const ox = parseFloat(c.style.getPropertyValue('--ox')) || 0;
-    if(ox){ const i = Math.round(Math.asin(Math.max(-1, Math.min(1, ox / 12))) * 24 / Math.PI / 2); return ['calmo', i < 0 ? Math.max(19, 24 + i) : i]; }
-    // No início, de vez em quando, dá uma volta sozinho
-    if(c.dataset.volta && !document.getElementById('splash') && t - s.ini > 9000 && !s.parado){ s.uma = {n:'giro', t}; return ['giro', 0]; }
-    return ['calmo', q('calmo', s.ini) % 24];
+    if(ox){ quieto(); const i = Math.round(Math.asin(Math.max(-1, Math.min(1, ox / 12))) * 24 / Math.PI / 2); return ['calmo', i < 0 ? Math.max(19, 24 + i) : i]; }
+    return this.viver(t, !!c.dataset.alegre);
   },
 
   quadro(c, t){
     let s = this.e.get(c);
-    if(!s){ s = {ini:t}; this.e.set(c, s); }
+    if(!s) s = {ini:t, som:this.vida.som};
     if(!c.offsetParent && !c.closest('.palco,#splash')) return;
-    const calmo = Mascote.calmo(), [n, i] = calmo ? ['calmo', 0] : this.escolher(c, s, t), im = this.im[n] || this.im.calmo;
+    this.e.set(c, s);
+    const calmo = Mascote.calmo(), [n, i] = calmo ? ['giro', 0] : this.escolher(c, s, t), im = this.im[n] || this.im.giro;
     if(!im) return;
     const ii = this.im[n] ? i : 0, g = c.getContext('2d'), L = this.L, A = this.A, col = this.F[n][0], z = c.width / 264;
     if(!s.pintou){ s.pintou = true; c.style.backgroundImage = 'none'; }
     if(calmo && s.uma1) return; s.uma1 = calmo;
     g.clearRect(0, 0, c.width, c.height);
-    if(c.dataset.grande && this.im.grande && n === 'calmo') g.drawImage(this.im.grande, 0, 0, c.width, c.height);
+    if(c.dataset.grande && this.im.grande && n === 'giro' && !ii) g.drawImage(this.im.grande, 0, 0, c.width, c.height);
     else g.drawImage(im, ii % (this.im[n] ? col : 6) * L, Math.floor(ii / (this.im[n] ? col : 6)) * A, L, A, 0, 0, L * z, A * z);
     // As ondas da voz: acendem uma a uma; calam-se quando se vira ou fecha a boca
-    const fora = s.tapa || n === 'aflito' || n === 'triste' || (n === 'giro' && ii > 1 && ii < 22) || c.dataset.grande;
-    s.som = Math.max(0, Math.min(1, (s.som === undefined ? 1 : s.som) + (fora ? -.25 : .12)));
+    const fora = s.tapa || ['aflito', 'triste', 'lambe', 'olha'].includes(n) || (n === 'giro' && ii > 1 && ii < 22) || c.dataset.grande;
+    s.som = Math.max(0, Math.min(1, (s.som === undefined ? 1 : s.som) + (fora ? -.25 : .12))); this.vida.som = s.som;
     if(this.im.ondas && s.som){
       if(!s.cor || t - s.cor[1] > 900) s.cor = [Number(getComputedStyle(c).getPropertyValue('--onda3')) || 0, t];
-      const T = n === 'fala' ? 620 : 2300, f = (t % T) / T;
+      const mexe = n === 'fala' || n === 'feliz', f = (t % 620) / 620;      // as ondas só andam quando ele fala
       for(let k = 0; k < 3; k++){
-        const d = calmo ? 1 : Math.max(0, Math.min(1, 1.6 * Math.sin(Math.PI * Math.max(0, Math.min(1, f * 1.45 - k * .16)))));
+        const d = calmo || !mexe ? .8 : Math.max(0, Math.min(1, 1.6 * Math.sin(Math.PI * Math.max(0, Math.min(1, f * 1.45 - k * .16)))));
         g.globalAlpha = s.som * (.22 + .78 * d);
         g.drawImage(this.im.ondas, k * 264, s.cor[0] * 225, 264, 225, 0, 0, c.width, c.height);
       }
