@@ -222,8 +222,8 @@ const MOEDA = {MZN:'MT', AOA:'Kz'};
 const conta = e => { const m = String(e || '').match(/^(\d{9,15})@tel\.linguai\.top$/); return m ? '📱 +' + m[1] : (e || ''); };
 const dinheiro = (v, m) => (v == null || v === '') ? '—' :
   Number(v).toLocaleString('pt-PT', {maximumFractionDigits: 2, useGrouping: 'always'}) + ' ' + (MOEDA[m] || m || '');
-const PLANO = {semanal:'Semanal', quinzenal:'Quinzenal', mensal:'Mensal'};
-const DIAS = {semanal:7, quinzenal:15, mensal:30};
+const PLANO = {diario:'1 dia', semanal:'Semanal', quinzenal:'Quinzenal', mensal:'Mensal'};
+const DIAS = {diario:1, semanal:7, quinzenal:15, mensal:30};
 const ERROS = {
   credenciais:'Email ou palavra-passe errados.', sem_permissao:'Esta conta não é administradora.',
   sem_sessao:'A sessão terminou. Entra outra vez.', utilizador_nao_existe:'Não existe nenhuma conta com esse email.',
@@ -348,7 +348,7 @@ async function resumo(){
             <div style="text-align:right"><b>${esc(dinheiro(x.mes || 0, x.moeda))}</b><div class="sub">este mês</div></div></div>`).join('')
           : '<div class="vazio" style="padding:16px">Ainda não há pagamentos confirmados.</div>'}
           <h3>Planos activos</h3>
-          <div class="accoes">${['semanal','quinzenal','mensal'].map(p => `<span class="etq info">${PLANO[p]}: ${pp[p] || 0}</span>`).join('')}</div>
+          <div class="accoes">${['diario','semanal','quinzenal','mensal'].map(p => `<span class="etq info">${PLANO[p]}: ${pp[p] || 0}</span>`).join('')}</div>
         </div>
       </div>`;
     $('#bAct').onclick = resumo;
@@ -521,7 +521,7 @@ async function abrirUtilizador(id){
 }
 
 function darAcesso(u, depois){
-  const opcoes = ['semanal','quinzenal','mensal'].map(p => `<option value="${p}">${PLANO[p]} (${DIAS[p]} dias)</option>`).join('');
+  const opcoes = ['diario','semanal','quinzenal','mensal'].map(p => `<option value="${p}">${PLANO[p]} (${DIAS[p]} ${DIAS[p] === 1 ? 'dia' : 'dias'})</option>`).join('');
   confirmar({
     titulo: 'Dar acesso manual',
     texto: `${u.email}${u.plano && new Date(u.expira) > new Date() ? ` · já tem acesso até ${data(u.expira, false)}: os dias somam-se ao que falta.` : ''}`,
@@ -799,7 +799,7 @@ async function cupoes(){
       confirmar({
         titulo: 'Criar cupão', texto: 'Escolhe o código e o que ele dá.',
         extra: `<label for="cCod">Código</label><input class="campo" id="cCod" value="${sugestao}" maxlength="30" style="text-transform:uppercase">
-          <div class="linha2"><div><label for="cPlano">Plano</label><select class="campo" id="cPlano">${['semanal','quinzenal','mensal'].map(p => `<option value="${p}">${PLANO[p]}</option>`).join('')}</select></div>
+          <div class="linha2"><div><label for="cPlano">Plano</label><select class="campo" id="cPlano">${['diario','semanal','quinzenal','mensal'].map(p => `<option value="${p}">${PLANO[p]}</option>`).join('')}</select></div>
           <div><label for="cDias">Dias</label><input class="campo" id="cDias" type="number" min="1" max="3660" value="7"></div></div>
           <div class="linha2"><div><label for="cUsos">Quantas pessoas podem usar</label><input class="campo" id="cUsos" type="number" min="1" value="50"></div>
           <div><label for="cAte">Válido até (opcional)</label><input class="campo" id="cAte" type="date"></div></div>

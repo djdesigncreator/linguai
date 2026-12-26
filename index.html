@@ -1,4 +1,4 @@
-<!-- LINGUAI-VERSAO-64 · línguas da nossa terra, avisos próprios e ecrãs mais simples · live -->
+<!-- LINGUAI-VERSAO-65 · preços novos (20, 99, 249) e 24 horas grátis · live -->
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -1353,7 +1353,7 @@ body.em-exercicio .xe{padding-bottom:190px;}
    │  Resend) estão nos segredos das Edge Functions.        │
    └────────────────────────────────────────────────────────┘ */
 // Aparece no fundo do ecrã de entrada, para se saber que versão está aberta
-const VERSAO_APP = '64';
+const VERSAO_APP = '65';
 
 const CFG = {
   google:true,         // entrada com Google (função linguai-google)
@@ -1518,7 +1518,7 @@ const RESERVA = {
   exemplos_sub:'Diálogos curtos para veres como soa antes de arriscares ao vivo.',
   escolher_tema:'Escolher outro tema',
   // Planos
-  plano_gratuito:'Estás no plano gratuito', minutos_acabaram:'Os teus 30 minutos terminaram',
+  plano_gratuito:'Estás no plano gratuito', minutos_acabaram:'O teu tempo grátis terminou',
   restam_te:'Restam-te', escolhe_plano:'Escolhe um plano abaixo para continuares a praticar.',
   assina_onde:'Assina de qualquer parte do mundo. Estuda onde estiveres, a qualquer hora.',
   assinar:'Assinar plano', plano_ativo:'Plano ativo', mais_escolhido:'Mais escolhido',
@@ -1818,7 +1818,7 @@ const Interface = {
     TEMAS_CONVERSA.forEach(x => { juntar(x.t); juntar(x.d); });
     TEMAS_ESCRITA.forEach(juntar);
     Object.values(CATEGORIAS).forEach(juntar);
-    PLANOS.forEach(p => { juntar(p.nome); juntar(p.periodo); p.itens.forEach(juntar); });
+    PLANOS.forEach(p => { juntar(p.nome); p.itens.forEach(juntar); });
     METODOS.forEach(m => juntar(m.sub));
     METAS.forEach(m => { juntar(m.nome); juntar(m.d); });
     CONQUISTAS.forEach(x => { juntar(x.nome); juntar(x.d); });
@@ -3048,15 +3048,15 @@ const Entrada = {
    MÓDULO: PLANOS + PAGAMENTO
    As credenciais da MozPayment ficam no servidor, nunca aqui.
    ══════════════════════════════════════════════════════════ */
-const MINUTOS_GRATIS = 30;
+const MINUTOS_GRATIS = 24 * 60;
 
 const PLANOS = [
-  {id:'semanal',  nome:'Plano Semanal',  periodo:'7 dias',    valor:99, preco:'99 meticais',
+  {id:'diario',   nome:'1 dia',   valor:20,  preco:'20 meticais',
    itens:['Lições sem limite','Fala com a professora','Corrigimos a tua voz e os teus textos']},
-  {id:'quinzenal',nome:'Plano Quinzenal',periodo:'15 dias',valor:299, preco:'299 meticais',
-   itens:['Tudo do Semanal, por 15 dias']},
-  {id:'mensal',   nome:'Plano Mensal',   periodo:'30 dias',       valor:699, preco:'699 meticais', destaque:true,
-   itens:['Tudo do Semanal, por 30 dias','Ajuda mais rápida']}
+  {id:'semanal',  nome:'7 dias',  valor:99,  preco:'99 meticais',
+   itens:['Tudo igual, por uma semana']},
+  {id:'mensal',   nome:'30 dias', valor:249, preco:'249 meticais', destaque:true,
+   itens:['Tudo igual, por um mês','Sai a 8 meticais por dia']}
 ];
 
 const METODOS = [
@@ -3108,14 +3108,14 @@ const Planos = {
         ? 'Pagas com Multicaixa Express ou Referência. Só voltas a pagar se quiseres.'
         : 'Pagas com M-Pesa, e-Mola ou cartão. Só voltas a pagar se quiseres.'}</p>
 
-      ${PLANOS.map(p => `
+      ${PLANOS.filter(p => !ao || Pagamento.precosAO[p.id]).map(p => `
         <div class="plano ${p.destaque ? 'plano-top' : ''}">
-          ${p.destaque ? '<div class="plano-fita">Mais escolhido</div>' : ''}
+          ${p.destaque && !ao ? '<div class="plano-fita">Poupas mais</div>' : ''}
           ${atual === p.id ? '<div class="plano-fita plano-fita-meu">O teu plano</div>' : ''}
           <div class="plano-nome">${p.nome}</div>
-          <div class="plano-preco"><span class="v">${ao ? Pagamento.kz(Pagamento.precosAO[p.id]) : p.preco}</span><span class="p">${p.periodo}</span></div>
+          <div class="plano-preco"><span class="v">${ao ? Pagamento.kz(Pagamento.precosAO[p.id]) : p.preco}</span></div>
           <ul class="plano-itens">
-            ${p.itens.map(i => `<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg><span>${i}</span></li>`).join('')}
+            ${(ao ? PLANOS[0].itens : p.itens).map(i => `<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg><span>${i}</span></li>`).join('')}
           </ul>
           <button class="btn ${p.destaque ? '' : 'btn-calmo'}" data-plano="${p.id}" ${atual === p.id ? 'disabled' : ''}>
             ${atual === p.id ? 'É o teu plano' : 'Escolher'}
@@ -3206,7 +3206,7 @@ const Pagamento = {
     if(this.pais() === 'AO') return this.angola();
     const nome = (Estado.utilizador && Estado.utilizador.nome) || '';
     this.folha(
-      this.topo(this.plano.nome, this.plano.preco + ' · ' + this.plano.periodo, false) +
+      this.topo(this.plano.nome, this.plano.preco, false) +
       this.seletorPais() +
       `<div class="pg-nota-pais">Para M-Pesa ou e-Mola precisas de um número moçambicano. Noutro país, paga com cartão.</div>
 
@@ -3275,6 +3275,7 @@ const Pagamento = {
     return 'MZ';
   },
   seletorPais(){
+    if(!this.precosAO[this.plano.id]) return '';   // este plano não existe em Angola
     const p = this.pais();
     const op = (id, bandeira, nome) => `<button type="button" class="pg-pais${p === id ? ' on' : ''}" data-pais="${id}" aria-pressed="${p === id}">${bandeira}<span>${nome}</span></button>`;
     return `<div class="pg-paises" role="group" aria-label="País">
@@ -3293,14 +3294,14 @@ const Pagamento = {
      A app regista a intenção no servidor (para o webhook saber de quem é o
      pagamento) e abre a página da Kikolo noutro separador. Esta janela fica
      à espera e fecha sozinha quando o plano activar. */
-  precosAO: {semanal:2150, quinzenal:5601, mensal:10773},
+  precosAO: {semanal:2150, mensal:10773},
   kz(v){ return Number(v || 0).toLocaleString('pt-PT', {useGrouping:'always', maximumFractionDigits:0}) + ' Kz'; },
 
   angola(){
     const email = (Estado.utilizador && Estado.utilizador.email) || '';
     const valor = this.precosAO[this.plano.id];
     this.folha(
-      this.topo(this.plano.nome, this.kz(valor) + ' · ' + this.plano.periodo, false) +
+      this.topo(this.plano.nome, this.kz(valor), false) +
       this.seletorPais() +
       `<div class="pg-ao">
          <div class="pg-ao-metodos"><span>Multicaixa Express</span><span>Pagamento por Referência</span></div>
@@ -3868,7 +3869,7 @@ const Convites = {
     let r;
     try{ r = await Rede.correr('meu_convite', {}); }catch(e){ alvo.innerHTML = ''; return; }
     if(!r || !r.codigo){ alvo.innerHTML = ''; return; }
-    const texto = `Estou a aprender idiomas com a Linguai, uma professora de IA que ouve e corrige. Experimenta 30 minutos grátis com o meu convite: ${r.link}`;
+    const texto = `Estou a aprender idiomas com a Linguai, uma professora de IA que ouve e corrige. Experimenta 24 horas grátis com o meu convite: ${r.link}`;
     alvo.innerHTML = `
       <div class="cartao cv-cartao">
         <div class="cv-t">Convida amigos, ganha ${r.dias} dias</div>
