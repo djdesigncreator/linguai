@@ -1,4 +1,4 @@
-<!-- LINGUAI-VERSAO-68 · percurso com 90 lições com voz, revisão, prova final · live -->
+<!-- LINGUAI-VERSAO-69 · gravar a voz: fala e a nota vem sozinha · live -->
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -1351,6 +1351,17 @@ body.em-exercicio .au-e{padding-bottom:12px;}
 .gr-ouvir svg{fill:var(--verde);}.gr-dica{font-size:16px;font-weight:600;color:var(--indigo);}.gr-ouvido-t{font-size:18px;font-weight:600;}
 .hist-n{font-size:17px;font-weight:700;color:var(--indigo);}.xf-g{margin-bottom:9px;}
 .es-sug{background:var(--lilas);}
+/* ══ v69 · gravar: tocar, falar, ver a nota ══ */
+.gr-espera{min-height:172px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;}
+.gr-espera .masc{width:104px;}.gr-espera b{font-size:17px;font-weight:600;}
+.gr-comp{display:flex;gap:9px;margin:0 0 9px;}
+.gr-comp button{flex:1;min-height:66px;border-radius:21px;background:#fff;color:var(--indigo);display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px;font-weight:700;line-height:1.2;text-align:left;transition:transform .15s;}
+.gr-comp button:active{transform:scale(.97);}
+.gr-comp svg{width:24px;height:24px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2.300;stroke-linecap:round;stroke-linejoin:round;}
+.gr-comp button:last-child{background:var(--ceu);}.gr-comp .a-falar{background:var(--indigo)!important;color:var(--verde);}
+.gr-bts .btn{margin-top:9px;}
+.gr-botao svg + svg{display:none;}.gr-botao.a-gravar svg{display:none;}.gr-botao.a-gravar svg + svg{display:block;}
+#v-modulo .gr-palco{padding-bottom:20px;}
 </style>
 </head>
 <body>
@@ -1440,7 +1451,7 @@ body.em-exercicio .au-e{padding-bottom:12px;}
    │  Resend) estão nos segredos das Edge Functions.        │
    └────────────────────────────────────────────────────────┘ */
 // Aparece no fundo do ecrã de entrada, para se saber que versão está aberta
-const VERSAO_APP = '68';
+const VERSAO_APP = '69';
 
 const CFG = {
   google:true,         // entrada com Google (função linguai-google)
@@ -1769,6 +1780,7 @@ Object.assign(RESERVA, {
 });
 // v64: textos novos ou encurtados
 Object.assign(RESERVA, {
+  v_1:'Fala agora. Toca para parar.', v_2:'Não te ouvi. Tenta outra vez.', v_3:'A ouvir a tua voz…', v_4:'Cancelar', v_5:'Não consegui avaliar. A tua gravação está guardada.', v_6:'A minha voz', v_7:'Voz certa', v_8:'A frase', v_9:'Toca para gravar',
   w_1:'O teu percurso', w_2:'Prova final', w_3:'Escolher outros temas', w_4:'Devagar', w_5:'Percebi', w_6:'Repara nisto', w_7:'Lembras-te?', w_8:'Revê o que já aprendeste', w_9:'Quanto já sabes?',
   w_10:'15 perguntas. Com 80% passas de nível.', w_11:'Passaste!', w_12:'Faltou pouco', w_13:'Precisas de 80%. Revê e tenta outra vez.', w_14:'Ver o meu certificado', w_15:'Rever agora', w_16:'Voltar ao início',
   w_17:'Fazer a prova final', w_18:'Passa de nível', w_19:'Ver o percurso', w_20:'Ouvir as frases outra vez', w_21:'Não consegui abrir a lição.', w_22:'Vê se tens internet e tenta outra vez.', w_23:'Boa conversa!',
@@ -2331,7 +2343,7 @@ const Seletor = {
 const Rota = {
   ir(vista){
     if(typeof Tradutor !== 'undefined' && Tradutor.vivo) Tradutor.pararVivo();
-    Estado.vista = vista; Terra.muda = false; Vozes.calar();
+    Estado.vista = vista; Terra.muda = false; Vozes.calar(); Gravacao.largar();
     document.body.classList.remove('em-exercicio');
     document.querySelectorAll('.vista').forEach(v => v.classList.remove('on'));
     const alvo = document.getElementById('v-' + vista);
@@ -2345,7 +2357,7 @@ const Rota = {
   },
 
   mostrarModulo(){
-    Estado.vista = 'modulo'; Terra.muda = false; Vozes.calar();
+    Estado.vista = 'modulo'; Terra.muda = false; Vozes.calar(); Gravacao.largar();
     document.body.classList.remove('em-exercicio');
     document.querySelectorAll('.vista').forEach(v => v.classList.remove('on'));
     document.getElementById('v-modulo').classList.add('on');
@@ -7892,8 +7904,9 @@ const Gravacao = {
     this.licao = licao;
     this.idx = (typeof idx === 'number') ? idx
              : (licao && licao.frases ? licao.frases.indexOf(frase) : -1);
+    this.vez++; this.parar(true);
     this.blob = null; this.segundos = 0;
-    Rota.mostrarModulo();
+    Rota.mostrarModulo(); document.body.classList.add('em-exercicio');     // ecrã inteiro: só a frase e o microfone
     this.verPronto();
   },
 
@@ -7923,7 +7936,7 @@ const Gravacao = {
           <svg viewBox="0 0 24 24" fill="#fff" width="26" height="26">
             <path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3z"/>
             <path d="M18 11a6 6 0 0 1-12 0H4a8 8 0 0 0 7 7.9V22h2v-3.1A8 8 0 0 0 20 11z"/>
-          </svg>
+          </svg><svg viewBox="0 0 24 24" fill="#B8F12B" width="30" height="30"><rect x="5" y="5" width="14" height="14" rx="4"/></svg>
         </button>
         <div class="gr-dica" id="grDica">Toca para gravar</div>
       </div>
@@ -7936,25 +7949,37 @@ const Gravacao = {
   },
 
   sair(){
-    this.parar(true);
+    this.vez++; this.parar(true);
     if(this.licao) Licoes.verLicao(); else Rota.ir('praticar');
   },
 
-  // ── Gravar ────────────────────────────────────────────
+  // Mudou de ecrã: desliga o microfone e esquece a avaliação a meio
+  largar(){ this.vez++; if(this.aGravar || this.fluxo) this.parar(true); if(this.minha){ this.minha.pause(); this.minha = null; } },
+
+  // ── Gravar: um toque começa, outro toque pára e a nota vem sozinha
+  vez:0,
   async alternar(){
     if(this.aGravar) this.parar();
     else await this.comecar();
   },
+  dizer(txt, erro){
+    const d = document.getElementById('grDica'); if(!d) return;
+    d.textContent = txt; d.classList.toggle('gr-dica-erro', !!erro);
+  },
 
   async comecar(){
-    const dica = document.getElementById('grDica');
-    try{
-      this.fluxo = await navigator.mediaDevices.getUserMedia({audio:true});
-    }catch(e){
-      dica.textContent = 'Não consegui aceder ao microfone.';
-      dica.classList.add('gr-dica-erro');
-      return;
-    }
+    if(this.aPedir) return;
+    this.aPedir = true;
+    const vez = ++this.vez;
+    Vozes.calar(); if(window.speechSynthesis) speechSynthesis.cancel();   // a voz da app não entra na gravação
+    document.getElementById('grRever').innerHTML = '';
+    let fluxo;
+    try{ fluxo = await navigator.mediaDevices.getUserMedia({audio:true}); }
+    catch(e){ this.aPedir = false; return this.dizer('Não consegui aceder ao microfone.', true); }
+    this.aPedir = false;
+    // Saiu do ecrã enquanto o telemóvel pedia autorização
+    if(vez !== this.vez || !document.getElementById('grBotao')) return fluxo.getTracks().forEach(x => x.stop());
+    this.fluxo = fluxo;
 
     this.pedacos = [];
     this.gravador = new MediaRecorder(this.fluxo);
@@ -7962,25 +7987,28 @@ const Gravacao = {
     this.gravador.onstop = () => this.aoParar();
     this.gravador.start();
 
-    this.aGravar = true;
-    this.segundos = 0;
+    this.aGravar = true; this.segundos = 0;
+    this.inicio = Date.now(); this.pico = 0; this.ultimaVoz = 0; this.mediu = false;
     document.getElementById('grBotao').classList.add('a-gravar');
-    dica.classList.remove('gr-dica-erro');
-    dica.textContent = 'A gravar… 0s';
+    document.getElementById('grBotao').setAttribute('aria-label', 'Parar');
+    this.dizer('Fala agora. Toca para parar.');
 
     this.relogio = setInterval(() => {
+      if(!document.getElementById('grBotao')) return this.parar(true);     // mudou de ecrã a meio
       this.segundos++;
-      dica.textContent = `A gravar… ${this.segundos}s`;
-      if(this.segundos >= 30) this.parar();
+      if(this.segundos >= 30) return this.parar();
+      // Já falou e ficou calada: não precisa de se lembrar de parar
+      if(this.ultimaVoz && Date.now() - this.ultimaVoz > 3500) this.parar();
     }, 1000);
 
-    this.desenharOnda();
+    try{ this.desenharOnda(); }catch(e){}
   },
 
   parar(silencioso){
     if(this.relogio){ clearInterval(this.relogio); this.relogio = null; }
     if(this.animacao){ cancelAnimationFrame(this.animacao); this.animacao = null; }
     if(this.contexto){ this.contexto.close().catch(()=>{}); this.contexto = null; }
+    this.durou = Date.now() - (this.inicio || 0);
 
     if(this.gravador && this.gravador.state !== 'inactive'){
       if(silencioso) this.gravador.onstop = null;
@@ -7990,14 +8018,19 @@ const Gravacao = {
     this.aGravar = false;
 
     const b = document.getElementById('grBotao');
-    if(b) b.classList.remove('a-gravar');
+    if(b){ b.classList.remove('a-gravar'); b.setAttribute('aria-label', 'Gravar'); }
   },
 
   aoParar(){
-    this.blob = new Blob(this.pedacos, {type:'audio/webm'});
-    const dica = document.getElementById('grDica');
-    if(dica) dica.textContent = 'Ouve antes de enviares';
-    this.verRever();
+    this.blob = new Blob(this.pedacos, {type:(this.gravador && this.gravador.mimeType) || 'audio/webm'});
+    if(!document.getElementById('grBotao')) return;
+    const tela = document.getElementById('grOnda'); if(tela) tela.width = tela.width;
+    // Só se recusa com certeza: curta demais, ou o microfone esteve a ouvir e não veio som
+    if(this.durou < 500 || !this.blob.size || (this.mediu && this.pico < .006)){
+      Gestos.vibrar([30, 50, 30]);
+      return this.dizer('Não te ouvi. Tenta outra vez.', true);
+    }
+    this.enviar();
   },
 
   // ── Onda enquanto grava ───────────────────────────────
@@ -8014,16 +8047,25 @@ const Gravacao = {
     this.analisador.fftSize = 256;
     fonte.connect(this.analisador);
 
-    const dados = new Uint8Array(this.analisador.frequencyBinCount);
+    if(this.contexto.state === 'suspended') this.contexto.resume().catch(() => {});
+    const dados = new Uint8Array(this.analisador.frequencyBinCount), onda = new Uint8Array(this.analisador.fftSize);
     const barras = 34;
     const larg = L / barras * 0.55;
     const vao  = L / barras;
 
     const pinta = () => {
       this.animacao = requestAnimationFrame(pinta);
+      // Mede a força da voz, para saber se falou e quando se calou
+      if(this.contexto.state === 'running'){
+        this.analisador.getByteTimeDomainData(onda);
+        let q = 0; for(const v of onda) q += (v - 128) * (v - 128);
+        const f = Math.sqrt(q / onda.length) / 128;
+        this.mediu = true; this.pico = Math.max(this.pico, f);
+        if(f > Math.max(.02, this.pico * .15)) this.ultimaVoz = Date.now();
+      }
       this.analisador.getByteFrequencyData(dados);
       ctx.clearRect(0, 0, L, A);
-      ctx.fillStyle = '#B8F12B';
+      ctx.fillStyle = '#0A0A4A';
       for(let i = 0; i < barras; i++){
         const v = dados[Math.floor(i * dados.length / barras)] / 255;
         const h = Math.max(A * 0.06, v * A * 0.85);
@@ -8037,37 +8079,14 @@ const Gravacao = {
     pinta();
   },
 
-  // ── Rever antes de enviar ─────────────────────────────
-  verRever(){
-    const url = URL.createObjectURL(this.blob);
-    document.getElementById('grRever').innerHTML = `
-      <div class="gr-rever">
-        <audio id="grAudio" src="${url}" preload="metadata"></audio>
-        <button class="btn btn-calmo" id="grTocar">▶︎ Ouvir a minha voz</button>
-        <button class="btn" id="grEnviar" style="margin-top:10px;">Enviar para avaliação</button>
-        <button class="gr-refazer" id="grRefazer">Gravar de novo</button>
-      </div>`;
-
-    const a = document.getElementById('grAudio');
-    const bt = document.getElementById('grTocar');
-    bt.onclick = () => {
-      if(a.paused){ a.play(); bt.textContent = '❚❚ A ouvir…'; }
-      else{ a.pause(); bt.textContent = '▶︎ Ouvir a minha voz'; }
-    };
-    a.onended = () => { bt.textContent = '▶︎ Ouvir a minha voz'; };
-
-    document.getElementById('grRefazer').onclick = () => {
-      this.blob = null;
-      document.getElementById('grRever').innerHTML = '';
-      document.getElementById('grDica').textContent = 'Toca para gravar';
-    };
-    document.getElementById('grEnviar').onclick = e => this.enviar(e.currentTarget);
-  },
-
-  // ── Enviar e avaliar ──────────────────────────────────
-  async enviar(botao){
-    botao.disabled = true;
-    Espera.abrir('v-modulo', ['A ouvir a tua voz…', 'A comparar com a frase…', 'A preparar a tua nota…']);
+  // ── Avaliar: a frase continua à vista e pode cancelar-se
+  async enviar(){
+    const vez = ++this.vez, palco = document.querySelector('.gr-palco'), rever = document.getElementById('grRever');
+    if(!palco) return;
+    palco.hidden = true;
+    rever.innerHTML = `<div class="gr-espera" role="status">${Mascote.svg('fala')}<b>A ouvir a tua voz…</b><button class="lg-link" id="grCancelar">Cancelar</button></div>`;
+    const voltar = () => { palco.hidden = false; rever.innerHTML = ''; };
+    document.getElementById('grCancelar').onclick = () => { this.vez++; voltar(); this.dizer('Toca para gravar'); };
 
     try{
       const base64 = await new Promise((ok, falha) => {
@@ -8076,22 +8095,30 @@ const Gravacao = {
         l.onerror = () => falha(new Error('não consegui ler o áudio'));
         l.readAsDataURL(this.blob);
       });
-
       const r = await Rede.correr('avaliar_gravacao', {
         audio_base64:base64,
         frase:this.alvoTxt(),
         origem: acharIdioma(Estado.origem, IDIOMAS[0]).n,
         destino:acharIdioma(Estado.destino, IDIOMAS[1]).n
       });
-
+      if(vez !== this.vez || !rever.isConnected || Estado.vista !== 'modulo') return;     // cancelou ou saiu
       this.verNota(Number(r.pontuacao) || 0, r.feedback || '', r.transcricao || '');
     }catch(e){
-      botao.disabled = false;
-      botao.textContent = 'Enviar para avaliação';
-      const d = document.getElementById('grDica');
-      d.textContent = 'Não consegui avaliar. Tenta outra vez.';
-      d.classList.add('gr-dica-erro');
+      if(vez !== this.vez || !rever.isConnected || Estado.vista !== 'modulo') return;
+      voltar();
+      this.dizer('Não consegui avaliar. A tua gravação está guardada.', true);
+      rever.innerHTML = '<button class="btn" id="grReenviar">Tentar outra vez</button>';
+      document.getElementById('grReenviar').onclick = () => this.enviar();
     }
+  },
+
+  // Ouvir a própria voz ao lado da voz certa
+  ouvirMinha(b){
+    if(this.minha){ this.minha.pause(); this.minha = null; if(b.classList.contains('a-falar')) return b.classList.remove('a-falar'); }
+    Vozes.calar(); if(window.speechSynthesis) speechSynthesis.cancel();
+    document.querySelectorAll('.a-falar').forEach(x => x.classList.remove('a-falar'));
+    const url = URL.createObjectURL(this.blob), a = this.minha = new Audio(url), fim = () => { b.classList.remove('a-falar'); URL.revokeObjectURL(url); };
+    a.onended = fim; a.onerror = fim; b.classList.add('a-falar'); a.play().catch(fim);
   },
 
   verNota(pontuacao, feedback, transcricao){
@@ -8101,30 +8128,31 @@ const Gravacao = {
     const frases = (this.licao && this.licao.frases) || [];
     const temSeguinte = this.idx > -1 && this.idx + 1 < frases.length;
     const titulo = pontuacao >= 90 ? 'Pronúncia impecável!' : pontuacao >= 70 ? 'Muito bem!' : pontuacao >= 50 ? 'Estás quase lá!' : 'Vamos treinar mais';
+    // O botão cheio é sempre o melhor passo a seguir: repetir se correu mal, avançar se correu bem
+    const bs = [['grOutra', 'Tentar de novo'], ['grFim', 'Voltar à lição']];
+    if(temSeguinte) bs.splice(pontuacao >= 50 ? 0 : 1, 0, ['grSeguinte', 'Frase seguinte']);
+    else if(pontuacao >= 50) bs.reverse();
 
     document.getElementById('v-modulo').innerHTML = `
       <div class="xf xf-g"><div class="xf-cab">${Mascote.svg('fala')}<div><h1>${titulo}</h1><p>+${xp} pontos</p></div></div>
-      <div class="xf-xp"><b>${pontuacao}</b><span>de 100</span></div></div>
+      <div class="xf-xp" ${pontuacao < 50 ? 'style="background:var(--ceu)"' : ''}><b>${pontuacao}</b><span>de 100</span></div></div>
+      <div class="gr-ouvido"><div class="gr-ouvido-r">A frase</div><div class="gr-ouvido-t" data-conteudo>${escHTML(this.alvoTxt())}</div>
+        ${transcricao ? `<div class="gr-ouvido-r" style="margin-top:12px;">O que ouvi</div><div class="gr-ouvido-t" data-conteudo>${escHTML(transcricao)}</div>` : ''}</div>
+      <div class="gr-comp">
+        ${this.blob ? '<button id="grMinha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500a3 3 0 0 0-3 3V11a3 3 0 0 0 6 0V6.500a3 3 0 0 0-3-3zM5.500 11a6.500 6.500 0 0 0 13 0M12 17.500V21"/></svg><span>A minha voz</span></button>' : ''}
+        <button id="grCerta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L13 19V5L7.500 9.500zM16.500 9a4.200 4.200 0 0 1 0 6"/></svg><span>Voz certa</span></button></div>
+      ${feedback ? `<div class="cartao" data-conteudo><p style="font-size:16px;line-height:1.5;">${escHTML(feedback)}</p></div>` : ''}
+      <div class="gr-bts">${bs.map(([id, n], i) => `<button class="btn ${i ? 'btn-calmo' : ''}" id="${id}">${n}</button>`).join('')}</div>`;
+    window.scrollTo(0, 0);
 
-      ${transcricao ? `<div class="gr-ouvido">
-        <div class="gr-ouvido-r">O que ouvi</div>
-        <div class="gr-ouvido-t">${transcricao}</div>
-      </div>` : ''}
-
-      ${feedback ? `<div class="cartao"><p style="font-size:16px;line-height:1.5;">${feedback}</p></div>` : ''}
-
-      ${temSeguinte ? '<button class="btn" id="grSeguinte" style="margin-top:6px;">Frase seguinte</button>' : ''}
-      <button class="btn ${temSeguinte ? 'btn-calmo' : ''}" id="grOutra" style="margin-top:${temSeguinte ? '10' : '6'}px;">Tentar de novo</button>
-      <button class="btn btn-calmo" id="grFim" style="margin-top:10px;">Voltar à lição</button>`;
-
-    document.getElementById('grOutra').onclick = () => this.abrir(this.frase, this.licao, this.idx);
-    const bs = document.getElementById('grSeguinte');
-    if(bs) bs.onclick = () => {
-      const i = this.idx + 1;
-      if(Licoes.licao === this.licao) Licoes.fraseSel = i;
-      this.abrir(frases[i], this.licao, i);
-    };
-    document.getElementById('grFim').onclick = () => this.sair();
+    const calar = () => { if(this.minha){ this.minha.pause(); this.minha = null; } };
+    const minha = document.getElementById('grMinha');
+    if(minha) minha.onclick = () => this.ouvirMinha(minha);
+    document.getElementById('grCerta').onclick = e => { calar(); if(minha) minha.classList.remove('a-falar'); Licoes.falar(this.alvoTxt(), e.currentTarget); };
+    document.getElementById('grOutra').onclick = () => { calar(); this.abrir(this.frase, this.licao, this.idx); };
+    const b2 = document.getElementById('grSeguinte');
+    if(b2) b2.onclick = () => { calar(); this.abrir(frases[this.idx + 1], this.licao, this.idx + 1); };
+    document.getElementById('grFim').onclick = () => { calar(); this.sair(); };
   }
 };
 
