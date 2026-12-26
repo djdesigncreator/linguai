@@ -1,4 +1,4 @@
-<!-- LINGUAI-VERSAO-71 · boneco em 3D: fala, vira e roda-se com o dedo · live -->
+<!-- LINGUAI-VERSAO-72 · ícone e abertura em 3D · live -->
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -1414,9 +1414,26 @@ body .xe-q.escuro canvas.masc.m3{--onda3:0;}
 body.em-modulo .marca .lg3{background-image:url(boneco/logo-v.webp);}
 .abre canvas.masc{align-self:center;animation:abCai 1s cubic-bezier(.3,.9,.4,1) both;}
 @keyframes abCai{0%{transform:translateY(-70vh) scale(.5);}48%{transform:none;}58%{transform:scale(1.12,.84);}74%{transform:translateY(-30px) scale(.97,1.04);}90%{transform:none;}95%{transform:scale(1.04,.95);}100%{transform:none;}}
+/* ══ v72 · abertura 3D e cartão de instalar vivo ══ */
+#splash{display:none;}
+.com-splash #splash{position:fixed;inset:0;z-index:200;background:var(--verde);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;clip-path:circle(150vmax at 50% 46%);transition:clip-path .42s cubic-bezier(.5,0,.3,1);}
+.com-splash #splash.vai{clip-path:circle(0 at 50% 46%);}
+#splash canvas.masc{width:min(56vw,250px);align-self:center;margin-left:9%;--onda3:2;animation:spCai .72s cubic-bezier(.3,.9,.4,1) both;}
+@keyframes spCai{0%{transform:translateY(-62vh) scale(.6);}50%{transform:none;}62%{transform:scale(1.11,.86);}80%{transform:translateY(-16px) scale(.98,1.03);}100%{transform:none;}}
+#splash svg{width:min(50vw,220px);height:auto;animation:abNome .4s .42s cubic-bezier(.3,1.5,.5,1) both;}
+.inst .inst-b{width:74px;height:64px;border-radius:19px;background:#fff;display:flex;align-items:center;justify-content:center;flex:0 0 auto;}
+.inst .inst-b canvas.masc{width:66px;align-self:center;--onda3:0;margin:0;}
+@media (prefers-reduced-motion:reduce){#splash canvas.masc,#splash svg{animation:none;}}
+#splash canvas.masc.salta{animation:spCai .72s cubic-bezier(.3,.9,.4,1) both;}
+#splash path[fill="#9BC01A"]{fill:var(--indigo);}
 </style>
 </head>
 <body>
+<div id="splash" aria-hidden="true"><canvas class="masc m3" width="528" height="450"></canvas><svg viewBox="0 0 194 40" role="img" aria-label="Linguai.top"><path fill-rule="evenodd" d="M62.1 38.8C58.3 38.0 56.0 35.9 56.8 33.8C57.1 33.2 57.5 32.7 58.3 32.4C59.1 32.1 59.8 32.2 60.6 32.9C63.6 35.0 67.1 34.9 68.7 32.4C69.3 31.5 69.5 30.7 69.5 29.5C69.5 28.0 69.4 28.0 68.4 28.6C65.4 30.6 61.6 30.3 58.8 28.1C56.4 26.2 55.0 22.4 55.5 19.1C55.9 16.2 56.8 14.3 58.5 12.7C60.0 11.3 61.9 10.6 64.2 10.6C66.2 10.6 67.4 11.0 68.7 12.0C69.0 12.3 69.3 12.5 69.4 12.5C69.5 12.5 69.8 12.2 70.0 11.9C71.2 10.3 73.3 10.4 74.1 12.0C74.4 12.5 74.4 12.8 74.4 21.5C74.4 30.6 74.3 31.3 73.9 32.9C73.2 35.3 71.2 37.3 68.9 38.2C67.0 39.0 64.0 39.2 62.1 38.8zM84.5 30.1C82.5 29.6 80.9 28.4 80.1 26.8C79.1 24.8 79.0 24.0 79.0 17.9C79.0 12.8 79.0 12.8 79.3 12.2C80.2 10.3 82.7 10.3 83.7 12.1C83.9 12.4 83.9 13.1 84.0 17.7C84.1 23.4 84.1 23.5 84.8 24.4C85.4 25.2 86.2 25.6 87.4 25.6C89.1 25.5 90.4 24.7 91.1 23.3C91.4 22.6 91.4 22.6 91.5 17.6C91.6 12.7 91.6 12.6 91.8 12.0C92.3 11.3 93.0 10.8 93.9 10.8C95.0 10.7 95.7 11.1 96.2 12.0C96.5 12.7 96.5 12.7 96.5 20.4C96.5 27.6 96.5 28.1 96.3 28.6C95.6 30.0 93.7 30.5 92.6 29.5C92.5 29.3 92.2 29.0 92.0 28.7C91.9 28.5 91.7 28.2 91.6 28.2C91.5 28.2 91.0 28.5 90.5 28.9C88.9 30.0 86.4 30.5 84.5 30.1zM106.6 29.9C103.7 29.0 101.6 26.8 100.8 23.9C100.1 21.4 100.1 19.0 100.9 16.7C101.8 13.9 103.7 11.9 106.3 11.0C107.3 10.7 107.6 10.6 108.8 10.6C110.9 10.6 112.4 11.1 113.6 12.1C114.2 12.6 114.5 12.6 114.7 12.2C115.2 11.2 115.9 10.8 116.9 10.8C118.0 10.8 118.8 11.3 119.1 12.4C119.3 12.9 119.3 27.9 119.1 28.5C118.8 29.3 117.7 30.0 116.9 30.0C116.3 30.0 115.5 29.6 115.1 29.2C115.0 29.0 114.8 28.7 114.6 28.5C114.4 28.1 114.5 28.1 112.9 29.1C111.7 29.8 110.5 30.1 108.8 30.1C107.9 30.1 107.2 30.0 106.6 29.9zM25.1 29.8C24.8 29.7 24.4 29.5 24.2 29.2C23.4 28.5 23.4 28.4 23.4 20.0C23.4 12.6 23.4 12.6 23.8 12.0C24.7 10.3 27.4 10.4 28.1 12.1C28.4 12.5 28.4 13.1 28.4 20.3C28.4 28.1 28.4 28.1 28.1 28.7C27.4 29.7 26.1 30.2 25.1 29.8zM35.1 29.8C34.4 29.5 33.8 28.8 33.7 28.2C33.6 27.9 33.6 24.3 33.6 20.2C33.6 12.7 33.6 12.7 33.9 12.1C34.2 11.3 34.8 10.9 35.6 10.8C36.7 10.6 37.6 11.0 38.1 11.9C38.5 12.7 38.6 12.7 39.4 12.1C41.0 11.0 42.2 10.6 44.2 10.6C47.3 10.6 49.3 11.9 50.5 14.5C51.2 16.3 51.3 16.7 51.2 22.6C51.2 28.6 51.2 28.5 50.3 29.3C49.4 30.2 48.2 30.2 47.2 29.4C46.3 28.8 46.3 28.9 46.2 23.1C46.2 17.9 46.2 17.8 45.9 17.2C45.2 15.7 44.1 15.0 42.5 15.2C40.9 15.3 39.5 16.3 38.9 17.8C38.6 18.5 38.6 18.7 38.5 23.4C38.5 26.9 38.4 28.4 38.3 28.6C38.0 29.0 37.2 29.7 36.7 29.9C36.0 30.1 35.6 30.0 35.1 29.8zM125.8 29.8C125.2 29.6 124.8 29.2 124.5 28.6C124.3 28.1 124.3 27.6 124.3 20.4C124.3 13.2 124.3 12.7 124.5 12.2C125.5 10.1 128.5 10.3 129.2 12.6C129.4 13.4 129.5 27.3 129.3 28.0C129.0 28.7 128.5 29.3 127.8 29.7C127.1 30.0 126.6 30.1 125.8 29.8zM3.4 29.7C2.8 29.5 1.8 28.5 1.6 27.9C1.4 27.2 1.4 5.0 1.6 4.2C1.9 3.0 3.0 2.3 4.2 2.3C5.5 2.3 6.4 2.9 6.8 4.2C7.0 4.7 7.0 6.1 7.0 14.7C7.0 23.3 7.0 24.5 7.2 24.7C7.3 24.9 8.1 24.9 12.4 25.0C18.0 25.0 18.2 25.0 18.9 25.9C20.0 27.1 19.6 28.7 18.0 29.5C17.3 29.9 17.3 29.9 10.6 29.9C6.0 29.9 3.7 29.8 3.4 29.7zM110.7 25.6C113.7 25.0 115.2 21.8 114.2 18.6C113.1 15.2 109.3 14.0 106.9 16.3C105.7 17.4 105.2 18.9 105.3 20.9C105.5 24.2 107.8 26.2 110.7 25.6zM66.8 24.9C67.7 24.4 68.6 23.6 69.1 22.5C69.4 21.9 69.4 21.7 69.4 20.2C69.4 18.9 69.4 18.6 69.2 18.0C68.8 17.2 67.8 16.0 67.1 15.6C64.9 14.5 62.1 15.3 61.0 17.4C60.4 18.6 60.2 19.9 60.4 21.1C60.9 24.6 63.8 26.4 66.8 24.9zM25.0 7.4C23.0 6.8 22.5 4.3 24.0 2.7C25.7 1.0 28.5 2.0 28.8 4.4C29.0 5.3 28.7 6.1 28.0 6.8C27.2 7.6 26.2 7.8 25.0 7.4zM125.6 7.4C124.0 6.9 123.4 4.8 124.3 3.2C125.2 1.6 127.5 1.5 128.8 2.9C130.9 5.2 128.5 8.5 125.6 7.4z" fill="#050543"/><path fill-rule="evenodd" d="M177.3 36.1C177.0 35.9 176.7 35.6 176.6 35.4C176.3 34.9 176.3 34.8 176.3 25.2C176.2 15.4 176.2 15.4 176.5 14.9C176.9 14.1 177.4 13.8 178.2 13.8C179.2 13.7 179.6 13.9 180.2 14.5C180.4 14.8 180.7 15.0 180.8 15.0C180.9 15.0 181.3 14.8 181.6 14.6C183.6 13.2 186.3 13.1 188.6 14.3C192.6 16.3 194.1 22.0 191.8 26.3C190.8 28.2 188.6 29.8 186.7 30.1C184.8 30.4 182.9 30.1 181.6 29.3C181.0 28.8 180.7 28.8 180.6 29.1C180.5 29.2 180.5 30.5 180.5 32.0C180.5 34.3 180.5 34.8 180.3 35.2C179.8 36.2 178.3 36.7 177.3 36.1zM164.0 30.2C163.1 30.1 162.6 30.0 161.4 29.5C158.2 28.2 156.4 24.6 156.9 20.6C157.4 17.3 159.2 15.0 162.3 13.9C163.7 13.4 165.8 13.4 167.4 13.8C169.2 14.3 170.1 14.8 171.1 15.8C172.1 16.9 172.7 17.8 173.2 19.2C173.5 20.2 173.5 20.5 173.6 21.9C173.6 23.4 173.5 23.5 173.1 24.6C171.9 28.0 169.8 29.7 166.1 30.2C165.5 30.3 165.1 30.4 165.0 30.4C165.0 30.3 164.5 30.3 164.0 30.2zM135.7 29.9C134.7 29.5 134.3 28.8 134.3 27.6C134.3 26.7 134.4 26.6 134.7 26.1C135.6 24.8 137.5 24.6 138.6 25.7C139.0 26.0 139.5 27.1 139.5 27.6C139.5 28.2 139.0 29.2 138.6 29.6C137.8 30.3 136.7 30.4 135.7 29.9zM148.8 29.9C147.8 29.6 147.2 29.2 146.5 28.4C145.6 27.2 145.5 26.7 145.4 22.0C145.3 18.8 145.3 17.9 145.2 17.8C145.0 17.7 144.7 17.6 144.3 17.6C143.0 17.6 142.1 17.0 142.0 15.8C141.9 14.6 142.8 13.8 144.2 13.8C145.3 13.8 145.4 13.6 145.4 12.1C145.4 10.3 145.6 9.7 146.4 9.1C147.0 8.7 148.2 8.7 148.8 9.2C149.6 9.7 149.8 10.3 149.8 12.0C149.8 13.9 149.6 13.8 152.5 13.8C153.5 13.8 153.6 13.8 154.1 14.2C154.6 14.6 154.9 15.3 154.8 16.0C154.7 17.2 154.0 17.6 151.7 17.6C150.4 17.6 150.1 17.7 150.0 17.9C149.7 18.2 149.6 24.9 149.9 25.6C150.3 26.4 150.8 26.5 153.1 26.2C154.1 26.0 154.9 26.6 155.1 27.6C155.2 28.0 155.2 28.2 155.0 28.7C154.5 29.7 153.5 30.2 151.2 30.2C149.7 30.2 149.5 30.2 148.8 29.9zM166.8 25.9C168.3 25.2 169.1 24.0 169.2 22.3C169.4 20.3 168.5 18.6 166.9 17.8C166.0 17.3 164.7 17.3 163.7 17.7C161.6 18.6 160.6 21.4 161.4 23.8C161.7 24.8 162.8 25.9 163.7 26.2C164.6 26.5 165.8 26.4 166.8 25.9zM185.8 26.1C186.8 25.7 187.6 25.0 188.1 24.0C188.6 22.9 188.6 21.1 188.1 19.9C187.8 19.0 186.8 18.0 186.0 17.7C185.1 17.3 183.7 17.4 182.9 17.8C182.1 18.2 181.3 19.0 180.9 19.9C180.6 20.6 180.6 20.8 180.6 22.0C180.6 23.5 180.8 24.1 181.6 25.0C182.8 26.3 184.3 26.7 185.8 26.1z" fill="#9BC01A"/></svg></div>
+<script>
+// Abertura: uma vez por cada vez que se abre a app, e só para quem já entrou (os outros têm a sua)
+try{ if(localStorage.getItem('linguai:token') && !sessionStorage.getItem('linguai:abriu') && !location.search && !location.hash) document.documentElement.classList.add('com-splash'); }catch(e){}
+</script>
 
 <div id="app">
   <div id="ecra">
@@ -1504,7 +1521,7 @@ body.em-modulo .marca .lg3{background-image:url(boneco/logo-v.webp);}
    │  Resend) estão nos segredos das Edge Functions.        │
    └────────────────────────────────────────────────────────┘ */
 // Aparece no fundo do ecrã de entrada, para se saber que versão está aberta
-const VERSAO_APP = '71';
+const VERSAO_APP = '72';
 
 const CFG = {
   google:true,         // entrada com Google (função linguai-google)
@@ -3889,9 +3906,11 @@ const Certificado = {
     ['#FFD12E','#7FC8FF','#FF7262','#C2A8FF','#B8F12B','#FF9F1C'].forEach((cor, i) => { g.save(); g.rotate((-86 + i * 16.4) * Math.PI / 180); g.fillStyle = cor; g.fill(new Path2D(Leque.vareta(7.6, 820))); g.restore(); });
     g.restore();
     // Marca
-    g.save(); g.translate(120, 104); g.scale(1.05, 1.05);
+    const b3 = Boneco.im.calmo && Boneco.im.ondas;
+    if(b3){ g.drawImage(Boneco.im.calmo, 0, 0, Boneco.L, Boneco.A, 104, 92, 204, 201); g.drawImage(Boneco.im.ondas, 0, 0, Boneco.im.ondas.width / 3, Boneco.A, 104, 92, 236, 201); g.drawImage(Boneco.im.ondas, Boneco.im.ondas.width / 3, 0, Boneco.im.ondas.width / 3, Boneco.A, 104, 92, 236, 201); }
+    else{ g.save(); g.translate(120, 104); g.scale(1.05, 1.05);
     [['onda1','#9BC01A'],['onda2','#9BC01A'],['lingua','#F04548'],['tracos','#050543'],['corpo','#050543']].forEach(([k, cor]) => { g.fillStyle = cor; g.fill(new Path2D(LOGO[k]), 'evenodd'); });
-    g.fillStyle = '#050543'; g.beginPath(); g.arc(...LOGO.olho, 0, 7); g.fill(); g.restore();
+    g.fillStyle = '#050543'; g.beginPath(); g.arc(...LOGO.olho, 0, 7); g.fill(); g.restore(); }
     g.save(); g.translate(330, 142); g.scale(2.1, 2.1); g.fillStyle = '#050543'; g.fill(new Path2D(LOGO.nome), 'evenodd'); g.fillStyle = '#9BC01A'; g.fill(new Path2D(LOGO.top), 'evenodd'); g.restore();
     const lingua = (OLA[Estado.destino] || [])[1] || acharIdioma(Estado.destino, IDIOMAS[1]).n, nome = String(u.nome || 'Aluno Linguai').trim(), n = Caminho.feitas(nivel);
     tx('Certificado', 120, 440, `800 132px ${F}`, '#0A0A4A');
@@ -4548,7 +4567,8 @@ const Boneco = {
     if(this.pedido) return; this.pedido = true;
     const um = n => new Promise(ok => { const i = new Image(); i.onload = () => (i.decode ? i.decode().catch(() => {}) : Promise.resolve()).then(() => { this.im[n] = i; ok(); }); i.onerror = ok; i.src = this.PASTA + n + '.webp'; });
     // Primeiro a app, depois as animações (até lá vê-se o boneco parado)
-    setTimeout(() => um('ondas').then(() => um('calmo')).then(() => Promise.all([um('giro'), um('fala')])).then(() => Promise.all([um('nao'), um('tapa')])), document.body.classList.contains('em-login') ? 0 : 350);
+    const abre = document.documentElement.classList.contains('com-splash');
+    setTimeout(() => (abre ? Promise.all([um('giro'), um('ondas')]) : um('ondas')).then(() => um('calmo')).then(() => Promise.all([abre ? 0 : um('giro'), um('fala')])).then(() => Promise.all([um('nao'), um('tapa')])), abre || document.body.classList.contains('em-login') ? 0 : 350);
     this.vivos = document.getElementsByClassName('m3');
     const passo = () => {
       if(document.hidden || !this.vivos.length) return setTimeout(passo, 250);
@@ -4574,14 +4594,14 @@ const Boneco = {
     const ox = parseFloat(c.style.getPropertyValue('--ox')) || 0;
     if(ox){ const i = Math.round(Math.asin(Math.max(-1, Math.min(1, ox / 12))) * 24 / Math.PI / 2); return ['calmo', i < 0 ? Math.max(19, 24 + i) : i]; }
     // No início, de vez em quando, dá uma volta sozinho
-    if(c.dataset.volta && t - s.ini > 9000 && !s.parado){ s.uma = {n:'giro', t}; return ['giro', 0]; }
+    if(c.dataset.volta && !document.getElementById('splash') && t - s.ini > 9000 && !s.parado){ s.uma = {n:'giro', t}; return ['giro', 0]; }
     return ['calmo', q('calmo', s.ini) % 24];
   },
 
   quadro(c, t){
     let s = this.e.get(c);
     if(!s){ s = {ini:t}; this.e.set(c, s); }
-    if(!c.offsetParent && !c.closest('.palco')) return;
+    if(!c.offsetParent && !c.closest('.palco,#splash')) return;
     const calmo = Mascote.calmo(), [n, i] = calmo ? ['calmo', 0] : this.escolher(c, s, t), im = this.im[n] || this.im.calmo;
     if(!im) return;
     const ii = this.im[n] ? i : 0, g = c.getContext('2d'), L = this.L, A = this.A, col = this.F[n][0], z = c.width / 264;
@@ -8512,7 +8532,7 @@ const Instalar = {
   dentro(){ try{ return matchMedia('(display-mode:standalone)').matches || navigator.standalone === true; }catch(e){ return false; } },
   cartao(){
     if(this.dentro() || !convitePWA) return '';
-    return `<button class="inst" id="instBtn"><img src="icone-192.png" alt=""><span><b>Instalar a Linguai</b><span>Abre mais depressa, como o WhatsApp.</span></span></button>`;
+    return `<button class="inst" id="instBtn"><span class="inst-b">${Mascote.svg('fala')}</span><span><b>Instalar a Linguai</b><span>Fica no teu telemóvel, como o WhatsApp.</span></span></button>`;
   },
   ligar(){ const b = document.getElementById('instBtn'); if(b) b.onclick = () => this.pedir(); },
   mostrar(){ const c = document.getElementById('instCartao'); if(c){ c.innerHTML = this.cartao(); this.ligar(); } },
@@ -8585,6 +8605,19 @@ document.addEventListener('visibilitychange', () => {
   }, {passive:true});
 })();
 Boneco.brincar(); Boneco.carregar();
+(() => {
+  const raiz = document.documentElement, el = document.getElementById('splash'), t0 = performance.now();
+  if(!raiz.classList.contains('com-splash')) return el.remove();
+  try{ sessionStorage.setItem('linguai:abriu', '1'); }catch(e){}
+  const c = el.querySelector('canvas');
+  let foi = false;
+  const sai = () => { if(foi) return; foi = true; el.classList.add('vai'); setTimeout(() => { el.remove(); raiz.classList.remove('com-splash'); }, 430); };
+  // Cai, dá uma volta e abre a app. Nunca espera mais de segundo e meio
+  const roda = () => { if(Boneco.im.giro) c.classList.add('salta'); else if(!foi && performance.now() - t0 < 900) setTimeout(roda, 40); };
+  setTimeout(roda, 330);
+  setTimeout(sai, Mascote.calmo() ? 500 : 1500);
+  el.onclick = sai;
+})();
 document.getElementById('btnPar').onclick = () => Seletor.abrir('origem');
 /* ══════════════════════════════════════════════════════════
    GESTOS — o que faz a app comportar-se como uma app nativa
