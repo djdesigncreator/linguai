@@ -1,8 +1,8 @@
-/* Linguai — service worker (v4: já mostra os avisos)
+/* Linguai — service worker (v5: abre logo do telemóvel e actualiza em fundo)
    Guarda a casca da app, para abrir depressa e funcionar offline.
    Mudar o nome do CACHE obriga todos os telemóveis a largar a versão antiga. */
-const CACHE = 'linguai-v4';
-const ESSENCIAIS = ['./', './index.html', './manifest.json'];
+const CACHE = 'linguai-v5';
+const ESSENCIAIS = ['./', './manifest.json', './fontes/outfit.woff2', './fontes/inter.woff2'];
 
 self.addEventListener('install', ev => {
   self.skipWaiting();
@@ -48,8 +48,39 @@ self.addEventListener('fetch', ev => {
     return;
   }
 
-  // Resto (incluindo o index.html e a lista de palavras):
-  // tenta a rede primeiro, cai no guardado só se não houver rede
+  // As letras também não mudam
+  if (url.pathname.includes('/fontes/')) {
+    ev.respondWith(caches.match(pedido).then(g => g || fetch(pedido).then(r => {
+      if (r && r.status === 200) { const c2 = r.clone(); caches.open(CACHE).then(c => c.put(pedido, c2)); }
+      return r;
+    })));
+    return;
+  }
+
+  // A própria app: mostra-se logo a que está guardada e procura-se a nova em fundo.
+  // A pessoa nunca espera pela internet para abrir.
+  if (pedido.mode === 'navigate' && (url.pathname === '/' || url.pathname.endsWith('/index.html'))) {
+    const casa = new Request(self.registration.scope);
+    let mostrar; const vem = new Promise(x => { mostrar = x; });
+    const nova = fetch(casa, { cache: 'no-cache' }).then(async r => {
+      mostrar(r.clone());
+      if (!r || r.status !== 200 || r.type !== 'basic') return r;
+      const c = await caches.open(CACHE), antes = await c.match(casa);
+      const marca = x => x && (x.headers.get('etag') || x.headers.get('last-modified'));
+      await c.put(casa, r.clone());
+      if (antes && marca(antes) !== marca(r)) {
+        await new Promise(x => setTimeout(x, 3000));     // dá tempo à página de acabar de abrir
+        const cs = await self.clients.matchAll({ type: 'window' });
+        cs.forEach(x => x.postMessage('nova-versao'));
+      }
+      return r;
+    });
+    ev.respondWith(caches.open(CACHE).then(c => c.match(casa)).then(g => g || Promise.race([vem, nova])));
+    ev.waitUntil(nova.catch(() => {}));
+    return;
+  }
+
+  // Resto: tenta a rede primeiro, cai no guardado só se não houver rede
   ev.respondWith(
     fetch(pedido, { cache: 'no-cache' }).then(r => {
       if (r && r.status === 200 && r.type === 'basic') {
