@@ -32,7 +32,7 @@ html,body{margin:0;background:#fff;font-family:Inter,system-ui,-apple-system,Rob
     posto = true;
     var alvo = document.getElementById('payment-embed'), visto = false;
     var mostra = function(){ if(visto) return; visto = true; ei.className = 'fora'; diz('aberto'); };
-    new MutationObserver(function(){ var f = alvo.querySelector('iframe'); if(f && !f.linguai){ f.linguai = 1; f.addEventListener('load', function(){ setTimeout(mostra, 350); }); } }).observe(alvo, {childList:true, subtree:true});
+    new MutationObserver(function(){ var f = alvo.querySelector('iframe'); if(f && !f.linguai){ f.linguai = 1; f.addEventListener('load', function(){ setTimeout(mostra, 150); }); } }).observe(alvo, {childList:true, subtree:true});
     setTimeout(mostra, 9000);
     try{ Checkout.configure({session:{id:sessao}}); Checkout.showEmbeddedPage('#payment-embed'); }catch(e){ erro(); }
   };

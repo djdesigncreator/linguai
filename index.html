@@ -1,4 +1,4 @@
-<!-- LINGUAI-VERSAO-81 · o cartão prepara-se ao tocar no plano · live -->
+<!-- LINGUAI-VERSAO-82 · o cartão prepara-se ao abrir os planos · live -->
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -1628,7 +1628,7 @@ try{ if(localStorage.getItem('linguai:token') && !sessionStorage.getItem('lingua
    │  Resend) estão nos segredos das Edge Functions.        │
    └────────────────────────────────────────────────────────┘ */
 // Aparece no fundo do ecrã de entrada, para se saber que versão está aberta
-const VERSAO_APP = '81';
+const VERSAO_APP = '82';
 
 const CFG = {
   google:true,         // entrada com Google (função linguai-google)
@@ -2442,7 +2442,7 @@ const Ecras = {
     });
   },
 
-  planos(){ Planos.pintar(); },
+  planos(){ Planos.pintar(); Pagamento.adiantar(); },
 
   assistente(){ Assistente.pintar(); }
 };
@@ -3488,16 +3488,49 @@ const Pagamento = {
       <div class="pg-nota" id="pgNota"></div><a class="pg-fora" id="pgFora" target="_blank" rel="noopener" hidden>Abrir noutro separador</a></div>`;
   },
   sessoes:{},          // por plano: serve durante 10 minutos, para não criar outra a cada toque
-  sessaoCartao(){
-    const id = this.plano.id, g = this.sessoes[id];
-    if(g && Date.now() - g.em < 6e5) return g.vem;
+  dono(){ return String((Estado.utilizador && Estado.utilizador.email) || ''); },
+  guardarSessoes(){
+    try{
+      const o = {};
+      for(const k in this.sessoes) if(this.sessoes[k].r) o[k] = {em:this.sessoes[k].em, r:this.sessoes[k].r};
+      localStorage.setItem('linguai:cartoes', JSON.stringify({dono:this.dono(), o}));
+    }catch(e){}
+  },
+  lerSessoes(){
+    if(this.sessoesDe === this.dono()) return;
+    this.sessoesDe = this.dono(); this.sessoes = {};
+    try{
+      const g = JSON.parse(localStorage.getItem('linguai:cartoes') || 'null');
+      if(g && g.dono && g.dono === this.dono()) for(const k in g.o) if(g.o[k].r && g.o[k].r.url) this.sessoes[k] = {em:g.o[k].em, r:g.o[k].r, vem:Promise.resolve(g.o[k].r)};
+    }catch(e){}
+  },
+  gastarSessao(id){ if(id) delete this.sessoes[id]; else this.sessoes = {}; this.guardarSessoes(); },
+  sessaoCartao(id){
+    id = id || this.plano.id; this.lerSessoes();
+    const g = this.sessoes[id], ha = g ? Date.now() - g.em : -1;
+    if(ha >= 0 && ha < 6e5) return g.vem;
     const vem = Rede.noutra(CFG.cartao, 'pagar_cartao', {plano:id, nome_cliente:(Estado.utilizador && Estado.utilizador.nome) || ''}).then(r => {
       if(r.cod !== 200 || !r.url) throw new Error(r.detalhe || 'não recebi o endereço de pagamento');
       return {url:r.url, codigo:r.codigo || '', sessao:(String(r.url).match(/[?&]session_id=(SESSION[0-9A-Z]+)/) || [])[1] || ''};
     });
-    this.sessoes[id] = {em:Date.now(), vem};
-    vem.catch(() => { delete this.sessoes[id]; });
+    const nova = this.sessoes[id] = {em:Date.now(), vem};
+    vem.then(r => { nova.r = r; if(this.sessoes[id] === nova) this.guardarSessoes(); }, () => { if(this.sessoes[id] === nova) delete this.sessoes[id]; });
     return vem;
+  },
+  /* Ao abrir a página dos planos: as sessões dos três planos e o programa do banco
+     ficam prontos antes de a pessoa tocar em nada. */
+  adiantar(){
+    const u = Estado.utilizador;
+    if(!u || !u.email || PAGAMENTO.via !== 'checkout' || this.pais() === 'AO' || !navigator.onLine || (navigator.connection && navigator.connection.saveData)) return;
+    if(!this.aquecido){
+      this.aquecido = true;
+      const liga = (rel, href, as) => { const l = document.createElement('link'); l.rel = rel; l.href = href; if(as) l.as = as; document.head.appendChild(l); };
+      const banco = 'https://millenniumbim.gateway.mastercard.com';
+      liga('preconnect', banco); liga('preconnect', 'https://paysuite.tech');
+      liga('preload', banco + '/static/checkout/checkout.min.js', 'script');
+      liga('prefetch', 'cartao.html');
+    }
+    PLANOS.filter(p => p.id !== u.plano).forEach(p => this.sessaoCartao(p.id).catch(() => {}));
   },
   prepararCartao(){
     const caixa = document.getElementById('pgCaixa'); if(!caixa || caixa.firstElementChild) return;
@@ -3519,7 +3552,7 @@ const Pagamento = {
       if(!cargas++ || !eu()) return;
       let fora = false; try{ fora = !quadro.contentWindow.location.href; }catch(e){ fora = true; }
       const n = document.getElementById('pgNota');
-      if(fora && n && !quadro.dataset.fora){ n.textContent = 'A confirmar…'; n.classList.add('pg-anda'); }
+      if(fora && n && !quadro.dataset.fora){ n.textContent = 'A confirmar…'; n.classList.add('pg-anda'); this.gastarSessao(this.plano.id); }
     };
     caixa.appendChild(quadro);
     this.preCartao = this.sessaoCartao().then(r => {
@@ -3661,7 +3694,7 @@ const Pagamento = {
   pararVigia(){ if(this.vigia){ clearInterval(this.vigia); this.vigia = null; } },
 
   sucesso(transacao){
-    this.sessoes = {};        // sessão gasta
+    this.gastarSessao();        // sessões gastas
     try{ localStorage.removeItem('linguai:checkout'); }catch(e){}
     this.folha(`
       <div style="text-align:center;padding:26px 6px 10px;">
