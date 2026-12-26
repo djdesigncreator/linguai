@@ -1,4 +1,4 @@
-<!-- LINGUAI-VERSAO-80 · o cartão prepara-se ao tocar no plano · live -->
+<!-- LINGUAI-VERSAO-81 · o cartão prepara-se ao tocar no plano · live -->
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -1628,7 +1628,7 @@ try{ if(localStorage.getItem('linguai:token') && !sessionStorage.getItem('lingua
    │  Resend) estão nos segredos das Edge Functions.        │
    └────────────────────────────────────────────────────────┘ */
 // Aparece no fundo do ecrã de entrada, para se saber que versão está aberta
-const VERSAO_APP = '80';
+const VERSAO_APP = '81';
 
 const CFG = {
   google:true,         // entrada com Google (função linguai-google)
@@ -9407,7 +9407,7 @@ const Gestos = {
     if(folha){
       const painel = folha.firstElementChild;
       if(painel && painel.contains(t.alvo) && t.dy > 0 && ay > ax &&
-         painel.scrollTop <= 0 && !painel.querySelector('iframe') &&
+         painel.scrollTop <= 0 && !(painel.querySelector('iframe') && !(painel.querySelector('#pgPre') && !painel.classList.contains('so-cartao'))) &&
          !(t.alvo.closest && t.alvo.closest('input,textarea,select'))){
         t.painel = painel; t.fundo = folha;
         return 'folha';
