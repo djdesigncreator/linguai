@@ -2,7 +2,7 @@
    Guarda a casca da app, para abrir depressa e funcionar offline.
    Mudar o nome do CACHE obriga todos os telemóveis a largar a versão antiga. */
 const CACHE = 'linguai-v5';
-const ESSENCIAIS = ['./', './manifest.json', './fontes/outfit.woff2', './fontes/inter.woff2'];
+const ESSENCIAIS = ['./', './manifest.json', './fontes/outfit.woff2', './fontes/inter.woff2', './boneco/base.webp', './boneco/logo-b.webp', './boneco/logo-v.webp'];
 
 self.addEventListener('install', ev => {
   self.skipWaiting();
@@ -48,8 +48,8 @@ self.addEventListener('fetch', ev => {
     return;
   }
 
-  // As letras também não mudam
-  if (url.pathname.includes('/fontes/')) {
+  // As letras e o boneco também não mudam (se o boneco mudar, muda-se o nome da pasta)
+  if (url.pathname.includes('/fontes/') || url.pathname.includes('/boneco/')) {
     ev.respondWith(caches.match(pedido).then(g => g || fetch(pedido).then(r => {
       if (r && r.status === 200) { const c2 = r.clone(); caches.open(CACHE).then(c => c.put(pedido, c2)); }
       return r;
