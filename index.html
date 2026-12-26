@@ -1,4 +1,4 @@
-<!-- LINGUAI-VERSAO-76 · o boneco vive: lambe os lábios, pisca, fala e olha; já não pisca ao mudar de página · live -->
+<!-- LINGUAI-VERSAO-77 · falar dentro do jogo, sequência com amigo, histórias, pop-ups ao entrar · live -->
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -1470,6 +1470,61 @@ input,textarea,[contenteditable],.asst-bolha,#trSaida,.tv-seg,.cv-fala-t,.es-cor
 .xf-part svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;}
 #v-login .ggl + .ou{margin:16px 0 14px;}
 .b3 canvas.masc{background-image:none!important;}
+/* ── v77 · pop-ups, falar no jogo, amigos, histórias ── */
+.folha-fundo.pop-f{align-items:center;padding:20px;z-index:130;}
+.pop{position:relative;width:100%;max-width:370px;max-height:92vh;overflow:auto;background:#fff;color:#0A0A4A;border-radius:34px;padding:0 20px 14px;text-align:center;}
+.folha-fundo.pop-f > .pop{animation:popEntra .42s cubic-bezier(.3,1.35,.45,1);}
+@keyframes popEntra{from{opacity:0;transform:scale(.8) translateY(30px);}}
+.pop-cor{margin:0 -20px 18px;height:158px;background:var(--pc,#B8F12B);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.pop-cor canvas.masc{width:138px;--onda3:2;align-self:center;}
+.pop h2{font-size:26px;font-weight:800;line-height:1.12;letter-spacing:-.02em;text-wrap:balance;}
+.pop p{font-size:16px;line-height:1.45;margin:9px 0 18px;color:#3E4763;text-wrap:balance;}
+.pop .btn{min-height:60px;}
+.pop .lg-link{margin-top:4px;min-height:46px;font-size:15px;}
+.pop-av{position:absolute;left:18px;right:18px;top:20px;background:#fff;border-radius:20px;padding:11px 13px;display:flex;gap:11px;align-items:center;text-align:left;font-size:13.5px;line-height:1.3;animation:popAviso .6s .35s cubic-bezier(.3,1.4,.45,1) both;}
+.pop-av img{width:38px;height:38px;border-radius:11px;flex:0 0 auto;}.pop-av b{display:block;font-size:14.5px;}
+@keyframes popAviso{from{transform:translateY(-110px);}}
+.pop-cor.com-av{align-items:flex-end;height:186px;}.pop-cor.com-av canvas.masc{width:122px;align-self:flex-end;margin-bottom:-12px;}
+.pop ol{text-align:left;margin:4px 0 18px;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px;font-size:15.5px;line-height:1.35;}
+.pop ol li{display:flex;gap:11px;align-items:center;}.pop ol i{font-style:normal;font-weight:800;width:32px;height:32px;border-radius:11px;background:#E9F0D2;display:flex;align-items:center;justify-content:center;flex:0 0 auto;}
+#pwaBarra{display:none!important;}
+/* falar dentro do jogo */
+#v-modulo .x-falar .gr-palco{position:static;background:none;padding:2px 0 0;}
+.x-falar .gr-onda{height:56px;margin-bottom:10px;}
+.x-falar .gr-botao{width:92px;height:92px;}.x-falar .gr-espera{min-height:150px;}.x-falar .gr-espera .masc{display:none;}
+.fal-ouvi{background:#fff;border-radius:20px;padding:13px 16px;text-align:center;font-size:16px;line-height:1.4;margin-bottom:12px;}.fal-ouvi b{display:block;font-size:18px;}
+.xe-pr{display:inline-block;font-weight:700;font-size:16px;margin-top:10px;background:rgba(255,255,255,.5);border-radius:12px;padding:6px 12px;}
+/* amigos */
+.ami{background:#fff;border-radius:26px;padding:16px;margin-bottom:9px;}
+.ami h3{font-size:19px;font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:10px;}
+.ami > p{font-size:15px;line-height:1.45;color:#3E4763;margin:6px 0 13px;}
+.ami-l{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1.5px solid #EDF2DC;}
+.ami-l:first-of-type{border-top:0;}
+.ami-a{position:relative;width:46px;height:46px;flex:0 0 auto;border-radius:50%;background:var(--c);display:flex;align-items:center;justify-content:center;font:800 20px/1 'Outfit',system-ui,sans-serif;color:#0A0A4A;}
+.ami-a.ok::after{content:'';position:absolute;right:-3px;bottom:-3px;width:16px;height:16px;border-radius:50%;background:#2FBF8F;border:3px solid #fff;}
+.ami-t{flex:1;min-width:0;font-size:14px;line-height:1.3;color:#3E4763;}.ami-t b{display:block;font-size:16.5px;color:#0A0A4A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ami-n{font:800 24px/1 'Outfit',system-ui,sans-serif;text-align:center;flex:0 0 auto;}.ami-n small{display:block;font:600 11.5px/1 'Inter',sans-serif;margin-top:4px;color:#3E4763;}
+.ami-b{flex:0 0 auto;min-height:44px;padding:0 15px;border-radius:15px;background:#FFD12E;color:#0A0A4A;font-weight:700;font-size:14.5px;}.ami-b:disabled{background:#E9F0D2;}
+.ami .btn{margin-top:8px;}.ami-x{width:44px;height:44px;margin:-6px -8px -6px -4px;color:#5B6478;font-size:15px;flex:0 0 auto;}
+/* histórias */
+.p-historias{background:#FFD12E;}
+.hi-cab{background:#FFD12E;border-radius:28px;padding:20px 20px 18px;margin-bottom:14px;}.hi-cab h1{font-size:28px!important;}.hi-cab p{font-size:15.5px;margin-top:5px;}
+.hi-n{font-size:15px;font-weight:700;margin:18px 4px 9px;}
+.te.hi small{color:#3E4763;margin:3px 0 0;font-weight:500;}.te.hi.seguinte small{color:#D5D5F2;}.te.hi.seguinte{min-height:84px;font-size:20px;}
+.hi-f{display:flex;flex-direction:column;gap:11px;padding-bottom:14px;flex:1;}
+.hi-l{display:flex;gap:10px;align-items:flex-end;animation:hiEntra .36s cubic-bezier(.3,1.25,.45,1);}
+@keyframes hiEntra{from{opacity:0;transform:translateY(22px) scale(.94);}}
+.hi-l.d{flex-direction:row-reverse;}
+.hi-a{width:42px;height:42px;border-radius:50%;flex:0 0 auto;background:#7FC8FF;font:800 18px/1 'Outfit',system-ui,sans-serif;color:#0A0A4A;}.hi-l.d .hi-a{background:#FF7262;}
+.hi-a.a-falar{animation:bate .6s ease-in-out infinite;}
+.hi-b{background:#fff;border-radius:22px 22px 22px 6px;padding:13px 16px;max-width:calc(100% - 66px);text-align:left;color:#0A0A4A;font-size:18px;font-weight:600;line-height:1.32;}
+.hi-l.d .hi-b{border-radius:22px 22px 6px 22px;background:#DCEFFF;}
+.hi-b span{display:block;font-size:15px;font-weight:500;color:#3E4763;margin-top:6px;}
+.hi-b u{display:block;text-decoration:none;font-size:13px;font-weight:600;color:#5B6478;margin-top:6px;}
+.hi-q{background:#0A0A4A;color:#fff;border-radius:26px;padding:18px 16px 14px;animation:hiEntra .36s cubic-bezier(.3,1.25,.45,1);}.hi-q h2{font-size:20px;font-weight:700;margin-bottom:13px;text-wrap:balance;}
+.hi-q .xo-o{color:#0A0A4A;}
+.cn-hi{display:flex;flex-direction:column;gap:7px;}.cn-hi b{align-self:flex-start;background:#fff;border-radius:15px 15px 15px 4px;padding:8px 14px;font-size:15px;}.cn-hi b + b{align-self:flex-end;background:#0A0A4A;color:#fff;border-radius:15px 15px 4px 15px;}
+.pop:focus{outline:none;}
 </style>
 </head>
 <body>
@@ -1565,7 +1620,7 @@ try{ if(localStorage.getItem('linguai:token') && !sessionStorage.getItem('lingua
    │  Resend) estão nos segredos das Edge Functions.        │
    └────────────────────────────────────────────────────────┘ */
 // Aparece no fundo do ecrã de entrada, para se saber que versão está aberta
-const VERSAO_APP = '76';
+const VERSAO_APP = '77';
 
 const CFG = {
   google:true,         // entrada com Google (função linguai-google)
@@ -1660,6 +1715,7 @@ const RESERVA = {
   p_escrita:'Escrever', p_escrita_d:'Escreve. Mostramos os erros e como corrigir.',
   p_vocab:'Palavras com imagens', p_vocab_d:'Vê a imagem e escolhe a palavra.',
   p_traduz:'Tradutor', p_traduz_d:'Fala ou escreve. Nós traduzimos.',
+  p_historias:'Histórias', p_historias_d:'Conversas curtas para ouvir e perceber.',
   p_terra:'Línguas da nossa terra', p_terra_d:'Aprende Xichangana (língua bantu).',
   p_percurso:'O teu percurso', p_percurso_d:'90 lições com voz, do zero ao avançado.',
   x_pc_titulo:'O teu percurso', x_pc_para_que:'Para que precisas da língua?',
@@ -1858,6 +1914,7 @@ const EXTRA_PT = {
  "x_o_p_ja_esta_ativo": "O {p} já está ativo.",
  "x_um_numero_x_comeca_por_y": "Um número {x} começa por {y}."
 };
+Object.assign(RESERVA, {v77_0:"Instala a Linguai", v77_1:"Instalar agora", v77_2:"Fica no teu telemóvel, como o WhatsApp. Abre mais depressa e gasta menos dados.", v77_3:"Ativa as notificações", v77_4:"Ativar notificações", v77_5:"Lembramos-te da lição às 18h e avisamos quando um amigo estiver à tua espera.", v77_6:"Agora não", v77_7:"Percebi", v77_8:"Estudar com amigos", v77_9:"Convida alguém. Cada dia em que os dois estudam conta, e um puxa pelo outro.", v77_10:"Convidar um amigo", v77_11:"Convidar outro amigo", v77_12:"Hoje já estudaram os dois", v77_13:"Hoje ainda ninguém estudou", v77_14:"Avisar", v77_15:"Avisado", v77_16:"Diz em voz alta", v77_17:"Não posso falar agora", v77_18:"Tenta mais uma vez, devagar.", v77_19:"Difícil, não é? Voltamos a ela já a seguir.", v77_20:"Ouve uma história", v77_21:"Cada dia em que os dois estudam conta. Quem faltar parte a sequência.", v77_22:"Sim, vamos juntos"});
 Object.assign(RESERVA, {v75_0:"Saltar a lição", v75_1:"A abrir a tua primeira lição…", v75_2:"Continuar com Google", v75_3:"Usar o meu email", v75_4:"ou com o teu email", v75_5:"Aprendeste 3 frases. Cria a conta para guardares os teus pontos e continuares.", v75_6:"Tenta outra vez", v75_7:"Porquê?", v75_8:"Partilhar o meu dia", v75_9:"Ganhaste um dia de folga!", v75_10:"A folga salvou-te!", v75_11:"Tens 1 folga: podes falhar um dia", v75_12:"Tens 2 folgas: podes falhar dois dias", v75_13:"Sem folgas. Ganhas uma a cada 5 dias", v75_14:"Como queres pagar?", v75_15:"Toca num para abrir o pagamento.", v75_16:"O teu último", v75_17:"O pagamento não abriu. Tenta outra vez.", v75_18:"Estás sem internet. Liga os dados e tenta outra vez."});
 Object.assign(RESERVA, EXTRA_PT);
 RESERVA.x_confirma_telemovel = 'Confirma o pagamento no teu telemóvel';
@@ -2224,6 +2281,7 @@ const ICONES = {
 const PRATICAS = [
   {id:'percurso', cls:'p-percurso', cor:'#0E7C86', k:'p_percurso', ic:'<path d="M5 20V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v14"/><path d="M9 8h6M9 12h6M9 16h3"/>'},
   {id:'licoes',   cls:'p-licoes',   cor:'#6B5AD6', k:'p_licoes',  ic:'<path d="M3 5h7a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H3zM21 5h-7a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h7z"/>'},
+  {id:'historias', cls:'p-historias', cor:'#0A0A4A', k:'p_historias', ic:'<path d="M4 5h11a3 3 0 0 1 3 3v3a3 3 0 0 1-3 3H9l-4 3.500V14a2 2 0 0 1-1-2z"/><path d="M20 11v6a2 2 0 0 1-2 2h-6"/>'},
   {id:'conversa', cls:'p-conversa', cor:'#2E8F66', k:'p_conversa', ic:'<rect x="3" y="4.5" width="18" height="13" rx="3"/><path d="m8 20.5 3-3h3"/>'},
   {id:'verbos',   cls:'p-verbos',   cor:'#C4564A', k:'p_verbos', ic:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9.5a4 4 0 0 1 0 5"/>'},
   {id:'escrita',  cls:'p-escrita',  cor:'#B8860B', k:'p_escrita', ic:'<path d="m4 20 4-1L20 7l-3-3L5 16z"/>'},
@@ -2264,20 +2322,21 @@ const Ecras = {
       <div id="guiaLugar"></div>
       <button class="in-meta" id="barraMeta"><div><b>${pct}%</b><span>${metaFeita ? '✓ ' + t('meta_feita') : t('meta_hoje')}<br>${Jogo.e.xpHoje} de ${meta.xp} pontos</span></div>
         <div class="barra"><div class="barra-fill" id="barraFill"></div></div></button>
+      <div id="amigosInicio"></div>
       ${Missoes.html()}
 
       <div class="seccao-titulo">${t('praticar')}</div>
       <div id="atalhoRapido"></div>
       <div style="height:9px"></div>
       <div id="instCartao">${Instalar.cartao()}</div>
-      <div class="av-lugar" data-onde="inicio">${Avisos.convite()}</div>`;
+      `;
 
     requestAnimationFrame(() => {
       const f = document.getElementById('barraFill');
       if(f) f.style.width = pct + '%';
     });
 
-    Avisos.ligarCartao();
+    Amigos.pintar(); Amigos.buscar();
 
     alvo.querySelector('#btnEstudar').onclick = () => Estudo.agora();
     Guia.pintar();
@@ -2325,6 +2384,7 @@ const Ecras = {
       <div class="hoje"><div class="hoje-l">${Leque.svg()}</div>
         <h2>${Jogo.e.sequencia} ${Jogo.e.sequencia === 1 ? 'dia seguido' : 'dias seguidos'}</h2>
         <p>Estuda 7 dias e ganhas ${Missoes.SEMANA} pontos.</p>${Jogo.folgaHTML()}</div>
+      <div id="amigosPerfil"></div>
 
       <div class="cartao">
         <button class="pf-idioma" data-trocar="destino"><span><small>Quero aprender</small>${dst.b} ${dst.n}</span><u>Trocar</u></button>
@@ -2339,6 +2399,7 @@ const Ecras = {
       ${Certificado.cartao()}
       <button class="btn btn-calmo" id="perfSair">Sair da conta</button>`;
 
+    Amigos.pintar(); Amigos.buscar(); Amigos.codigo();
     Avisos.ligarCartao();
     Certificado.ligar();
     Convites.pintar('conviteCartao');
@@ -2520,6 +2581,7 @@ const Rota = {
       traduz:  () => Tradutor.abrir(),
       vocab:   () => Vocabulario.abrir(),
       conversa:() => Conversa.abrir(),
+      historias:() => Historias.abrir(),
       terra:   () => Terra.abrir()
     };
     if(modulos[id]) return modulos[id]();
@@ -2996,7 +3058,8 @@ const Entrada = {
     Rota.ir('inicio');
     Interface.vigiar();
     Avisos.iniciar();
-    if(Estudo.nivel()) Estudo.agora();        // entra logo na primeira lição
+    // convite do amigo, instalar e notificações; depois entra logo na primeira lição
+    Boas.aoEntrar().then(() => { if(Estado.vista === 'inicio' && Estudo.nivel()) Estudo.agora(); });
   }
 };
 
@@ -3789,7 +3852,9 @@ const Minutos = {
 const Convites = {
   // Guarda o código que veio no link (?convite=XXXX) até a conta ser criada
   lerDoLink(q){
-    const cv = String(q.get('convite') || '').replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 12);
+    const am = String(q.get('amigo') || '').replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 12);
+    if(am) try{ localStorage.setItem('linguai:amigo', am); }catch(e){}
+    const cv = String(q.get('convite') || q.get('amigo') || '').replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 12);
     if(cv){ try{ localStorage.setItem('linguai:convite', cv); }catch(e){} }
     return cv;
   },
@@ -4072,21 +4137,8 @@ const Avisos = {
     if(x) x.onclick = () => this.testar(x);
   },
 
-  // Convite discreto, depois de uma sequência começar
-  convidar(){
-    if(!this.porPerguntar() || Jogo.e.sequencia < 1 || document.querySelector('.folha-fundo') || document.body.classList.contains('em-exercicio')) return;
-    try{ if(localStorage.getItem('linguai:semAvisos') === 'sim') return; }catch(e){}
-    const f = document.createElement('div');
-    f.className = 'folha-fundo';
-    f.innerHTML = `<div class="folha" style="text-align:center;padding-top:28px;">
-      <div style="font-family:'Outfit',system-ui,sans-serif;font-size:22px;font-weight:700;margin-bottom:8px;">Queres um lembrete?</div>
-      <p style="font-size:15px;color:var(--texto-suave);line-height:1.5;margin-bottom:22px;">Avisamos-te às 18h, se ainda não estudaste.</p>
-      <button class="btn" id="avSim">Sim, avisa-me</button>
-      <button class="lg-link" id="avNao">Agora não</button></div>`;
-    document.body.appendChild(f);
-    f.querySelector('#avSim').onclick = () => { f.remove(); this.pedir(); };
-    f.querySelector('#avNao').onclick = () => { f.remove(); try{ localStorage.setItem('linguai:semAvisos', 'sim'); }catch(e){} };
-  }
+  // Depois de uma lição, se ainda não ligou
+  convidar(){ if(Jogo.e.sequencia && Boas.livre()) Boas.avisos(); }
 };
 
 
@@ -4278,7 +4330,7 @@ const Memoria = {
 const Nuvem = {
   // O telemóvel mudou de dono: o progresso de um não passa para o outro
   dono(id){ try{ const d = localStorage.getItem('linguai:dono'); if(d && d !== id) Object.values(this.CH).forEach(k => localStorage.removeItem(k)); localStorage.setItem('linguai:dono', id); }catch(e){} },
-  CH:{feitos:'linguai:temasFeitos', mem:'linguai:memoria', terra:'linguai:terra', guia:'linguai:guia', provas:'linguai:provas'},
+  CH:{feitos:'linguai:temasFeitos', mem:'linguai:memoria', terra:'linguai:terra', guia:'linguai:guia', provas:'linguai:provas', historias:'linguai:historias'},
   t:null, FN:'linguai-licao',
   local(){ const d = {}; for(const k in this.CH) try{ const v = localStorage.getItem(this.CH[k]); if(v) d[k] = JSON.parse(v); }catch(e){} return d; },
   marcar(){ clearTimeout(this.t); this.t = setTimeout(() => this.enviar(), 3500); },
@@ -4286,7 +4338,7 @@ const Nuvem = {
   juntar(a, b){          // a = deste telemóvel, b = do servidor
     const r = Object.assign({}, b, a), uniao = (x, y) => [...new Set([...(x || []), ...(y || [])])];
     r.feitos = {}; [a.feitos, b.feitos].forEach(f => { for(const k in f || {}) r.feitos[k] = uniao(r.feitos[k], f[k]); });
-    r.terra = uniao(a.terra, b.terra);
+    r.terra = uniao(a.terra, b.terra); r.historias = uniao(a.historias, b.historias);
     r.provas = Object.assign({}, b.provas, a.provas);
     if(a.guia || b.guia) r.guia = Object.assign({}, b.guia, a.guia, {f:uniao((a.guia || {}).f, (b.guia || {}).f)});
     r.mem = {};
@@ -5462,9 +5514,9 @@ const Estatisticas = {
    ══════════════════════════════════════════════════════════ */
 const Exercicios = {
   lista:[], idx:0, acertos:0, erros:[], licao:null, serie:0, maior:0, revisao:false,
-  COR:{traduzir:'#FFD12E', dizer:'#7FC8FF', completar:'#C2A8FF', ouvir:'#0A0A4A', ordenar:'#FF7262', pares:'#7FC8FF'},
-  PISTA:{traduzir:'Toca na resposta certa.', dizer:'Toca na resposta certa.', completar:'Toca na palavra que falta.', ouvir:'Toca no altifalante para ouvir outra vez. Depois escolhe a frase.', ordenar:'Toca nas palavras, pela ordem certa.', pares:'Toca numa frase e depois na tradução dela.'},
-  NOME:{traduzir:'O que significa?', dizer:'Como se diz?', completar:'Que palavra falta?', ouvir:'O que ouviste?', ordenar:'Põe por ordem', pares:'Junta os pares'},
+  COR:{falar:'#FF9F1C', traduzir:'#FFD12E', dizer:'#7FC8FF', completar:'#C2A8FF', ouvir:'#0A0A4A', ordenar:'#FF7262', pares:'#7FC8FF'},
+  PISTA:{falar:'', traduzir:'Toca na resposta certa.', dizer:'Toca na resposta certa.', completar:'Toca na palavra que falta.', ouvir:'Toca no altifalante para ouvir outra vez. Depois escolhe a frase.', ordenar:'Toca nas palavras, pela ordem certa.', pares:'Toca numa frase e depois na tradução dela.'},
+  NOME:{falar:'Diz em voz alta', traduzir:'O que significa?', dizer:'Como se diz?', completar:'Que palavra falta?', ouvir:'O que ouviste?', ordenar:'Põe por ordem', pares:'Junta os pares'},
 
   baralhar(a){
     const c = a.slice();
@@ -5478,6 +5530,11 @@ const Exercicios = {
   // Só há exercícios de ouvir se o telemóvel tiver voz para esta língua
   temVoz(){
     try{ return speechSynthesis.getVoices().some(v => v.lang.toLowerCase().startsWith(Estado.destino)); }catch(e){ return false; }
+  },
+
+  podeFalar(){
+    if(!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder && navigator.onLine)) return false;
+    try{ return Date.now() > Number(localStorage.getItem('linguai:semFalar') || 0); }catch(e){ return true; }
   },
 
   // Constrói 8 exercícios variados a partir das frases
@@ -5495,16 +5552,23 @@ const Exercicios = {
     const outras = (certa, campo) => [...new Set(this.baralhar(fr.filter(f => f !== certa)).map(campo))].filter(x => x !== campo(certa)).slice(0, 3);
     const n = licao.prova ? 15 : 8, voz = x => !licao.terra && (!!Vozes.url(x) || this.temVoz());
     const base = this.baralhar(fr); while(base.length < n) base.push(...this.baralhar(fr)); base.length = n;
-    const ordem = ['traduzir', 'pares', 'completar', 'ouvir', 'ordenar', 'dizer', 'completar', 'ordenar'];
+    const ordem = ['traduzir', 'pares', 'completar', 'ouvir', 'falar', 'dizer', 'completar', 'ordenar'], fala = !licao.terra && !licao.prova && this.podeFalar();
 
     this.lista = base.map((f, i) => {
       let tipo = ordem[i % 8];
       if(tipo === 'pares' && licao.prova) tipo = 'dizer';
       const palavras = alvo(f).trim().split(/\s+/);
+      if(tipo === 'falar' && (!fala || palavras.length > 10)) tipo = 'ordenar';
       if(tipo === 'ordenar' && (palavras.length < 3 || palavras.length > 9)) tipo = 'dizer';
       if(tipo === 'ouvir' && !voz(alvo(f))) tipo = 'traduzir';
       if(tipo === 'completar' && palavras.length < 2) tipo = 'dizer';
       const e = {tipo, alvo:alvo(f), origem:origem(f)};
+      if(tipo === 'falar'){
+        e.enunciado = e.alvo; e.pron = f.pronuncia || '';
+        // Se não puder falar agora, ou para rever no fim, a mesma frase em "Como se diz?"
+        e.outra = {tipo:'dizer', alvo:e.alvo, origem:e.origem, enunciado:e.origem, certo:e.alvo, opcoes:this.baralhar([e.alvo, ...outras(f, alvo)])};
+        return e;
+      }
 
       if(tipo === 'traduzir'){ e.enunciado = e.alvo; e.certo = e.origem; e.opcoes = this.baralhar([e.certo, ...outras(f, origem)]); }
       else if(tipo === 'dizer'){ e.enunciado = e.origem; e.certo = e.alvo; e.opcoes = this.baralhar([e.certo, ...outras(f, alvo)]); }
@@ -5569,9 +5633,9 @@ const Exercicios = {
         <div class="xe-t"><h2>${this.NOME[e.tipo]}</h2>${Mascote.svg(e.tipo === 'ouvir' ? 'fala' : '')}</div>
         ${e.tipo === 'ouvir' ? `<button class="xe-som" id="exSom" aria-label="Ouvir outra vez">${seta}</button>`
           : e.tipo === 'pares' ? ''
-          : `<div class="xe-f" data-conteudo>${texto}</div>${e.tipo === 'completar' ? `<p data-conteudo>${escHTML(e.origem)}</p>` : ''}${e.tipo === 'traduzir' && !this.licao.terra ? `<button class="xe-ouve" id="exSom">${seta}Ouvir</button>` : ''}`}
+          : `<div class="xe-f" data-conteudo>${texto}</div>${e.tipo === 'completar' || e.tipo === 'falar' ? `<p data-conteudo>${escHTML(e.origem)}</p>` : ''}${e.pron ? `<div><span class="xe-pr" data-conteudo>${escHTML(e.pron)}</span></div>` : ''}${['traduzir', 'falar'].includes(e.tipo) && !this.licao.terra ? `<button class="xe-ouve" id="exSom">${seta}Ouvir</button>` : ''}`}
       </div>
-      <p class="pista">${this.PISTA[e.tipo]}</p>
+      ${this.PISTA[e.tipo] ? `<p class="pista">${this.PISTA[e.tipo]}</p>` : ''}
       <div id="exOpcoes" class="xo x-${e.tipo}" data-conteudo>${this.corpo(e)}</div>
       <div id="exReacao"></div></div>`;
     document.body.classList.add('em-exercicio');
@@ -5581,6 +5645,7 @@ const Exercicios = {
     const som = document.getElementById('exSom');
     if(som){ som.onclick = () => Licoes.falar(e.alvo); if(e.tipo === 'ouvir') setTimeout(() => this.lista[this.idx] === e && !this.fechado && Licoes.falar(e.alvo), 420); }
     if(e.tipo === 'ordenar') this.ligarOrdem(e);
+    else if(e.tipo === 'falar') this.ligarFala(e);
     else if(e.tipo === 'pares') this.ligarPares(e);
     else document.querySelectorAll('#exOpcoes [data-op]').forEach(b => {
       b.onclick = () => this.responder(e.opcoes[Number(b.dataset.op)], b);
@@ -5588,12 +5653,38 @@ const Exercicios = {
   },
 
   corpo(e){
+    if(e.tipo === 'falar') return `<div id="grRever"></div><div class="gr-palco"><canvas id="grOnda" class="gr-onda"></canvas>
+      <button class="gr-botao" id="grBotao" aria-label="Gravar"><svg viewBox="0 0 24 24" fill="#fff" width="30" height="30"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3z"/><path d="M18 11a6 6 0 0 1-12 0H4a8 8 0 0 0 7 7.9V22h2v-3.1A8 8 0 0 0 20 11z"/></svg><svg viewBox="0 0 24 24" fill="#B8F12B" width="32" height="32"><rect x="5" y="5" width="14" height="14" rx="4"/></svg></button>
+      <div class="gr-dica" id="grDica">Toca no botão vermelho e diz a frase em voz alta.</div></div><button class="lg-link" id="exSemFala">Não posso falar agora</button>`;
     if(e.tipo === 'ordenar') return `<div class="xo-linha" id="exLinha"></div><div class="xo-banco">${e.pecas.map((p, i) => `<span class="xo-lugar"><button class="xo-p" data-p="${i}">${escHTML(p)}</button></span>`).join('')}</div><button class="btn pe" id="exVer" disabled>Verificar</button>`;
     if(e.tipo === 'pares'){
       const lado = k => this.baralhar(e.pares.map((p, i) => i)).map((i, n) => `<button class="xo-par" data-lado="${k}" data-i="${i}" style="--n:${n}">${escHTML(e.pares[i][k])}</button>`).join('');
       return `<div>${lado(0)}</div><div>${lado(1)}</div>`;
     }
     return e.opcoes.map((o, i) => `<button class="xo-o" data-op="${i}" style="--n:${i}"><i>${'ABCD'[i]}</i><span>${escHTML(o)}</span></button>`).join('');
+  },
+
+  // Falar: usa o gravador da app, mas a nota fica aqui. À segunda falha segue-se em frente
+  ligarFala(e){
+    const G = Gravacao, eu = () => this.lista[this.idx] === e && !this.fechado;
+    let vezes = 0;
+    G.frase = {alvo:e.alvo, origem:e.origem}; G.licao = null; G.idx = -1; G.blob = null;
+    G.aoNota = (p, feedback, ouvi) => {
+      if(!eu()) return;
+      const rever = document.getElementById('grRever'), palco = document.querySelector('.gr-palco');
+      if(p >= 50 || ++vezes > 1){ rever.innerHTML = ''; e.nota = p; return this.fechar(p >= 50, e); }
+      palco.hidden = false;
+      rever.innerHTML = `<div class="fal-ouvi">${ouvi ? `Ouvi: <b data-conteudo>${escHTML(ouvi)}</b>` : '<b>Não percebi bem.</b>'}Tenta mais uma vez, devagar.</div>`;
+      G.dizer('Toca no botão vermelho e repete.');
+      Som.errado(); Gestos.vibrar([30, 50, 30]);
+      const m = document.querySelector('.xe .masc'); Mascote.humor(m, 'aflito', 2600); Mascote.gesto(m, 'nao', 600);
+    };
+    document.getElementById('grBotao').onclick = () => { if(eu()) G.alternar(); };
+    document.getElementById('exSemFala').onclick = () => {
+      G.largar();
+      try{ localStorage.setItem('linguai:semFalar', String(Date.now() + 9e5)); }catch(x){}      // 15 minutos sem pedir para falar
+      this.lista[this.idx] = e.outra; this.ver();
+    };
   },
 
   // Tocar numa palavra leva-a para a frase; tocar outra vez devolve-a
@@ -5651,11 +5742,17 @@ const Exercicios = {
 
   fechar(certo, e, pares){
     this.fechado = true;
+    const fala = e.tipo === 'falar';
+    if(fala){
+      const s = document.getElementById('exSemFala'); if(s) s.remove();
+      // conta para a missão "Grava a tua voz"
+      const h = Jogo.hoje(); if(!Jogo.e.fez || Jogo.e.fez.dia !== h) Jogo.e.fez = {dia:h}; Jogo.e.fez.gravacao = 1;
+    }
     if(!this.revisao){
       if(certo) this.acertos++;
       else{
-        this.erros.push(pares ? {e} : {e, pergunta:e.tipo === 'ouvir' ? e.origem : e.enunciado, dado:this.dado, certo:e.certo});
-        if(!this.licao.prova) this.lista.push(e);        // volta no fim, para acabar a acertar
+        this.erros.push(pares || e.tipo === 'falar' ? {e} : {e, pergunta:e.tipo === 'ouvir' ? e.origem : e.enunciado, dado:this.dado, certo:e.certo});
+        if(!this.licao.prova) this.lista.push(e.outra || e);        // volta no fim, para acabar a acertar
       }
     }
     this.serie = certo ? this.serie + 1 : 0;
@@ -5675,9 +5772,9 @@ const Exercicios = {
     const bons = ['Certo!', 'Isso mesmo!', 'Boa!', 'Muito bem!'], mais = this.idx + 1 < this.lista.length;
     document.getElementById('exReacao').innerHTML = `
       <div class="xr ${certo ? 'boa' : 'ma'}" role="status"><div class="xr-i">
-        <b>${certo ? (this.serie > 2 ? this.serie + ' seguidas!' : bons[this.idx % 4]) : pares ? 'Quase! Vais ver estes outra vez.' : 'A resposta certa é:'}</b>
-        ${pares ? '' : `<p data-conteudo>${certo ? escHTML(e.tipo === 'traduzir' || e.tipo === 'completar' ? e.origem : e.tipo === 'ouvir' ? e.origem : e.alvo) : escHTML(e.certo)}</p>`}
-        ${certo || pares || this.licao.prova || this.licao.terra ? '' : '<button class="xr-pq" id="exPq" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9a3 3 0 1 1 4.500 2.600c-1 .6-1.500 1.200-1.500 2.400M12 17.500v.01"/></svg><span>Porquê?</span></button>'}
+        <b>${fala ? (certo ? `${this.serie > 2 ? this.serie + ' seguidas! ' : e.nota >= 75 ? 'Muito bem dito! ' : 'Boa! '}${e.nota} de 100` : 'Difícil, não é? Voltamos a ela já a seguir.') : certo ? (this.serie > 2 ? this.serie + ' seguidas!' : bons[this.idx % 4]) : pares ? 'Quase! Vais ver estes outra vez.' : 'A resposta certa é:'}</b>
+        ${pares || fala && !certo ? '' : `<p data-conteudo>${fala ? escHTML(e.origem) : certo ? escHTML(e.tipo === 'traduzir' || e.tipo === 'completar' ? e.origem : e.tipo === 'ouvir' ? e.origem : e.alvo) : escHTML(e.certo)}</p>`}
+        ${certo || pares || fala || this.licao.prova || this.licao.terra ? '' : '<button class="xr-pq" id="exPq" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9a3 3 0 1 1 4.500 2.600c-1 .6-1.500 1.200-1.500 2.400M12 17.500v.01"/></svg><span>Porquê?</span></button>'}
         <button class="btn" id="exProx">${mais ? 'Seguinte' : 'Ver resultado'}</button></div></div>`;
     const pq = document.getElementById('exPq'), dado = this.dado;
     if(pq) pq.onclick = () => {
@@ -5820,8 +5917,9 @@ const Missoes = {
     const extra = [
       {id:'vocabulario', n:'Vê palavras com imagens', ir:'vocab'},
       {id:'conversa',    n:'Fala com a professora',   ir:'conversa'},
-      {id:'escrita',     n:'Escreve um texto curto',  ir:'escrita'}
-    ][new Date().getDate() % 3];
+      {id:'escrita',     n:'Escreve um texto curto',  ir:'escrita'},
+      {id:'historia',    n:'Ouve uma história',       ir:'historias'}
+    ][new Date().getDate() % (Estado.origem === 'pt' ? 4 : 3)];
     // Quando há frases à espera de revisão, a revisão passa à frente
     const f = Jogo.e.fez && Jogo.e.fez.dia === Jogo.hoje() ? Jogo.e.fez : {};
     return [{id:'exercicio', n:'Faz uma lição', ir:''}, f.revisao || Memoria.hoje() > 3 ? {id:'revisao', n:'Revê o que já aprendeste', ir:'rever'} : {id:'gravacao', n:'Grava a tua voz', ir:'voz'}, extra];
@@ -6128,6 +6226,7 @@ const Baralho = {
     return {
       percurso:`<div class="cn cn-perc">${[1,2,3,4,5].map(i => `<i style="--n:${i}">${i < 5 ? i : '<svg viewBox="0 0 24 24"><path d="M7 21V4h11l-2.500 4L18 12H7"/></svg>'}</i>`).join('<u></u>')}</div>`,
       licoes:`<div class="cn cn-lic"><span class="cn-vira"><b>${la}</b><b>${ca}</b></span></div>`,
+      historias:`<div class="cn cn-hi"><b>${la}!</b><b>${la}!</b></div>`,
       conversa:`<div class="cn cn-conv"><span class="a">${la}!</span><span class="b"><i></i><i></i><i></i></span><span class="c">${la}!</span></div>`,
       verbos:`<div class="cn cn-verb"><span>eu</span><em><b>falo</b><b>falei</b><b>falarei</b><b>falo</b></em></div>`,
       escrita:`<div class="cn cn-esc"><span>Eu <s>gosta</s> <b>gosto</b> de ler</span></div>`,
@@ -6139,7 +6238,7 @@ const Baralho = {
 
   pintar(raiz){
     const ab = this.aberto();
-    raiz.innerHTML = `<div class="ba-m">${PRATICAS.map((p, i) => `
+    raiz.innerHTML = `<div class="ba-m">${PRATICAS.filter(p => p.id !== 'historias' || Estado.origem === 'pt').map((p, i) => `
       <section class="bc ${p.cls} ${p.id === ab ? 'on' : ''}" data-card="${p.id}" style="--i:${i};z-index:${i + 1}">
         <button class="bc-t" aria-expanded="${p.id === ab}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${p.ic}</svg><span>${t(p.k)}</span></button>
         <div class="bc-d" ${p.id === ab ? '' : 'inert'}><p>${t(p.k + '_d')}</p><div data-conteudo>${this.cena(p.id)}</div>
@@ -6168,7 +6267,7 @@ const Baralho = {
    ══════════════════════════════════════════════════════════ */
 const XP_POR = {
   licao:20, exercicio_base:10, exercicio_certo:3,
-  gravacao:15, conversa:30, escrita:25, vocabulario:12
+  gravacao:15, historia:20, conversa:30, escrita:25, vocabulario:12
 };
 
 const CONQUISTAS = [
@@ -6259,6 +6358,7 @@ const Jogo = {
     else if(tipo === 'conversa'){   xp = XP_POR.conversa; this.e.conversas++; }
     else if(tipo === 'escrita'){    xp = XP_POR.escrita;  this.e.escritas++; }
     else if(tipo === 'vocabulario') xp = XP_POR.vocabulario;
+    else if(tipo === 'historia')    xp = XP_POR.historia;
 
     // Sequência: conta o dia assim que há atividade
     const h = this.hoje();
@@ -6267,7 +6367,7 @@ const Jogo = {
       this.e.sequencia++; this.e.ultimoDia = h;
       if(this.e.sequencia % 5 === 0 && this.folgas() < 2){ this.e.folgas = this.folgas() + 1; aviso = 'Ganhaste um dia de folga!'; }
     }
-    this.e.dias = (this.e.dias || []).filter(d => d !== h).slice(-40).concat(h);
+    this.e.dias = (this.e.dias || []).filter(d => d !== h).slice(-400).concat(h);
 
     // Missões do dia e leque da semana dão prémio uma só vez
     if(!this.e.fez || this.e.fez.dia !== h) this.e.fez = {dia:h};
@@ -6619,6 +6719,232 @@ const Partilha = {
   }
 };
 
+/* ══ POP-UP ══ uma janela no meio do ecrã, uma decisão de cada vez. Devolve true se disse que sim */
+const Pop = {
+  abrir(o){
+    return new Promise(ok => {
+      const f = document.createElement('div');
+      f.className = 'folha-fundo pop-f'; f.dataset.semGesto = '';
+      f.innerHTML = `<div class="pop" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="popT"><div class="pop-cor ${o.topo ? 'com-av' : ''}" style="--pc:${o.cor || '#B8F12B'}">${Mascote.svg(o.cara || '', 'data-alegre="1"')}${o.topo || ''}</div>
+        <h2 id="popT">${o.t}</h2>${o.html || `<p>${o.d}</p>`}
+        ${o.sim ? `<button class="btn" id="popSim">${o.sim}</button>` : ''}<button class="${o.sim ? 'lg-link' : 'btn'}" id="popNao">${o.nao || 'Agora não'}</button></div>`;
+      document.body.appendChild(f);
+      const sai = r => { f.remove(); ok(r); };
+      // o pedido do telemóvel tem de sair no próprio toque
+      if(o.sim) f.querySelector('#popSim').onclick = async e => {
+        const b = e.currentTarget; b.disabled = true; b.textContent = 'Um momento…';
+        try{ await (o.faz && o.faz()); }catch(x){} sai(true);
+      };
+      f.querySelector('#popNao').onclick = () => sai(false);
+      f.firstElementChild.focus({preventScroll:true});
+    });
+  }
+};
+
+/* ══ LOGO A SEGUIR A ENTRAR ══ convite de um amigo, instalar, notificações */
+const Boas = {
+  foi:false,
+  // de quanto em quanto tempo se volta a perguntar: todos os dias; depois de 3 "agora não", uma vez por semana
+  pode(k){ try{ const x = JSON.parse(localStorage.getItem('linguai:pop:' + k) || '{}'); return Date.now() - (x.t || 0) > (x.n >= 3 ? 7 : 1) * 864e5 - 36e5; }catch(e){ return true; } },
+  nota(k){ try{ const x = JSON.parse(localStorage.getItem('linguai:pop:' + k) || '{}'); localStorage.setItem('linguai:pop:' + k, JSON.stringify({t:Date.now(), n:(x.n || 0) + 1})); }catch(e){} },
+  ja(k){ try{ return !!localStorage.getItem('linguai:pop:' + k); }catch(e){ return false; } },
+  livre(){ return !document.querySelector('.folha-fundo') && !document.getElementById('splash') && !document.body.classList.contains('em-exercicio') && !document.body.classList.contains('em-login'); },
+
+  async aoEntrar(){
+    if(this.foi) return; this.foi = true;
+    for(let i = 0; i < 40 && document.getElementById('splash'); i++) await new Promise(r => setTimeout(r, 150));
+    for(const passo of ['amigo', 'instalar', 'avisos']) if(this.livre() && await this[passo]() === 'espera') await new Promise(r => setTimeout(r, 2300));      // deixa ler o recado
+  },
+
+  async amigo(){
+    let c = ''; try{ c = localStorage.getItem('linguai:amigo') || ''; }catch(e){}
+    if(!c) return;
+    let r; try{ r = await Rede.noutra(Avisos.FN, 'amigo_ver', {codigo:c}); }catch(e){ return; }
+    const larga = () => { try{ localStorage.removeItem('linguai:amigo'); }catch(e){} };
+    if(r.cod !== 200){ larga(); if(r.ja) Toast.mostrar(`Já estudas com ${r.nome}.`); return; }
+    if(!this.livre()) return;
+    const sim = await Pop.abrir({cor:'#FFD12E', t:`Estudar com ${escHTML(r.nome)}?`, d:'Cada dia em que os dois estudam conta. Quem faltar parte a sequência.', sim:'Sim, vamos juntos', faz:async () => {
+      const x = await Rede.noutra(Avisos.FN, 'amigo_aceitar', {codigo:c}).catch(() => ({}));
+      Toast.mostrar(x.cod === 200 ? `Combinado! Tu e ${x.nome} começam hoje.` : x.cheio ? 'Já não há lugar: cada pessoa pode ter 5 amigos.' : 'Não consegui ligar-vos. Abre o convite outra vez.');
+      if(x.cod === 200) Amigos.buscar();
+    }});
+    larga(); return sim ? 'espera' : '';
+  },
+
+  async instalar(){
+    if(Instalar.dentro() || !this.pode('inst')) return;
+    const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    for(let i = 0; i < 8 && !convitePWA && !ios; i++) await new Promise(r => setTimeout(r, 150));
+    if(!convitePWA && !ios || !this.livre()) return;
+    this.nota('inst');
+    if(ios) return Pop.abrir({t:'Põe a Linguai no teu iPhone', html:'<ol><li><i>1</i><span>Toca em <b>Partilhar</b>, em baixo no Safari.</span></li><li><i>2</i><span>Escolhe <b>Adicionar ao ecrã principal</b>.</span></li><li><i>3</i><span>Abre a Linguai pelo novo ícone.</span></li></ol>', nao:'Percebi'});
+    await Pop.abrir({t:'Instala a Linguai', d:'Fica no teu telemóvel, como o WhatsApp. Abre mais depressa e gasta menos dados.', sim:'Instalar agora', faz:() => Instalar.pedir()});
+  },
+
+  async avisos(){
+    const topo = `<div class="pop-av"><img src="icone-192.png" alt=""><div><b>Hora da tua lição</b>Cinco minutos chegam. Vamos?</div></div>`;
+    if(Avisos.desligado() || !this.pode('av')) return;
+    if(Avisos.recusada()){
+      if(!this.ja('av')) return;              // nunca lhe perguntámos nós: fica só a explicação no Perfil
+      this.nota('av');
+      return Pop.abrir({cor:'#7FC8FF', topo, t:'As notificações estão bloqueadas', d:Instalar.dentro() ? 'Para as ativares: definições do telemóvel, Aplicações, Linguai, Notificações.' : 'Para as ativares: toca no sinal ao lado do endereço, lá em cima, e permite as notificações.', nao:'Percebi'});
+    }
+    if(!Avisos.porPerguntar()) return;
+    this.nota('av');
+    await Pop.abrir({cor:'#7FC8FF', topo, t:'Ativa as notificações', d:'Lembramos-te da lição às 18h e avisamos quando um amigo estiver à tua espera.', sim:'Ativar notificações', faz:async () => {
+      const ok = await Avisos.pedir();
+      if(ok && Avisos.sub) Rede.noutra(Avisos.FN, 'testar', {endpoint:Avisos.sub.endpoint}).catch(() => {});
+    }});
+  }
+};
+
+/* ══ SEQUÊNCIA COM UM AMIGO ══ conta os dias em que os dois estudaram */
+const Amigos = {
+  CORES:['#FFD12E', '#7FC8FF', '#C2A8FF', '#FF7262', '#B8F12B'],
+  guardados(){ try{ return JSON.parse(localStorage.getItem('linguai:amigos') || '[]') || []; }catch(e){ return []; } },
+  async buscar(){
+    try{
+      const r = await Rede.noutra(Avisos.FN, 'amigos', {hoje:Jogo.hoje()});
+      if(!Array.isArray(r.amigos)) return;
+      localStorage.setItem('linguai:amigos', JSON.stringify(r.amigos));
+      this.pintar();
+    }catch(e){}
+  },
+  estado(a){ return a.eu && a.ele ? 'Hoje já estudaram os dois' : a.eu ? `Falta ${a.nome} estudar hoje` : a.ele ? `${a.nome} já estudou. Faltas tu!` : 'Hoje ainda ninguém estudou'; },
+  linha(a, i, tudo){
+    const n = escHTML(a.nome), avisa = a.eu && !a.ele;
+    return `<div class="ami-l"><span class="ami-a ${a.ele ? 'ok' : ''}" style="--c:${this.CORES[i % 5]}" data-conteudo>${n.charAt(0).toUpperCase()}</span>
+      <span class="ami-t"><b data-conteudo>${n}</b>${escHTML(this.estado(a))}</span>
+      ${avisa ? `<button class="ami-b" data-avisa="${a.id}" ${a.cutucado ? 'disabled' : ''}>${a.cutucado ? 'Avisado' : 'Avisar'}</button>` : ''}
+      <span class="ami-n">${a.n}<small>${a.n === 1 ? 'dia' : 'dias'}</small></span>${tudo ? `<button class="ami-x" data-tira="${a.id}" aria-label="Deixar de estudar com ${n}">✕</button>` : ''}</div>`;
+  },
+  pintar(){
+    // O estado de hoje do próprio é o deste telemóvel, que está sempre à frente do servidor
+    const l = this.guardados().map(a => Object.assign(a, {eu:a.eu || Jogo.estudouHoje()}));
+    const casa = document.getElementById('amigosInicio'), pf = document.getElementById('amigosPerfil');
+    if(casa) casa.innerHTML = l.length ? `<div class="ami">${l.slice().sort((a, b) => b.n - a.n).slice(0, 2).map((a, i) => this.linha(a, i)).join('')}</div>` : '';
+    if(pf) pf.innerHTML = `<div class="ami"><h3>Estudar com amigos</h3>${l.length ? l.map((a, i) => this.linha(a, i, true)).join('') : '<p>Convida alguém. Cada dia em que os dois estudam conta, e um puxa pelo outro.</p>'}
+      ${l.length < 5 ? `<button class="btn ${l.length ? 'btn-calmo' : ''}" id="amiConvida">Convidar ${l.length ? 'outro amigo' : 'um amigo'}</button>` : ''}</div>`;
+    const c = document.getElementById('amiConvida'); if(c) c.onclick = () => this.convidar();
+    document.querySelectorAll('[data-avisa]').forEach(b => b.onclick = async () => {
+      b.disabled = true; b.textContent = 'A avisar…';
+      let r = {}; try{ r = await Rede.noutra(Avisos.FN, 'amigo_cutucar', {id:Number(b.dataset.avisa)}); }catch(e){}
+      b.textContent = r.ok || r.ja ? 'Avisado' : 'Avisar';
+      if(!r.ok && !r.ja) Toast.mostrar('Este amigo ainda não ativou as notificações. Fala com ele no WhatsApp.');
+      else{ const g = this.guardados(); g.forEach(a => { if(a.id === Number(b.dataset.avisa)) a.cutucado = true; }); try{ localStorage.setItem('linguai:amigos', JSON.stringify(g)); }catch(e){} }
+    });
+    document.querySelectorAll('[data-tira]').forEach(b => b.onclick = async () => {
+      const id = Number(b.dataset.tira), a = this.guardados().find(x => x.id === id); if(!a) return;
+      await Pop.abrir({cor:'#FF7262', cara:'triste', t:`Deixar de estudar com ${escHTML(a.nome)}?`, d:a.n ? `Perdem os ${a.n} ${a.n === 1 ? 'dia' : 'dias'} juntos.` : 'Podem voltar a juntar-se com um convite novo.', sim:'Sim, deixar', nao:'Continuar juntos', faz:async () => {
+        try{ await Rede.noutra(Avisos.FN, 'amigo_remover', {id}); localStorage.setItem('linguai:amigos', JSON.stringify(this.guardados().filter(x => x.id !== id))); }catch(e){ Toast.mostrar('Não consegui. Tenta outra vez.'); }
+      }});
+      this.pintar();
+    });
+  },
+  async codigo(){
+    let k = ''; try{ k = localStorage.getItem('linguai:meuCodigo') || ''; }catch(e){}
+    if(!k) try{ k = (await Rede.correr('meu_convite')).codigo || ''; localStorage.setItem('linguai:meuCodigo', k); }catch(e){}
+    return this.k = k;
+  },
+  async convidar(){
+    const k = this.k || await this.codigo();
+    if(!k) return Toast.mostrar('Não consegui criar o convite. Vê se tens internet.');
+    const texto = `Vamos aprender ${OLA_NOME(Estado.destino)[1]} juntos? Cada dia em que os dois estudamos conta: https://app.linguai.top/?amigo=${encodeURIComponent(k)}`;
+    try{ if(navigator.share) return await navigator.share({text:texto}); }catch(e){ if(e && e.name === 'AbortError') return; }
+    window.open('https://wa.me/?text=' + encodeURIComponent(texto), '_blank', 'noopener');
+  }
+};
+
+/* ══ HISTÓRIAS PARA OUVIR ══ uma conversa que se abre fala a fala, com perguntas pelo meio */
+const Historias = {
+  FN:'linguai-historias', CONTOS:[{"id": "cafe", "n": "Iniciante", "t": "Um café com açúcar", "d": "A Ana pede um café."}, {"id": "chapa", "n": "Iniciante", "t": "O chapa errado", "d": "O Tomás quer ir à praia."}, {"id": "chaves", "n": "Iniciante", "t": "Onde estão as chaves?", "d": "Procura-se por toda a casa."}, {"id": "entrevista", "n": "Intermédio", "t": "A entrevista", "d": "O Paulo quer um emprego novo."}, {"id": "telemovel", "n": "Intermédio", "t": "O telemóvel perdido", "d": "Alguém atende o telefone da Marta."}, {"id": "bolo", "n": "Intermédio", "t": "O bolo de aniversário", "d": "Uma surpresa que quase corre mal."}, {"id": "reuniao", "n": "Avançado", "t": "A reunião das nove", "d": "Uma proposta que ninguém esperava."}, {"id": "senhorio", "n": "Avançado", "t": "A casa quase perfeita", "d": "Negociar uma renda com calma."}, {"id": "discurso", "n": "Avançado", "t": "O discurso do casamento", "d": "O padrinho perdeu as notas."}], cache:{},
+  alvo(){ return document.getElementById('v-modulo'); },
+  feitas(){ try{ return JSON.parse(localStorage.getItem('linguai:historias') || '[]') || []; }catch(e){ return []; } },
+  marcar(id){ const k = Estado.destino + ':' + id, f = this.feitas(); if(!f.includes(k)) f.push(k); try{ localStorage.setItem('linguai:historias', JSON.stringify(f)); }catch(e){} Nuvem.marcar(); },
+  fez(id){ return this.feitas().includes(Estado.destino + ':' + id); },
+  ordem(){ const n = Desempenho.ordem.indexOf(Estudo.nivel()); return this.CONTOS.filter(c => Desempenho.ordem.indexOf(c.n) >= n).concat(this.CONTOS.filter(c => Desempenho.ordem.indexOf(c.n) < n)); },
+  seguinte(){ return this.ordem().find(c => !this.fez(c.id)); },
+
+  abrir(){
+    Rota.mostrarModulo(); document.body.classList.remove('em-exercicio');
+    const s = this.seguinte(), visto = '<svg viewBox="0 0 24 24"><path d="m6 12.500 4 4 8-9"/></svg>', o = this.ordem(), ns = [...new Set(o.map(c => c.n))];
+    this.alvo().innerHTML = `<button class="voltar" id="hiSair">← ${t('voltar')}</button>
+      <div class="hi-cab"><h1>Histórias</h1><p>Conversas curtas para ouvir e perceber.</p></div>
+      ${ns.map(n => `<div class="hi-n">${n}</div>${o.filter(c => c.n === n).map((c, i) => `<button class="te hi ${this.fez(c.id) ? 'feito' : c === s ? 'seguinte' : ''}" data-h="${c.id}"><i>${this.fez(c.id) ? visto : i + 1}</i><span>${c.t}<small>${c.d}</small></span></button>`).join('')}`).join('')}`;
+    window.scrollTo(0, 0);
+    document.getElementById('hiSair').onclick = () => Rota.ir('praticar');
+    this.alvo().querySelectorAll('[data-h]').forEach(b => b.onclick = () => { Som.toque(); this.ler(b.dataset.h); });
+  },
+
+  async ler(id){
+    if(!Rota.podeUsar()) return Rota.barrar();
+    Rota.mostrarModulo(); document.body.classList.add('em-exercicio');
+    const k = Estado.destino + id; let h = this.cache[k];
+    if(!h){
+      Espera.abrir('v-modulo', ['A abrir a história…', 'Quase…']);
+      const vez = this.vez = (this.vez || 0) + 1;
+      try{ h = await Rede.noutra(this.FN, 'historia', {id, para:Estado.destino}); }catch(e){}
+      Espera.parar();
+      if(vez !== this.vez || Estado.vista !== 'modulo') return;
+      if(!h || !h.falas){ this.abrir(); return Toast.mostrar('A história não abriu. Vê se tens internet e tenta outra vez.'); }
+      this.cache[k] = h; h.falas.forEach((f, i) => { if(h.pronto) Vozes.m[f.a] = h.som + i + '.mp3'; });
+    }
+    this.h = h; this.i = -1; this.erros = 0;
+    this.alvo().innerHTML = `<div class="xe" data-sem-gesto><div class="xe-topo"><button class="ex-sair" id="hiX" aria-label="Sair"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="xe-barra"><i id="hiB" style="width:4%"></i></div></div>
+      <div class="hi-f" id="hiF"></div><button class="btn pe" id="hiSeg">Continuar</button></div>`;
+    window.scrollTo(0, 0);
+    document.getElementById('hiX').onclick = () => { Vozes.calar(); this.abrir(); };
+    document.getElementById('hiSeg').onclick = () => this.avancar();
+    this.avancar();
+  },
+
+  avancar(){
+    const h = this.h, q = this.i >= 0 && this.pq !== this.i && h.perguntas.find(x => x.n === this.i);
+    if(q){ this.pq = this.i; return this.perguntar(q); }
+    if(this.i === h.falas.length - 1) return this.fim();
+    this.i++; if(!this.i) this.pq = -1;
+    const f = h.falas[this.i], d = document.createElement('div'), nome = h.p[f.q];
+    d.className = 'hi-l' + (f.q ? ' d' : '');
+    d.innerHTML = `<button class="hi-a" aria-label="Ouvir ${escHTML(nome)}">${escHTML(nome.replace(/^(Sra?\.) /, '').charAt(0))}</button><button class="hi-b"><b style="font-weight:600" data-conteudo>${escHTML(f.a)}</b><u>Ver tradução</u></button>`;
+    this.por(d);
+    const a = d.querySelector('.hi-a'), b = d.querySelector('.hi-b'), diz = () => Licoes.falar(f.a, a);
+    a.onclick = diz;
+    b.onclick = () => { const u = b.querySelector('u'); if(u) u.outerHTML = `<span data-conteudo>${escHTML(f.o)}</span>`; diz(); };
+    setTimeout(() => { if(a.isConnected) diz(); }, 240);
+    const pr = h.falas[this.i + 1]; if(pr) Vozes.preparar(pr.a);
+  },
+  por(d){
+    const F = document.getElementById('hiF'); F.appendChild(d);
+    document.getElementById('hiB').style.width = Math.max(4, (this.i + 1) / this.h.falas.length * 100) + '%';
+    requestAnimationFrame(() => window.scrollTo({top:document.documentElement.scrollHeight, behavior:Mascote.calmo() ? 'auto' : 'smooth'}));
+  },
+  perguntar(q){
+    Vozes.calar();
+    const d = document.createElement('div'), s = document.getElementById('hiSeg'), ops = Exercicios.baralhar(q.o.map((x, i) => i));
+    d.className = 'hi-q'; s.hidden = true;
+    d.innerHTML = `<h2>${escHTML(q.p)}</h2><div class="xo">${ops.map((k, n) => `<button class="xo-o" data-k="${k}" style="--n:${n}"><i>${'ABC'[n]}</i><span>${escHTML(q.o[k])}</span></button>`).join('')}</div>`;
+    this.por(d);
+    d.querySelectorAll('[data-k]').forEach(b => b.onclick = () => {
+      if(Number(b.dataset.k) === q.c){
+        d.querySelectorAll('[data-k]').forEach(x => { x.disabled = true; x.classList.add(x === b ? 'op-certa' : 'op-fora'); });
+        Som.certo(2); Gestos.vibrar(12); s.hidden = false;
+      }else{ b.disabled = true; b.classList.add('op-errada'); this.erros++; Som.errado(); Gestos.vibrar([30, 50, 30]); }
+    });
+  },
+  fim(){
+    Vozes.calar(); document.body.classList.remove('em-exercicio');
+    this.marcar(this.h.id);
+    const xp = Jogo.premiar('historia', {}), s = this.seguinte();
+    Historico.registar({tipo:'exercicio', titulo:this.h.t, pontuacao:Math.max(0, 100 - this.erros * 25), detalhe:'História'});
+    this.alvo().innerHTML = `<div class="xf"><div class="xf-cab">${Mascote.svg('feliz')}<div><h1>${this.erros ? 'Boa história!' : 'Percebeste tudo!'}</h1><p>${this.h.t}</p></div></div>
+      <div class="xf-xp"><b id="xfXp">+${xp}</b><span>pontos</span></div>
+      ${s ? `<button class="btn xf-b" id="hiMais"><span>A seguir: ${s.t}</span></button>` : ''}<button class="btn btn-calmo" id="hiOutra">Ver todas as histórias</button><button class="btn btn-calmo" id="hiFim">Voltar ao início</button></div>`;
+    window.scrollTo(0, 0); Exercicios.contar(document.getElementById('xfXp'), xp);
+    const l = (id, f) => { const b = document.getElementById(id); if(b) b.onclick = f; };
+    l('hiMais', () => this.ler(s.id)); l('hiOutra', () => this.abrir()); l('hiFim', () => Rota.ir('inicio'));
+  }
+};
+
 const Login = {
   modo:'entrar',   // 'entrar' | 'criar' | 'esqueci'
   via:'email',     // muda sozinho conforme a pessoa escreve um email ou um número
@@ -6632,6 +6958,7 @@ const Login = {
   },
 
   abrir(){
+    Boas.foi = false;
     document.body.classList.add('em-login');
     document.querySelectorAll('.vista').forEach(v => v.classList.remove('on'));
     document.getElementById('v-login').classList.add('on');
@@ -8267,6 +8594,7 @@ const Gravacao = {
   aGravar:false, segundos:0, relogio:null,
 
   abrir(frase, licao, idx){
+    this.aoNota = null;
     this.frase = frase;
     this.licao = licao;
     this.idx = (typeof idx === 'number') ? idx
@@ -8488,7 +8816,9 @@ const Gravacao = {
     a.onended = fim; a.onerror = fim; b.classList.add('a-falar'); a.play().catch(fim);
   },
 
+  aoNota:null,
   verNota(pontuacao, feedback, transcricao){
+    if(this.aoNota) return this.aoNota(pontuacao, feedback, transcricao);
     const xp = Jogo.premiar('gravacao', {pontuacao});
     Historico.registar({tipo:'gravacao', titulo:this.alvoTxt(), pontuacao:pontuacao});
     Desempenho.avaliar();
@@ -8691,7 +9021,7 @@ const Nucleo = {
       Convites.lerDoLink(q);
       const pg = q.get('pagina');
       if(['planos','perfil','inicio','praticar'].includes(pg)){ try{ localStorage.setItem('linguai:irPara', pg); }catch(e){} }
-      if((q.get('convite') || pg) && !q.get('recuperar')){ try{ history.replaceState(null, '', location.pathname); }catch(e){} }
+      if((q.get('convite') || q.get('amigo') || pg) && !q.get('recuperar')){ try{ history.replaceState(null, '', location.pathname); }catch(e){} }
       if(q.get('recuperar') && (q.get('email') || q.get('tel'))){
         const tel = String(q.get('tel') || '').replace(/\D/g, '');
         Login.abrir();
@@ -8751,6 +9081,7 @@ const Nucleo = {
     Vigia.comecar();
     Avisos.iniciar();
     Pagamento.retomar();        // se fechou a app a meio de um pagamento
+    if(Estado.vista !== 'planos') Boas.aoEntrar();
   }
 };
 
