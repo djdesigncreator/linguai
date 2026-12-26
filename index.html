@@ -1,4 +1,4 @@
-<!-- LINGUAI-VERSAO-73 · o boneco reage: alegre, preocupado e triste · live -->
+<!-- LINGUAI-VERSAO-74 · pagamento abre logo ao escolher o método · live -->
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -1437,6 +1437,16 @@ input,textarea,[contenteditable],.asst-bolha,#trSaida,.tv-seg,.cv-fala-t,.es-cor
 .hoje.feito .hoje-b b{font-size:17px;color:var(--verde);}.hoje.feito .hoje-b small{font-size:13.500px;font-weight:500;margin-top:1px;}.hoje.feito .hoje-b svg{width:22px;height:22px;color:var(--verde);animation:none;}
 .au-falha{text-align:center;padding-top:6px;}.au-falha canvas.masc{width:150px;margin:0 auto 10px 34%;align-self:center;}.au-falha canvas.masc{margin:0 auto 10px;transform:translateX(9%);}
 .xf-xp.fraco{background:var(--ceu);}
+/* ── v74 · pagamento: escolher e abrir, sem formulário pelo meio ── */
+.pg-abre{font-size:14px;line-height:1.5;color:var(--texto-suave);margin:0 0 14px;}
+.pg-abre b{color:var(--tinta,#0A0A4A);}
+.pg-lista{display:flex;flex-direction:column;gap:11px;}
+.pg-lista .metodo{min-height:70px;padding:14px 16px;border-radius:20px;}
+.pg-lista .metodo-ponto{width:14px;height:14px;}
+.pg-lista .m-n{display:block;font-weight:700;font-size:16px;}
+.pg-lista .m-s{display:block;font-size:13px;color:var(--texto-suave);margin-top:2px;}
+.pg-lista .m-u{flex:0 0 auto;font-size:11.5px;font-weight:700;padding:5px 9px;border-radius:99px;background:#B8F12B;color:#0A0A4A;}
+.pg-passo{font-size:14px;line-height:1.45;margin:0 0 12px;padding:11px 14px;border-radius:16px;background:#F2F6E6;color:#0A0A4A;}
 </style>
 </head>
 <body>
@@ -1532,7 +1542,7 @@ try{ if(localStorage.getItem('linguai:token') && !sessionStorage.getItem('lingua
    │  Resend) estão nos segredos das Edge Functions.        │
    └────────────────────────────────────────────────────────┘ */
 // Aparece no fundo do ecrã de entrada, para se saber que versão está aberta
-const VERSAO_APP = '73';
+const VERSAO_APP = '74';
 
 const CFG = {
   google:true,         // entrada com Google (função linguai-google)
@@ -3115,75 +3125,42 @@ const Pagamento = {
     if(v) v.onclick = voltarPara;
   },
 
-  /* Qual a operadora do número escrito */
-  operadorDe(numero){
-    const p = String(numero || '').slice(0,2);
-    if(['84','85'].includes(p)) return 'mpesa';
-    if(['86','87','88'].includes(p)) return 'emola';
-    return '';
-  },
-
-  /* ── Ecrã 1: o número vem primeiro, só depois a escolha ── */
+  /* ── Ecrã 1: escolher como pagar. Um toque abre logo o checkout: o número
+     escreve-se uma só vez, na página de pagamento. (No caminho 'direto' não há
+     página, por isso aí o número pede-se aqui.) ── */
   pedirDados(){
     if(this.pais() === 'AO') return this.angola();
-    const nome = (Estado.utilizador && Estado.utilizador.nome) || '';
+    const direto = PAGAMENTO.via !== 'checkout';
+    let ultimo = '';
+    try{ ultimo = localStorage.getItem('linguai:metodo') || ''; }catch(e){}
     this.folha(
       this.topo(this.plano.nome, this.plano.preco, false) +
       this.seletorPais() +
-      `<div class="pg-nota-pais">Para M-Pesa ou e-Mola precisas de um número moçambicano. Noutro país, paga com cartão.</div>
-
-       <label class="rotulo">O teu número</label>
-       <input id="pgNumero" class="campo" type="tel" inputmode="numeric" maxlength="9" placeholder="84XXXXXXX">
-       <div id="pgDica" class="pg-dica"></div>
-
-       <label class="rotulo" style="margin-top:12px;">Nome</label>
-       <input id="pgNome" class="campo" type="text" placeholder="O teu nome" value="${nome}">
-
-       <div id="pgErro" class="pg-erro" style="display:none;"></div>
-
-       <p style="font-size:13px;color:var(--texto-suave);margin:20px 0 10px;">Agora escolhe como queres pagar <b>${this.plano.preco}</b>:</p>
-       <div style="display:flex;flex-direction:column;gap:10px;">
+      (direto ? `<label class="rotulo">O teu número</label>
+       <input id="pgNumero" class="campo" type="tel" inputmode="numeric" maxlength="9" placeholder="84XXXXXXX">` : '') +
+      `<div id="pgErro" class="pg-erro" style="display:none;"></div>
+       <p class="pg-abre"><b>Como queres pagar?</b> Toca num para abrir o pagamento.</p>
+       <div class="pg-lista">
        ${METODOS.map(m => `
-         <button class="metodo" data-metodo="${m.id}">
+         <button class="metodo" type="button" data-metodo="${m.id}">
            <span class="metodo-ponto" style="background:${m.cor}"></span>
-           <span style="flex:1;min-width:0;">
-             <span style="display:block;font-weight:600;font-size:14.5px;">${m.nome}</span>
-             <span style="display:block;font-size:12.5px;color:var(--texto-suave);margin-top:1px;">${m.sub}</span>
-           </span>
+           <span style="flex:1;min-width:0;"><span class="m-n">${m.nome}</span><span class="m-s">${m.sub}</span></span>
+           ${m.id === ultimo ? '<span class="m-u">O teu último</span>' : ''}
            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="opacity:.45"><path d="m9 5 7 7-7 7"/></svg>
          </button>`).join('')}
        </div>`);
 
     this.ligarTopo();
     this.ligarPais();
-
-    /* À medida que escreve, dizemos-lhe qual a operadora */
-    const campo = document.getElementById('pgNumero');
-    const dica = document.getElementById('pgDica');
-    const realcar = () => {
-      const num = campo.value.replace(/\D/g,'');
-      const op = this.operadorDe(num);
-      this.fundo.querySelectorAll('[data-metodo]').forEach(b => {
-        const m = METODOS.find(x => x.id === b.dataset.metodo);
-        b.classList.toggle('metodo-alvo', !!op && m.id === op);
-        b.classList.toggle('metodo-apagado', !!op && m.tipo === 'telefone' && m.id !== op);
-      });
-      if(num.length < 2){ dica.textContent = ''; dica.className = 'pg-dica'; return; }
-      if(op === 'mpesa'){ dica.textContent = 'Número Vodacom — paga com M-Pesa.'; dica.className = 'pg-dica pg-dica-ok'; }
-      else if(op === 'emola'){ dica.textContent = 'Número Movitel — paga com e-Mola.'; dica.className = 'pg-dica pg-dica-ok'; }
-      else { dica.textContent = 'Começa por 84, 85 (M-Pesa) ou 86, 87, 88 (e-Mola).'; dica.className = 'pg-dica'; }
-    };
-    campo.oninput = realcar;
-    realcar();
-
     this.fundo.querySelectorAll('[data-metodo]').forEach(b => {
       b.onclick = () => {
         const m = METODOS.find(x => x.id === b.dataset.metodo);
+        try{ localStorage.setItem('linguai:metodo', m.id); }catch(e){}
         if(m.tipo === 'cartao') return this.cartao();
-        const dados = this.lerDados(m);
-        if(!dados) return;
-        if(PAGAMENTO.via === 'checkout') this.abrirCheckout(m, dados);
-        else this.cobrarDireto(m, dados, b);
+        const nome = (Estado.utilizador && Estado.utilizador.nome) || '';
+        if(!direto) return this.abrirCheckout(m, {numero:'', nome});
+        const dados = this.lerDados(m, nome);
+        if(dados) this.cobrarDireto(m, dados, b);
       };
     });
   },
@@ -3321,14 +3298,13 @@ const Pagamento = {
     }, 4000);
   },
 
-  /* Lê e valida o número e o nome. Devolve null se algo faltar. */
-  lerDados(metodo){
+  /* Lê e valida o número (só no caminho direto). Devolve null se algo faltar. */
+  lerDados(metodo, nome){
     const erro = document.getElementById('pgErro');
     const falhar = m => { erro.textContent = m; erro.style.display = 'block'; erro.scrollIntoView({block:'nearest'}); return null; };
     erro.style.display = 'none';
 
     const numero = document.getElementById('pgNumero').value.replace(/\D/g,'');
-    const nome = document.getElementById('pgNome').value.trim();
 
     if(numero.length !== 9) return falhar('O número tem de ter 9 dígitos.');
     const validos = metodo.id === 'mpesa' ? ['84','85'] : ['86','87','88'];
@@ -3336,8 +3312,16 @@ const Pagamento = {
       const lista = validos.slice(0,-1).join(', ') + ' ou ' + validos[validos.length-1];
       return falhar('Um número ' + metodo.nome + ' começa por ' + lista + '. Escolhe o outro método ou corrige o número.');
     }
-    if(!nome) return falhar('Escreve o teu nome.');
     return {numero, nome};
+  },
+
+  /* O motivo da falha, dito de forma que se perceba o que fazer */
+  motivo(e){
+    if(e && e.estado === 403) return 'Confirma primeiro o teu email para poderes pagar.';
+    if(e && e.estado === 401) return 'A tua sessão terminou. Entra outra vez para pagar.';
+    if(!navigator.onLine) return 'Estás sem internet. Liga os dados e tenta outra vez.';
+    const m = String((e && e.message) || '');
+    return /^O pagamento|^Não consegui|^O número/.test(m) ? m : 'O pagamento não abriu. Tenta outra vez.';
   },
 
   /* ── Caminho NOVO: payprocess devolve a página de pagamento ── */
@@ -3351,7 +3335,6 @@ const Pagamento = {
       const r = await Rede.noutra(CFG.cartao, 'pagar_checkout', {
         plano:   this.plano.id,
         metodo:  metodo.id,          // mpesa | emola
-        numero:  dados.numero,
         cliente: dados.nome
       });
 
@@ -3364,15 +3347,16 @@ const Pagamento = {
       try{ if(codigo) localStorage.setItem('linguai:checkout', JSON.stringify({codigo, plano:this.plano.id, em:Date.now()})); }catch(e){}
 
       this.mostrarQuadro(url, metodo.nome,
-        'Confirma o pagamento no teu telemóvel.<br><b>Vais pagar ' + this.plano.preco + '.</b>');
+        'Depois de tocares no botão, confirma com o teu PIN no telemóvel.<br><b>Vais pagar ' + this.plano.preco + '.</b>', false,
+        'Escreve o teu número ' + metodo.nome + ' e toca no botão de pagar.');
 
     }catch(e){
       this.folha(this.topo(metodo.nome, this.plano.preco, true) +
-        '<div class="pg-erro" style="display:block;">Não consegui abrir o pagamento. ' + e.message + '</div>' +
-        '<button class="btn btn-calmo" id="pgOutra" style="margin-top:14px;">Tentar outra vez</button>');
+        '<div class="pg-erro" style="display:block;">' + this.motivo(e) + '</div>' +
+        '<button class="btn" id="pgOutra" style="margin-top:14px;">Tentar outra vez</button>');
       this.ligarTopo(() => this.pedirDados());
       const o = document.getElementById('pgOutra');
-      if(o) o.onclick = () => this.pedirDados();
+      if(o) o.onclick = () => this.abrirCheckout(metodo, dados);
     }
   },
 
@@ -3424,19 +3408,22 @@ const Pagamento = {
 
     }catch(e){
       this.folha(this.topo('Cartão', this.plano.preco, true) +
-        '<div class="pg-erro" style="display:block;">Não consegui abrir o pagamento. ' +
-        (e.estado === 403 ? 'Confirma primeiro o teu email.' : e.estado ? 'Tenta outra vez daqui a pouco.' : e.message) + '</div>');
+        '<div class="pg-erro" style="display:block;">' + this.motivo(e) + '</div>' +
+        '<button class="btn" id="pgOutra" style="margin-top:14px;">Tentar outra vez</button>');
       this.ligarTopo(() => this.pedirDados());
+      const o = document.getElementById('pgOutra');
+      if(o) o.onclick = () => this.cartao();
     }
   },
 
   /* ── O iframe da página de pagamento ── */
-  mostrarQuadro(url, titulo, nota, alto){
+  mostrarQuadro(url, titulo, nota, alto, passo){
     const q = PAGAMENTO.quadro;
     const seguro = String(url).replace(/"/g, '&quot;');
     this.recortado = !alto;
 
     this.folha(this.topo(titulo, this.plano.preco, true) +
+      (passo ? `<p class="pg-passo">${passo}</p>` : '') +
       `<div class="pg-caixa${alto ? '' : ' pg-janela'}" id="pgCaixa">
          <div class="pg-carregando" id="pgCarregando">
            <span class="pontos"><i></i><i></i><i></i></span>
