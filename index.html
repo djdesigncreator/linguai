@@ -1,4 +1,4 @@
-<!-- LINGUAI-VERSAO-72 · ícone e abertura em 3D · live -->
+<!-- LINGUAI-VERSAO-73 · o boneco reage: alegre, preocupado e triste · live -->
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -1426,6 +1426,17 @@ body.em-modulo .marca .lg3{background-image:url(boneco/logo-v.webp);}
 @media (prefers-reduced-motion:reduce){#splash canvas.masc,#splash svg{animation:none;}}
 #splash canvas.masc.salta{animation:spCai .72s cubic-bezier(.3,.9,.4,1) both;}
 #splash path[fill="#9BC01A"]{fill:var(--indigo);}
+/* ══ v73 · o boneco reage; o cartão do dia encolhe quando está feito ══ */
+body{-webkit-user-select:none;user-select:none;}
+input,textarea,[contenteditable],.asst-bolha,#trSaida,.tv-seg,.cv-fala-t,.es-corrigida,.pg-ao-email-v{-webkit-user-select:text;user-select:text;}
+@media (display-mode:standalone){html,body{touch-action:pan-x pan-y;}}
+.hoje.feito{display:grid;grid-template-columns:112px 1fr;column-gap:14px;align-items:center;text-align:left;padding:14px 16px 14px 14px;}
+.hoje.feito .hoje-l{grid-row:1/3;}.hoje.feito .lsem{max-width:112px;}
+.hoje.feito h2{margin:0;align-self:end;font-size:23px;line-height:1.12;}.hoje.feito p{margin:3px 0 0;align-self:start;font-size:14.500px;line-height:1.35;text-wrap:balance;}
+.hoje.feito .hoje-b{grid-column:1/-1;min-height:54px;margin-top:12px;padding:8px 18px;border-radius:19px;background:#23236E;color:#fff;}
+.hoje.feito .hoje-b b{font-size:17px;color:var(--verde);}.hoje.feito .hoje-b small{font-size:13.500px;font-weight:500;margin-top:1px;}.hoje.feito .hoje-b svg{width:22px;height:22px;color:var(--verde);animation:none;}
+.au-falha{text-align:center;padding-top:6px;}.au-falha canvas.masc{width:150px;margin:0 auto 10px 34%;align-self:center;}.au-falha canvas.masc{margin:0 auto 10px;transform:translateX(9%);}
+.xf-xp.fraco{background:var(--ceu);}
 </style>
 </head>
 <body>
@@ -1521,7 +1532,7 @@ try{ if(localStorage.getItem('linguai:token') && !sessionStorage.getItem('lingua
    │  Resend) estão nos segredos das Edge Functions.        │
    └────────────────────────────────────────────────────────┘ */
 // Aparece no fundo do ecrã de entrada, para se saber que versão está aberta
-const VERSAO_APP = '72';
+const VERSAO_APP = '73';
 
 const CFG = {
   google:true,         // entrada com Google (função linguai-google)
@@ -1817,6 +1828,7 @@ const EXTRA_PT = {
 Object.assign(RESERVA, EXTRA_PT);
 RESERVA.x_confirma_telemovel = 'Confirma o pagamento no teu telemóvel';
 Object.assign(RESERVA, {
+  h_1:'Fazer mais uma', h_2:'Acabar a lição', h_3:'Foi um bom treino!',
   x_tv_normal:'Normal', x_tv_tempo_real:'Em tempo real',
   x_tv_comecar:'Toca para começar a ouvir', x_tv_a_ouvir:'A ouvir — fala à vontade',
   x_tv_voz:'Voz da tradução', x_tv_desligada:'Desligada', x_tv_auric:'Auriculares', x_tv_altif:'Altifalante',
@@ -2213,7 +2225,7 @@ const Ecras = {
         <p>${dest.n} · ${(() => {
           const r = Rota.restante();
           return r ? 'faltam ' + r + (u.plano ? '' : ' de teste') : 'escolhe um plano';
-        })()}</p></div>${Mascote.svg('fala', 'data-volta="1"')}</div>
+        })()}</p></div>${Mascote.svg(Jogo.estudouHoje() ? 'feliz' : 'fala', 'data-volta="1"')}</div>
       ${Estudo.heroi()}
       <div id="guiaLugar"></div>
       <button class="in-meta" id="barraMeta"><div><b>${pct}%</b><span>${metaFeita ? '✓ ' + t('meta_feita') : t('meta_hoje')}<br>${Jogo.e.xpHoje} de ${meta.xp} pontos</span></div>
@@ -2612,7 +2624,7 @@ const Licoes = {
       if(e.estado === 402) return Rota.barrar();
       this.alvo().innerHTML = `
         <button class="voltar" data-voltar-temas>← ${t('voltar')}</button>
-        <div class="aviso"><b>${e.estado === 429 ? 'Já fizeste muitas lições novas hoje.' : 'Não consegui abrir a lição.'}</b><br>${e.estado === 429 ? 'Amanhã há mais. Podes rever as que já fizeste.' : 'Vê se tens internet e tenta outra vez.'}</div><button class="btn" id="licOutra" style="margin-top:12px;">Tentar outra vez</button>`;
+        <div class="au-falha">${Mascote.svg('aflito')}</div><div class="aviso"><b>${e.estado === 429 ? 'Já fizeste muitas lições novas hoje.' : 'Não consegui abrir a lição.'}</b><br>${e.estado === 429 ? 'Amanhã há mais. Podes rever as que já fizeste.' : 'Vê se tens internet e tenta outra vez.'}</div><button class="btn" id="licOutra" style="margin-top:12px;">Tentar outra vez</button>`;
       this.alvo().querySelector('[data-voltar-temas]').onclick = () => Caminho.abrir();
       document.getElementById('licOutra').onclick = () => this.gerar(tema);
     }
@@ -4371,7 +4383,7 @@ const Caminho = {
     const passou = pct >= 80, i = Desempenho.ordem.indexOf(n), seg = Desempenho.ordem[i + 1];
     if(passou){ const p = this.provas(), k = Estado.destino + '|' + n; if(!p[k] || p[k].pct < pct) p[k] = {pct, dia:Jogo.hoje()}; try{ localStorage.setItem('linguai:provas', JSON.stringify(p)); }catch(e){} Nuvem.marcar(); }
     document.getElementById('v-modulo').innerHTML = `<div class="xf">
-      <div class="xf-cab">${Mascote.svg('fala')}<div><h1>${passou ? 'Passaste!' : 'Faltou pouco'}</h1><p>${passou ? `Acabaste o nível ${n}.` : 'Precisas de 80%. Revê e tenta outra vez.'}</p></div></div>
+      <div class="xf-cab">${Mascote.svg(passou ? 'feliz' : pct >= 50 ? 'aflito' : 'triste')}<div><h1>${passou ? 'Passaste!' : 'Faltou pouco'}</h1><p>${passou ? `Acabaste o nível ${n}.` : 'Precisas de 80%. Revê e tenta outra vez.'}</p></div></div>
       <div class="xf-xp" ${passou ? '' : 'style="background:var(--ceu)"'}><b>${pct}%</b></div>
       ${passou ? `<button class="btn" id="pvCert">Ver o meu certificado</button>${seg ? `<button class="btn btn-calmo" id="pvSeg">Começar o nível ${seg}</button>` : ''}`
                : `<button class="btn" id="pvRever">Rever agora</button>`}
@@ -4457,7 +4469,7 @@ const Aula = {
         const bom = Number(b.dataset.k) === certo;
         alvo.querySelectorAll('[data-k]').forEach(x => { x.disabled = true; x.classList.add(Number(x.dataset.k) === certo ? 'op-certa' : x === b ? 'op-errada' : 'op-fora'); });
         if(bom) Som.certo(1); else Som.errado();
-        Mascote.gesto(alvo.querySelector('.masc'), bom ? 'salta' : 'nao', 640); Licoes.falar(f.alvo);
+        Mascote.humor(alvo.querySelector('.masc'), bom ? 'feliz' : 'aflito'); Mascote.gesto(alvo.querySelector('.masc'), bom ? 'salta' : 'nao', 640); Licoes.falar(f.alvo);
         document.getElementById('auSeg').hidden = false;
       });
     }
@@ -4479,7 +4491,7 @@ const Pergunta = {
   },
   opcoes(l){ return `<div class="xo" data-conteudo>${l.map((o, k) => `<button class="xo-o" data-op="${k}" style="--n:${k}"><i>${'ABCDEF'[k]}</i><span>${escHTML(o)}</span></button>`).join('')}</div>`; },
   nivel(T, nivel, feedback, id){
-    return `<div class="pq-n"><div class="xf-cab">${Mascote.svg('fala')}<div><p>${T.resultado}</p><h1>${nivel}</h1></div></div>${feedback ? `<div class="cartao">${escHTML(feedback)}</div>` : ''}<button class="btn" id="${id}">${T.comecar}</button></div>`;
+    return `<div class="pq-n"><div class="xf-cab">${Mascote.svg('feliz')}<div><p>${T.resultado}</p><h1>${nivel}</h1></div></div>${feedback ? `<div class="cartao">${escHTML(feedback)}</div>` : ''}<button class="btn" id="${id}">${T.comecar}</button></div>`;
   }
 };
 /* Os três níveis em palavras de toda a gente, iguais na entrada e cá dentro */
@@ -4560,7 +4572,7 @@ const LOGO = {"corpo": "M9.6 148.5C7.6 147.8 6.4 146.2 6.3 144.0C6.2 142.7 6.3 1
 const Boneco = {
   PASTA:'boneco/', L:228, A:225,
   //      colunas, quadros, por segundo
-  F:{calmo:[6, 24, 10], giro:[6, 24, 27], fala:[4, 16, 18], nao:[5, 10, 17], tapa:[5, 5, 22]},
+  F:{calmo:[6, 24, 10], giro:[6, 24, 27], fala:[4, 16, 18], nao:[5, 10, 17], tapa:[5, 5, 22], feliz:[4, 16, 15], aflito:[4, 16, 9], triste:[4, 16, 8]},
   im:{}, e:new WeakMap(), pega:null,
 
   carregar(){
@@ -4568,7 +4580,7 @@ const Boneco = {
     const um = n => new Promise(ok => { const i = new Image(); i.onload = () => (i.decode ? i.decode().catch(() => {}) : Promise.resolve()).then(() => { this.im[n] = i; ok(); }); i.onerror = ok; i.src = this.PASTA + n + '.webp'; });
     // Primeiro a app, depois as animações (até lá vê-se o boneco parado)
     const abre = document.documentElement.classList.contains('com-splash');
-    setTimeout(() => (abre ? Promise.all([um('giro'), um('ondas')]) : um('ondas')).then(() => um('calmo')).then(() => Promise.all([abre ? 0 : um('giro'), um('fala')])).then(() => Promise.all([um('nao'), um('tapa')])), abre || document.body.classList.contains('em-login') ? 0 : 350);
+    setTimeout(() => (abre ? Promise.all([um('giro'), um('ondas')]) : um('ondas')).then(() => um('calmo')).then(() => Promise.all([abre ? 0 : um('giro'), um('fala')])).then(() => Promise.all([um('nao'), um('tapa'), um('feliz'), um('aflito'), um('triste')])), abre || document.body.classList.contains('em-login') ? 0 : 350);
     this.vivos = document.getElementsByClassName('m3');
     const passo = () => {
       if(document.hidden || !this.vivos.length) return setTimeout(passo, 250);
@@ -4589,6 +4601,8 @@ const Boneco = {
     if(s.tapa) return ['tapa', Math.min(4, q('tapa', s.tt))];
     if(s.tt && q('tapa', s.tt) < 5) return ['tapa', 4 - q('tapa', s.tt)];
     if(s.uma){ const i = q(s.uma.n, s.uma.t); if(i < this.F[s.uma.n][1]) return [s.uma.n, i]; s.uma = null; s.ini = t; }
+    for(const h of ['feliz', 'aflito', 'triste']) if(k.contains(h)){ if(s.humor !== h){ s.humor = h; s.th = t; } return [h, q(h, s.th) % 16]; }
+    s.humor = '';
     if(k.contains('fala')) return ['fala', q('fala', s.ini) % 16];
     // Segue o que se escreve com o olhar
     const ox = parseFloat(c.style.getPropertyValue('--ox')) || 0;
@@ -4611,7 +4625,7 @@ const Boneco = {
     if(c.dataset.grande && this.im.grande && n === 'calmo') g.drawImage(this.im.grande, 0, 0, c.width, c.height);
     else g.drawImage(im, ii % (this.im[n] ? col : 6) * L, Math.floor(ii / (this.im[n] ? col : 6)) * A, L, A, 0, 0, L * z, A * z);
     // As ondas da voz: acendem uma a uma; calam-se quando se vira ou fecha a boca
-    const fora = s.tapa || (n === 'giro' && ii > 1 && ii < 22) || c.dataset.grande;
+    const fora = s.tapa || n === 'aflito' || n === 'triste' || (n === 'giro' && ii > 1 && ii < 22) || c.dataset.grande;
     s.som = Math.max(0, Math.min(1, (s.som === undefined ? 1 : s.som) + (fora ? -.25 : .12)));
     if(this.im.ondas && s.som){
       if(!s.cor || t - s.cor[1] > 900) s.cor = [Number(getComputedStyle(c).getPropertyValue('--onda3')) || 0, t];
@@ -4674,6 +4688,15 @@ const Mascote = {
     el.classList.remove(g); void el.getBoundingClientRect(); el.classList.add(g);
     clearTimeout(el['_' + g]);
     el['_' + g] = setTimeout(() => el.classList.remove(g), ms || 700);
+  },
+  // A cara conforme a nota: 75 ou mais alegre, 50 ou mais preocupado, menos do que isso triste
+  nota(p){ return p >= 75 ? 'feliz' : p >= 50 ? 'aflito' : 'triste'; },
+  humor(el, h, ms){
+    if(!el) return;
+    el.classList.remove('feliz', 'aflito', 'triste', 'fala', 'tapa');
+    if(h) el.classList.add(h);
+    clearTimeout(el._humor);
+    if(ms) el._humor = setTimeout(() => el.classList.remove(h), ms);
   },
   olhar(el, x, y){
     if(!el) return;
@@ -5045,7 +5068,12 @@ const Palco = {
         <select id="lgDe" aria-label="Língua que já falas">${IDIOMAS.filter(l => l.c !== e.d).map(l => `<option value="${l.c}" ${l.c === e.o ? 'selected' : ''}>${this.maiuscula(OLA[l.c][1])}</option>`).join('')}</select></label>
       <button id="lgPara" type="button" style="--c:${s[0]};--t:${s[1]}"><small>Vou falar ${SETA}</small><b>${this.maiuscula(OLA[e.d][1])}</b></button></div>`;
   },
-  erro(){ Mascote.gesto(document.querySelector('#v-login .fo-topo .masc'), 'nao', 460); }
+  erro(){
+    const m = document.querySelector('#v-login .fo-topo .masc');
+    Mascote.gesto(m, 'nao', 460);
+    this.falhas = (this.falhas || 0) + 1;
+    Mascote.humor(m, this.falhas > 1 ? 'triste' : 'aflito', 4200);       // à primeira preocupa-se, à segunda fica triste
+  }
 };
 
 /* ══════════════════════════════════════════════════════════
@@ -5120,7 +5148,7 @@ const Nivel = {
     Espera.parar(); document.body.classList.remove('em-exercicio');
     if(Estado.vista !== 'modulo') return;          // sem plano: já está no ecrã dos planos
     document.getElementById('v-modulo').innerHTML = `<button class="voltar" id="nvSai">← ${t('voltar')}</button>
-      <div class="aviso"><b>O teste não abriu.</b><br>Vê se tens internet e tenta outra vez.</div><button class="btn" id="nvOutra" style="margin-top:12px;">Tentar outra vez</button>`;
+      <div class="au-falha">${Mascote.svg('aflito')}</div><div class="aviso"><b>O teste não abriu.</b><br>Vê se tens internet e tenta outra vez.</div><button class="btn" id="nvOutra" style="margin-top:12px;">Tentar outra vez</button>`;
     document.getElementById('nvSai').onclick = () => Rota.ir('inicio'); document.getElementById('nvOutra').onclick = outra;
   },
 
@@ -5271,7 +5299,7 @@ const Desempenho = {
   propor(s, atual){
     const f = document.createElement('div');
     f.className = 'folha-fundo';
-    f.innerHTML = `<div class="folha ds-f">${Mascote.svg('fala')}
+    f.innerHTML = `<div class="folha ds-f">${Mascote.svg(s.sobe ? 'feliz' : 'aflito')}
       <h3>${s.sobe ? 'Já estás à vontade!' : 'Está a custar?'}</h3>
       <p>${s.sobe ? `Queres experimentar o nível ${s.para}?` : `É normal. Queres ganhar base no nível ${s.para}?`}</p>
       <button class="btn" id="dsMudar">Mudar para ${s.para}</button>
@@ -5589,6 +5617,8 @@ const Exercicios = {
     this.serie = certo ? this.serie + 1 : 0;
     this.maior = Math.max(this.maior, this.serie);
     const m = document.querySelector('.xe .masc'), s = document.getElementById('exSerie');
+    // Um erro preocupa; três ou mais entristecem
+    Mascote.humor(m, certo ? 'feliz' : this.erros.length > 2 ? 'triste' : 'aflito');
     if(certo){
       Som.certo(this.serie); Mascote.gesto(m, 'salta', 640); Gestos.vibrar(12);
       const q = document.querySelector('.xe-q').getBoundingClientRect();
@@ -5632,7 +5662,7 @@ const Exercicios = {
     if(s && !ter && !s.prova) Licoes.adiantar(s.tema);
 
     alvo.innerHTML = `<div class="xf">
-      <div class="xf-cab">${Mascote.svg('fala')}<div><h1>${titulo}</h1><p>Acertaste ${this.acertos} de ${total}${this.maior > 2 ? ' · ' + this.maior + ' seguidas' : ''}</p></div></div>
+      <div class="xf-cab">${Mascote.svg(Mascote.nota(pct))}<div><h1>${titulo}</h1><p>Acertaste ${this.acertos} de ${total}${this.maior > 2 ? ' · ' + this.maior + ' seguidas' : ''}</p></div></div>
       <div class="xf-xp"><b id="xfXp">+${xp}</b><span>pontos</span></div>
       <div class="hoje"><div class="hoje-l">${Leque.svg(primeiro ? hj : -1)}</div>
         <h2>${primeiro ? (hj > 4 ? 'Abriste o ' : 'Abriste a ') + Leque.NOMES[hj] + '!' : Jogo.e.sequencia + (Jogo.e.sequencia === 1 ? ' dia seguido' : ' dias seguidos')}</h2>
@@ -5805,9 +5835,10 @@ const Estudo = {
   },
   heroi(){
     const r = this.recado(), p = this.proximo();
-    return `<div class="hoje"><div class="hoje-l">${Leque.svg()}</div>
+    const feito = Jogo.estudouHoje(), tt = !feito ? p.t : p.aberta ? 'Acabar a lição' : p.t === 'Mais uma' ? 'Fazer mais uma' : p.t;
+    return `<div class="hoje ${feito ? 'feito' : ''}"><div class="hoje-l">${Leque.svg()}</div>
       <h2>${r[0]}</h2><p>${r[1]}</p>
-      <button class="hoje-b" id="btnEstudar"><span><b>${p.t}</b><small>${p.tema}</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6.500 6.500 6.500-6.500 6.500"/></svg></button></div>`;
+      <button class="hoje-b" id="btnEstudar"><span><b>${tt}</b><small>${feito ? p.tema.split(' · ')[0] : p.tema}</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6.500 6.500 6.500-6.500 6.500"/></svg></button></div>`;
   }
 };
 
@@ -5857,7 +5888,7 @@ const Guia = {
 
   linha(){
     const e = this.ler();
-    if(e.on === false) return '';
+    if(e.on === false || (e.on === true && Jogo.estudouHoje())) return '';
     const m = Mascote.svg('');
     if(e.on !== true) return `<div class="gu">${m}<b>Queres um guia?</b><button class="gu-s" data-gu="sim">Sim</button><button class="gu-n" data-gu="nao">Não</button></div>`;
     const a = this.agora(), p = this.PASSOS[a.id];
@@ -6178,7 +6209,8 @@ const Jogo = {
     this.e.xp += xp + extra;
     this.e.xpHoje += xp + extra;
     if(aviso) setTimeout(() => Toast.mostrar(aviso), 1500);
-    setTimeout(() => { Som.festa(); Mascote.festa(innerWidth / 2, 190); }, 260);
+    const d = dados || {}, fraco = (d.pontuacao > 0 && d.pontuacao < 50) || (d.total && d.acertos / d.total < .5);
+    if(!fraco) setTimeout(() => { Som.festa(); Mascote.festa(innerWidth / 2, 190); }, 260);
 
     const novas = this.conquistasNovas();
     this.guardar();
@@ -6667,6 +6699,7 @@ const Login = {
       if(codigo.length !== 6){
         erro.textContent = 'Escreve os 6 dígitos.';
         erro.style.display = 'block';
+        Palco.erro();
         return;
       }
 
@@ -7102,7 +7135,7 @@ const Conversa = {
     Historico.registar({tipo:'conversa', titulo:this.tema, pontuacao:pontuacao || undefined,
                         detalhe:this.historico.length + ' trocas'});
     document.getElementById('v-modulo').innerHTML = `
-      <div class="xf"><div class="xf-cab">${Mascote.svg('fala')}<div><h1>Boa conversa!</h1><p>${this.tema} · ${this.historico.length} falas</p></div></div>
+      <div class="xf"><div class="xf-cab">${Mascote.svg(pontuacao ? Mascote.nota(pontuacao) : 'feliz')}<div><h1>${pontuacao && pontuacao < 50 ? 'Foi um bom treino!' : 'Boa conversa!'}</h1><p>${this.tema} · ${this.historico.length} falas</p></div></div>
       <div class="xf-xp"><b>${pontuacao || '+' + xp}</b><span>${pontuacao ? 'de 100' : 'pontos'}</span></div></div>
 
       ${fortes ? `<div class="cartao">
@@ -7345,7 +7378,7 @@ const Vocabulario = {
     const titulo = pct >= 90 ? 'Impecável!' : pct >= 70 ? 'Muito bem!' : pct >= 50 ? 'Estás quase lá!' : 'Bom treino!';
 
     document.getElementById('v-modulo').innerHTML = `
-      <div class="xf"><div class="xf-cab">${Mascote.svg('fala')}<div><h1>${titulo}</h1><p>Acertaste ${this.acertos} de ${this.ordem.length}</p></div></div>
+      <div class="xf"><div class="xf-cab">${Mascote.svg(Mascote.nota(pct))}<div><h1>${titulo}</h1><p>Acertaste ${this.acertos} de ${this.ordem.length}</p></div></div>
       <div class="xf-xp"><b>+${xp}</b><span>pontos</span></div></div>
       ${this.falhadas.length ? `
         <div class="seccao-titulo">Palavras a rever</div>
@@ -8274,7 +8307,7 @@ const Gravacao = {
     else if(pontuacao >= 50) bs.reverse();
 
     document.getElementById('v-modulo').innerHTML = `
-      <div class="xf xf-g"><div class="xf-cab">${Mascote.svg('fala')}<div><h1>${titulo}</h1><p>+${xp} pontos</p></div></div>
+      <div class="xf xf-g"><div class="xf-cab">${Mascote.svg(Mascote.nota(pontuacao))}<div><h1>${titulo}</h1><p>+${xp} pontos</p></div></div>
       <div class="xf-xp" ${pontuacao < 50 ? 'style="background:var(--ceu)"' : ''}><b>${pontuacao}</b><span>de 100</span></div></div>
       <div class="gr-ouvido"><div class="gr-ouvido-r">A frase</div><div class="gr-ouvido-t" data-conteudo>${escHTML(this.alvoTxt())}</div>
         ${transcricao ? `<div class="gr-ouvido-r" style="margin-top:12px;">O que ouvi</div><div class="gr-ouvido-t" data-conteudo>${escHTML(transcricao)}</div>` : ''}</div>
