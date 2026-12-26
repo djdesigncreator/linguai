@@ -1,4 +1,4 @@
-<!-- LINGUAI-VERSAO-66 · guia opcional por nível e 1 dia em Angola · live -->
+<!-- LINGUAI-VERSAO-67 · entrada só com email e Google (telefone em pausa) · live -->
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -1369,7 +1369,7 @@ body.em-exercicio .xe{padding-bottom:190px;}
    │  Resend) estão nos segredos das Edge Functions.        │
    └────────────────────────────────────────────────────────┘ */
 // Aparece no fundo do ecrã de entrada, para se saber que versão está aberta
-const VERSAO_APP = '66';
+const VERSAO_APP = '67';
 
 const CFG = {
   google:true,         // entrada com Google (função linguai-google)
@@ -1379,6 +1379,7 @@ const CFG = {
   funcao:   'linguai-api',
   angola:   'linguai-angola',   // pagamentos de Angola (Kikolo)
   cartao:   'linguai-cartao',   // Visa / Mastercard (MozPayment /bankpayment)
+  telefone: false,                // contas com número: volta a true quando o Sender ID dos SMS estiver aprovado
   sms:      'linguai-sms',      // contas com número de telemóvel
 
   // Bunny.net — endereço da Pull Zone, sem barra no fim.
@@ -6428,6 +6429,7 @@ const Telefone = {
   },
 
   campoHTML(){
+    if(!CFG.telefone) return `<input id="lgId" class="campo" type="email" inputmode="email" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="nome@gmail.com">`;
     const atual = this.escolhido();
     return `<div class="id-linha" id="lgIdLinha">
       <div class="id-pais" id="lgPaisChip">
@@ -6545,14 +6547,14 @@ const Login = {
     const esc = Palco.escolha();
     const m = this.folha(`
       <div class="lg-topo">
-        ${esqueci ? '<p class="lg-lema">Escreve o teu email ou número de telemóvel e enviamos-te um link.</p>' : ''}
+        ${esqueci ? `<p class="lg-lema">${CFG.telefone ? 'Escreve o teu email ou número de telemóvel' : 'Escreve o teu email'} e enviamos-te um link.</p>` : ''}
       </div>
 
       ${criar ? `
         <label class="rotulo">Nome</label>
         <input id="lgNome" class="campo" type="text" autocomplete="name" placeholder="Como te chamas?">` : ''}
 
-      <label class="rotulo" ${criar ? 'style="margin-top:14px;"' : ''}>Email ou número de telemóvel</label>
+      <label class="rotulo" ${criar ? 'style="margin-top:14px;"' : ''}>${CFG.telefone ? 'Email ou número de telemóvel' : 'Email'}</label>
       ${Telefone.campoHTML()}
 
       ${!esqueci ? `
@@ -6707,6 +6709,15 @@ const Login = {
   },
 
   verConfirmar(email, aviso){
+    // Contas com número à espera de um SMS que por agora não sai: não se deixa a pessoa presa
+    if(!CFG.telefone && Telefone.ehTel(email)){
+      try{ localStorage.removeItem('linguai:porConfirmar'); }catch(e){}
+      Rede.guardarToken(''); Rede.guardarRenovacao('');
+      this.modo = 'criar'; this.ver();
+      const er = document.getElementById('lgErro');
+      er.textContent = 'O código por SMS está parado. Entra com o Google ou cria a conta com o teu email.'; er.style.display = 'block';
+      return;
+    }
     const porSMS = Telefone.ehTel(email);
     this.folha(`
       <div class="lg-topo" style="padding-top:44px;">
@@ -6832,9 +6843,10 @@ const Login = {
     const nomeEl = document.getElementById('lgNome');
     const nome = nomeEl ? nomeEl.value.trim() : '';
 
-    if(ent.vazio) return falhar('Escreve o teu email ou número de telemóvel.');
+    if(ent.vazio) return falhar(CFG.telefone ? 'Escreve o teu email ou número de telemóvel.' : 'Escreve o teu email.');
+    if(tel && !CFG.telefone) return falhar('Por agora só dá com email. Escreve o teu email ou usa o Google.');
     if(tel && !numero) return falhar('Esse número não parece certo. Confirma o país (a bandeira) e o número.');
-    if(!tel && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return falhar('Escreve um email válido ou um número de telemóvel.');
+    if(!tel && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return falhar(CFG.telefone ? 'Escreve um email válido ou um número de telemóvel.' : 'Esse email não parece certo. Exemplo: nome@gmail.com');
     if(this.modo === 'criar' && !nome) return falhar('Escreve o teu nome.');
     if(this.modo !== 'esqueci' && senha.length < 8) return falhar('A palavra-passe tem de ter pelo menos 8 caracteres.');
 
