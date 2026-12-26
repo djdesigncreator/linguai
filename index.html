@@ -1,4 +1,4 @@
-<!-- LINGUAI-VERSAO-65 · preços novos (20, 99, 249) e 24 horas grátis · live -->
+<!-- LINGUAI-VERSAO-66 · guia opcional por nível e 1 dia em Angola · live -->
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -1264,6 +1264,22 @@ body.em-exercicio .xe{padding-bottom:190px;}
 .topo-dois{display:flex;justify-content:space-between;gap:10px;}
 #txPraticarD,#txAsstD{display:none;}#txPraticarT,#txAsstT{margin-bottom:16px!important;}
 .ter-folha .pg-erro{margin:0 0 10px;}
+
+/* ══ v66 · guia opcional ══ */
+.gu{display:flex;align-items:center;gap:11px;width:100%;min-height:62px;background:var(--lilas);color:var(--indigo);border-radius:22px;padding:8px 14px 8px 12px;margin-bottom:9px;text-align:left;--onda:#0A0A4A;}
+.gu .masc{width:46px;flex:0 0 auto;}
+.gu>b,.gu>span{flex:1;min-width:0;}.gu b{font-family:'Outfit',system-ui,sans-serif;font-size:17px;font-weight:700;line-height:1.2;}.gu span b{display:block;}
+.gu small{display:block;font-size:13.500px;font-weight:600;margin-bottom:1px;}
+.gu-v{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.800;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto;}
+.gu-s,.gu-n{min-height:44px;padding:0 17px;border-radius:15px;font-size:15.500px;font-weight:700;flex:0 0 auto;}
+.gu-s{background:var(--indigo);color:#fff;}.gu-n{background:#fff;color:var(--indigo);}.gu-n{margin-left:-4px;}
+.gu-cab{display:flex;align-items:center;gap:14px;margin:4px 0 10px;}.gu-cab .masc{width:78px;flex:0 0 auto;}
+.gu-cab small{font-size:14.500px;font-weight:600;color:var(--texto-suave);}.gu-cab h3{font-size:23px;line-height:1.15;}
+.gu-folha p{font-size:16.500px;line-height:1.5;margin-bottom:16px;}
+.gu-passos{margin-top:16px;}.gu-passos span{display:flex;align-items:center;gap:11px;font-size:15.500px;font-weight:500;padding:7px 2px;color:var(--texto-suave);}
+.gu-passos .eu{color:var(--indigo);font-weight:700;}.gu-passos i{width:22px;height:22px;border-radius:50%;border:2px solid #C3CCA6;flex:0 0 auto;}
+.gu-passos .eu i{border-color:var(--indigo);}.gu-passos .ok i{background:var(--indigo);border-color:var(--indigo);}.gu-passos i svg{display:block;width:18px;height:18px;fill:none;stroke:var(--verde);stroke-width:3.400;stroke-linecap:round;stroke-linejoin:round;}
+.gu-fim{display:flex;justify-content:space-between;gap:12px;margin-top:8px;}.gu-fim .lg-link{width:auto;}
 </style>
 </head>
 <body>
@@ -1353,7 +1369,7 @@ body.em-exercicio .xe{padding-bottom:190px;}
    │  Resend) estão nos segredos das Edge Functions.        │
    └────────────────────────────────────────────────────────┘ */
 // Aparece no fundo do ecrã de entrada, para se saber que versão está aberta
-const VERSAO_APP = '65';
+const VERSAO_APP = '66';
 
 const CFG = {
   google:true,         // entrada com Google (função linguai-google)
@@ -1681,6 +1697,10 @@ Object.assign(RESERVA, {
 });
 // v64: textos novos ou encurtados
 Object.assign(RESERVA, {
+  z_g0:'Queres um guia?', z_sim:'Sim', z_nao:'Não', z_gf:'Feito por hoje', z_gh:'Para hoje', z_ga:'Amanhã há mais', z_gt:'O teu guia', z_gs:'Estudar sem guia', z_gp:'Guia de estudo', z_fe:'Fechar',
+  z_p0:'Descobre o teu nível', z_p1:'Aprende palavras com imagens', z_p2:'Treina os verbos', z_b1:'Escolher', z_b2:'Gravar', z_b3:'Ver palavras', z_b4:'Treinar',
+  z_d0:'Diz-nos quanto já sabes. Se tens dúvidas, começa em Iniciante.', z_d1:'Ouve cada frase duas vezes e repete em voz alta. No fim, joga.', z_d2:'Não tenhas vergonha de errar. Grava, vê a nota e tenta outra vez.',
+  z_d3:'Poucas palavras por dia chegam. Diz cada uma em voz alta.', z_d4:'Usa frases curtas. Errar faz parte, é assim que se aprende.', z_d5:'Escolhe um verbo e faz três frases tuas com ele.', z_d6:'Conta o teu dia em poucas linhas. Depois lê os erros com calma.',
   y_pontos:'pontos', y_sons:'Sons', y_conv:'Falar', y_ver_ex:'Ver exemplos', y_mais:'Ver mais', y_corrigir:'Corrigir', y_verbos:'Verbos', y_mais_v:'Mais verbos',
   y_escolher:'Escolher', y_meu_plano:'É o teu plano', y_cupao:'Tens um cupão?', y_sair:'Sair da conta', y_quero:'Quero aprender', y_explicar:'Explicar em',
   y_prog:'O meu progresso', y_hist:'Ver o que já estudei', y_perguntar:'Perguntar à professora', y_outra:'Tentar outra vez', y_uma:'Escolhe uma ou mais.', y_criar:'Criar as minhas aulas',
@@ -2018,6 +2038,7 @@ const Ecras = {
           return r ? 'faltam ' + r + (u.plano ? '' : ' de teste') : 'escolhe um plano';
         })()}</p></div>${Mascote.svg('fala')}</div>
       ${Estudo.heroi()}
+      <div id="guiaLugar"></div>
       <button class="in-meta" id="barraMeta"><div><b>${pct}%</b><span>${metaFeita ? '✓ ' + t('meta_feita') : t('meta_hoje')}<br>${Jogo.e.xpHoje} de ${meta.xp} pontos</span></div>
         <div class="barra"><div class="barra-fill" id="barraFill"></div></div></button>
       ${Missoes.html()}
@@ -2040,6 +2061,7 @@ const Ecras = {
     if(ps) ps.onclick = () => Percurso.abrir();
 
     alvo.querySelector('#btnEstudar').onclick = () => Estudo.agora();
+    Guia.pintar();
     Missoes.ligar(alvo);
     const boneco = alvo.querySelector('.in-topo .masc');
     boneco.onclick = () => { Mascote.gesto(boneco, 'salta', 640); const o = OLA[dest.c]; if(o) Mascote.dizer(o[0], o[2]); };
@@ -2091,6 +2113,7 @@ const Ecras = {
         <button class="pf-idioma" data-trocar="origem"><span><small>Explicar em</small>${org.b} ${org.n}</span><u>Trocar</u></button></div>
       <div class="av-lugar" data-onde="perfil">${Avisos.cartao()}</div>
       <div class="cartao pf-lin"><b>Sons</b><button class="chave ${Som.ligado() ? 'on' : ''}" id="perfSom" role="switch" aria-checked="${Som.ligado()}" aria-label="Sons"></button></div>
+      <div class="cartao pf-lin"><b>Guia de estudo</b><button class="chave ${Guia.ligado() ? 'on' : ''}" id="perfGuia" role="switch" aria-checked="${Guia.ligado()}" aria-label="Guia de estudo"></button></div>
       <details class="mais"><summary>Conquistas<small>${Jogo.e.conquistas.length} de ${CONQUISTAS.length}</small></summary><div class="mais-c">${Jogo.painelConquistas()}</div></details>
       <details class="mais"><summary>O meu progresso</summary><div class="mais-c"><div id="progressoPerfil"><div class="cartao" style="text-align:center;">A carregar…</div></div>
         <button class="btn btn-calmo" id="perfHist" style="margin-top:10px;">Ver o que já estudei</button></div></details>
@@ -2103,6 +2126,8 @@ const Ecras = {
     Convites.pintar('conviteCartao');
     Progresso.pintar('progressoPerfil');
 
+    const pg = document.getElementById('perfGuia');
+    if(pg) pg.onclick = () => { const on = !Guia.ligado(); Guia.mudar(on); pg.classList.toggle('on', on); pg.setAttribute('aria-checked', on); };
     const bv = document.getElementById('perfSom');
     if(bv) bv.onclick = () => {
       const on = !Som.ligado();
@@ -3294,7 +3319,7 @@ const Pagamento = {
      A app regista a intenção no servidor (para o webhook saber de quem é o
      pagamento) e abre a página da Kikolo noutro separador. Esta janela fica
      à espera e fecha sozinha quando o plano activar. */
-  precosAO: {semanal:2150, mensal:10773},
+  precosAO: {diario:5601, semanal:2150, mensal:10773},
   kz(v){ return Number(v || 0).toLocaleString('pt-PT', {useGrouping:'always', maximumFractionDigits:0}) + ' Kz'; },
 
   angola(){
@@ -5900,6 +5925,100 @@ const Estudo = {
 };
 
 /* ══════════════════════════════════════════════════════════
+   GUIA — opcional. Uma linha no Início diz o que fazer a seguir,
+   conforme o nível. Toca-se para ver a dica e começar.
+   Quem prefere estudar sozinho diz que não e nunca mais aparece.
+   ══════════════════════════════════════════════════════════ */
+const Guia = {
+  PASSOS:{
+    nivel:      {t:'Descobre o teu nível',        d:'Diz-nos quanto já sabes. Se tens dúvidas, começa em Iniciante.', b:'Escolher'},
+    exercicio:  {t:'Faz uma lição',               d:'Ouve cada frase duas vezes e repete em voz alta. No fim, joga.', b:'Começar'},
+    gravacao:   {t:'Grava a tua voz',             d:'Não tenhas vergonha de errar. Grava, vê a nota e tenta outra vez.', b:'Gravar'},
+    vocabulario:{t:'Aprende palavras com imagens',d:'Poucas palavras por dia chegam. Diz cada uma em voz alta.', b:'Ver palavras'},
+    conversa:   {t:'Fala com a professora',       d:'Usa frases curtas. Errar faz parte, é assim que se aprende.', b:'Falar'},
+    verbos:     {t:'Treina os verbos',            d:'Escolhe um verbo e faz três frases tuas com ele.', b:'Treinar'},
+    escrita:    {t:'Escreve um texto curto',      d:'Conta o teu dia em poucas linhas. Depois lê os erros com calma.', b:'Escrever'}
+  },
+  // Primeiros passos e, depois, uma coisa para cada dia da semana (segunda a domingo)
+  INICIO:{
+    'Iniciante': ['exercicio','gravacao','vocabulario','conversa'],
+    'Intermédio':['exercicio','conversa','verbos','escrita'],
+    'Avançado':  ['conversa','escrita','verbos','gravacao']
+  },
+  SEMANA:{
+    'Iniciante': ['exercicio','vocabulario','exercicio','gravacao','exercicio','conversa','vocabulario'],
+    'Intermédio':['exercicio','conversa','verbos','escrita','exercicio','conversa','gravacao'],
+    'Avançado':  ['conversa','escrita','verbos','conversa','escrita','gravacao','conversa']
+  },
+  IR:{vocabulario:'vocab', conversa:'conversa', verbos:'verbos', escrita:'escrita'},
+
+  ler(){ try{ return JSON.parse(localStorage.getItem('linguai:guia') || '{}') || {}; }catch(e){ return {}; } },
+  guardar(e){ try{ localStorage.setItem('linguai:guia', JSON.stringify(e)); }catch(x){} },
+  ligado(){ return this.ler().on === true; },
+  mudar(on){ const e = this.ler(); e.on = on; this.guardar(e); },
+  marcar(id){ const e = this.ler(); e.f = e.f || []; if(!e.f.includes(id)){ e.f.push(id); this.guardar(e); } },
+  nivel(){ const n = Estudo.nivel(); return this.INICIO[n] ? n : ''; },
+
+  // O que mostrar agora
+  agora(){
+    const n = this.nivel(); if(!n) return {id:'nivel'};
+    const f = this.ler().f || [], l = this.INICIO[n], i = l.findIndex(x => !f.includes(x));
+    if(i >= 0) return {id:l[i], passo:i + 1, total:l.length};
+    const id = this.SEMANA[n][Leque.hoje()];
+    return {id, hoje:true, feito:!!(Jogo.e.fez && Jogo.e.fez.dia === Jogo.hoje() && Jogo.e.fez[id])};
+  },
+
+  linha(){
+    const e = this.ler();
+    if(e.on === false) return '';
+    const m = Mascote.svg('');
+    if(e.on !== true) return `<div class="gu">${m}<b>Queres um guia?</b><button class="gu-s" data-gu="sim">Sim</button><button class="gu-n" data-gu="nao">Não</button></div>`;
+    const a = this.agora(), p = this.PASSOS[a.id];
+    return `<button class="gu" data-gu="ver">${m}<span><small>${a.feito ? 'Feito por hoje' : a.hoje ? 'Para hoje' : a.passo ? `Passo ${a.passo} de ${a.total}` : 'O teu guia'}</small><b>${a.feito ? 'Amanhã há mais' : p.t}</b></span><svg class="gu-v" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>`;
+  },
+  pintar(){
+    const l = document.getElementById('guiaLugar'); if(!l) return;
+    l.innerHTML = this.linha();
+    l.querySelectorAll('[data-gu]').forEach(b => b.onclick = () => {
+      const q = b.dataset.gu; Som.toque();
+      if(q === 'nao'){ this.mudar(false); this.pintar(); return Toast.mostrar('Está bem. Se mudares de ideia, está no Perfil.'); }
+      if(q === 'sim'){ this.mudar(true); this.pintar(); }
+      this.abrir();
+    });
+  },
+
+  abrir(){
+    const a = this.agora(), p = this.PASSOS[a.id], n = this.nivel(), f = this.ler().f || [];
+    const d = document.createElement('div');
+    d.className = 'folha-fundo';
+    d.innerHTML = `<div class="folha gu-folha">
+      <div class="gu-cab">${Mascote.svg('fala')}<div><small>${a.hoje ? 'Para hoje' : a.passo ? `Passo ${a.passo} de ${a.total}` : 'O teu guia'}</small><h3>${p.t}</h3></div></div>
+      <p>${p.d}</p>
+      <button class="btn" id="guIr">${p.b}</button>
+      ${a.passo ? `<div class="gu-passos">${this.INICIO[n].map(x => `<span class="${f.includes(x) ? 'ok' : x === a.id ? 'eu' : ''}"><i>${f.includes(x) ? '<svg viewBox="0 0 24 24"><path d="m6 12.500 4 4 8-9"/></svg>' : ''}</i>${this.PASSOS[x].t}</span>`).join('')}</div>` : ''}
+      <div class="gu-fim"><button class="lg-link" id="guFecha">Fechar</button><button class="lg-link" id="guSem">Estudar sem guia</button></div></div>`;
+    document.body.appendChild(d);
+    const sai = () => d.remove();
+    d.onclick = e => { if(e.target === d) sai(); };
+    d.querySelector('#guFecha').onclick = sai;
+    d.querySelector('#guSem').onclick = () => { sai(); this.mudar(false); this.pintar(); };
+    d.querySelector('#guIr').onclick = () => { sai(); this.ir(a.id); };
+  },
+  ir(id){
+    if(!Rota.podeUsar()) return Rota.barrar();
+    if(id === 'nivel') return Licoes.abrir();
+    if(id === 'exercicio') return Estudo.agora();
+    if(id === 'gravacao'){
+      const a = Historico.licaoAberta();
+      if(!a) return Estudo.agora();
+      Estudo.repor(a); return Gravacao.abrir(a.licao.frases[0], a.licao, 0);
+    }
+    if(id === 'verbos') this.marcar('verbos');   // ver os verbos já conta
+    Rota.abrirPratica(this.IR[id]);
+  }
+};
+
+/* ══════════════════════════════════════════════════════════
    LÍNGUAS DA NOSSA TERRA (BANTU)
    Frases fixas, tiradas de gramáticas, manuais e guias publicados.
    Nada aqui é inventado pela IA, e só há som quando houver voz de verdade.
@@ -6162,7 +6281,7 @@ const Jogo = {
 
     // Missões do dia e leque da semana dão prémio uma só vez
     if(!this.e.fez || this.e.fez.dia !== h) this.e.fez = {dia:h};
-    this.e.fez[tipo] = 1;
+    this.e.fez[tipo] = 1; Guia.marcar(tipo);
     if(!this.e.fez.premio && Missoes.lista().every(m => Missoes.feita(m))){ this.e.fez.premio = 1; extra += Missoes.PREMIO; aviso = `Missões feitas! +${Missoes.PREMIO} pontos`; }
     const sem = Leque.semana()[0];
     if(this.e.semanaPremio !== sem && Leque.feitos().every(Boolean)){ this.e.semanaPremio = sem; extra += Missoes.SEMANA; aviso = `Leque completo! +${Missoes.SEMANA} pontos`; }
