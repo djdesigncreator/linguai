@@ -560,7 +560,7 @@ let origemP = '', estadoP = '', paginaP = 0;
 const origemTxt = p => p.origem === 'kikolo' ? 'Angola · Multicaixa' :
   ({checkout:'M-Pesa/e-Mola', mpesa:'M-Pesa', emola:'e-Mola', cartao:'Cartão'}[p.metodo] || p.metodo || 'MozPayment') + (p.numero ? ' · ' + p.numero : '');
 const etqPagamento = e => e === 'completed' ? '<span class="etq ok">Pago</span>' :
-  e === 'pending' ? '<span class="etq aviso">Pendente</span>' : `<span class="etq mal">${esc(e)}</span>`;
+  e === 'pending' ? '<span class="etq aviso">Pendente</span>' : `<span class="etq ${e === 'preparado' ? '' : 'mal'}">${e === 'preparado' ? 'Só viu os planos' : esc(e)}</span>`;
 
 async function pagamentos(){
   conteudo().innerHTML = `
