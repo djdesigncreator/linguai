@@ -1,4 +1,4 @@
-<!-- LINGUAI-VERSAO-69 · gravar a voz: fala e a nota vem sozinha · live -->
+<!-- LINGUAI-VERSAO-70 · botões sempre à vista e uma indicação em cada ecrã · live -->
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -1362,6 +1362,45 @@ body.em-exercicio .au-e{padding-bottom:12px;}
 .gr-bts .btn{margin-top:9px;}
 .gr-botao svg + svg{display:none;}.gr-botao.a-gravar svg{display:none;}.gr-botao.a-gravar svg + svg{display:block;}
 #v-modulo .gr-palco{padding-bottom:20px;}
+/* ══ v70 · nada fica atrás do menu; cada ecrã diz o que fazer ══ */
+body.em-modulo .nav{display:none;}
+body.em-modulo #ecra{padding-bottom:calc(22px + env(safe-area-inset-bottom));}
+.nav{transition:transform .26s cubic-bezier(.3,1,.4,1);}
+body.nav-fora .nav{transform:translateY(130%);}
+.pista{color:#5B6478;font-size:15.500px;font-weight:500;line-height:1.4;text-align:center;margin:0 6px 14px;text-wrap:balance;}
+.pista.esq{text-align:left;margin:4px 0 14px;}
+#v-praticar .pista,#v-assistente .pista{color:#2F3A12;}
+/* o botão principal acompanha o ecrã até a pessoa chegar a ele */
+body.em-modulo .pe{position:sticky;bottom:calc(14px + env(safe-area-inset-bottom));z-index:6;box-shadow:0 0 0 8px #F2F6E6;}
+body.em-modulo #v-modulo > .voltar:first-child,body.em-modulo #v-modulo > .topo-dois:first-child{position:sticky;top:10px;z-index:7;}
+body.em-modulo #v-modulo > .voltar:first-child{box-shadow:0 0 0 5px #F2F6E6;}
+.gr-bts{display:contents;}
+/* gravar: o microfone fica sempre no fundo, à mão */
+#v-modulo .gr-palco,#v-modulo .cv-palco{position:sticky;bottom:0;z-index:5;background:#F2F6E6;border:0;padding:6px 0 calc(16px + env(safe-area-inset-bottom));}
+#v-modulo .gr-palco[hidden]{display:none;}
+.gr-dica{color:#5B6478;font-size:16px;font-weight:500;line-height:1.4;text-wrap:balance;}.tv-p .gr-dica{color:#fff;}
+#v-modulo .gr-dica-erro{color:#C22B1B;font-weight:600;}
+.gr-botao:not(.a-gravar){position:relative;}
+#grBotao:not(.a-gravar)::after,#cvMic:not(.a-gravar)::after{content:'';position:absolute;inset:0;border-radius:50%;border:4px solid var(--fogo);animation:chama 1.900s ease-out infinite;pointer-events:none;}
+@keyframes chama{from{transform:scale(1);opacity:.75;}to{transform:scale(1.500);opacity:0;}}
+.cv-fio{min-height:0;height:calc(100dvh - 400px);max-height:none;}
+#v-modulo .cv-palco{padding-top:12px;}
+/* palavras com imagens */
+.vc-q{display:flex;align-items:center;justify-content:center;background:#fff;border-radius:30px;padding:14px;margin-bottom:10px;height:clamp(150px,34dvh,280px);}
+.vc-q img{max-width:100%;height:100%;object-fit:contain;}
+.xr .xe-ouve{margin-top:12px;background:rgba(255,255,255,.6);color:var(--indigo);}
+#v-modulo .ni{min-height:max(384px,calc(100dvh - 240px));}
+/* telemóveis baixos */
+@media (max-height:720px){
+  .in-topo .masc{width:78px;}.in-topo > div{padding-bottom:9px;}
+  .hoje{padding:14px 14px 14px;}.hoje .lsem{max-width:206px;}.hoje h2{font-size:22px;margin-top:5px;}.hoje p{margin-top:2px;}.hoje-b{margin-top:11px;min-height:62px;}
+  .gr-onda{height:44px;margin-bottom:8px;}.gr-frase{padding:20px 16px 16px;}.gr-ouvir{margin-top:14px;}.gr-etiqueta{margin-bottom:8px;}
+  .xe-som{width:78px;height:78px;margin:0 auto;}.xe-som svg{width:38px;height:38px;}.xe-q{padding-bottom:16px;margin-bottom:10px;}.xo{gap:7px;}.xo-o{min-height:54px;padding-top:6px;padding-bottom:6px;}.pista{margin-bottom:10px;}
+  .xf-cab .masc{width:86px;}.xf-xp{padding:9px;}.xf-xp b{font-size:44px;}
+}
+@media (max-height:600px){.in-topo p{margin-top:1px;}.hoje .lsem{max-width:150px;}.topo{margin-bottom:6px;}.hoje-b small{font-size:13px;}.xe-t{min-height:64px;}.xe-t .masc{width:66px;}.xo-linha{min-height:96px;}}
+@media (prefers-reduced-motion:reduce){#grBotao::after,#cvMic::after{animation:none!important;opacity:0;}.nav{transition:none;}}
+body.em-modulo #v-modulo > .topo-dois:first-child{top:0;background:#F2F6E6;margin:-8px -18px 0;padding:8px 18px;}
 </style>
 </head>
 <body>
@@ -1390,6 +1429,7 @@ body.em-exercicio .au-e{padding-bottom:12px;}
     <section class="vista" id="v-praticar">
       <h1 style="font-size:23px;margin-bottom:6px;" id="txPraticarT"></h1>
       <p style="color:var(--texto-suave);font-size:13.5px;margin-bottom:20px;" id="txPraticarD"></p>
+      <p class="pista esq">Toca num cartão para o abrires.</p>
       <div id="listaPraticas"></div>
     </section>
 
@@ -1451,7 +1491,7 @@ body.em-exercicio .au-e{padding-bottom:12px;}
    │  Resend) estão nos segredos das Edge Functions.        │
    └────────────────────────────────────────────────────────┘ */
 // Aparece no fundo do ecrã de entrada, para se saber que versão está aberta
-const VERSAO_APP = '69';
+const VERSAO_APP = '70';
 
 const CFG = {
   google:true,         // entrada com Google (função linguai-google)
@@ -1780,6 +1820,7 @@ Object.assign(RESERVA, {
 });
 // v64: textos novos ou encurtados
 Object.assign(RESERVA, {
+  p_0:'Toca em Começar para abrir a tua lição.',   p_1:'Toca na frase que se parece mais contigo.',   p_2:'Toca num tema para começar.',   p_3:'Ouve e repete em voz alta. Depois toca em Seguinte.',   p_4:'Ouve e repete em voz alta. Depois toca em Jogar.',   p_5:'Lê em voz alta. Depois toca em Jogar.',   p_6:'Lê a regra. Toca no exemplo para o ouvir.',   p_7:'Toca na resposta certa.',   p_8:'Toca na palavra que falta.',   p_9:'Toca no altifalante para ouvir outra vez. Depois escolhe a frase.',   p_10:'Toca nas palavras, pela ordem certa.',   p_11:'Toca numa frase e depois na tradução dela.',   p_12:'Toca no botão vermelho e diz a frase em voz alta.',   p_13:'Diz a frase agora. Quando acabares, toca no botão para parar.',   p_14:'Toca para comparares a tua voz com a certa.',   p_15:'Toca numa lição para começar.',   p_16:'Lê em voz alta. Depois toca em Seguinte.',   p_17:'Toca num assunto para começares a falar.',   p_18:'Toca no botão vermelho e fala.',   p_19:'Fala agora. Quando acabares, toca no botão para parar.',   p_20:'Podes começar com uma palavra só. Errar faz parte.',   p_21:'Escreve uma ou mais frases sobre o tema e toca em Corrigir.',   p_22:'Toca num verbo para veres como se usa.',   p_23:'Escreve, ou toca no microfone e fala. Depois toca em Traduzir.',   p_24:'Toca no botão verde e fala.',   p_25:'Fala à vontade. Toca no botão para parar.',   p_26:'A tradução aparece aqui, frase a frase.',   p_27:'Toca numa categoria para começar.',   p_28:'O que é isto? Toca na palavra certa.',   p_29:'Toca num cartão para o abrires.',   p_30:'Toca numa pergunta ou escreve a tua em baixo.', 
   v_1:'Fala agora. Toca para parar.', v_2:'Não te ouvi. Tenta outra vez.', v_3:'A ouvir a tua voz…', v_4:'Cancelar', v_5:'Não consegui avaliar. A tua gravação está guardada.', v_6:'A minha voz', v_7:'Voz certa', v_8:'A frase', v_9:'Toca para gravar',
   w_1:'O teu percurso', w_2:'Prova final', w_3:'Escolher outros temas', w_4:'Devagar', w_5:'Percebi', w_6:'Repara nisto', w_7:'Lembras-te?', w_8:'Revê o que já aprendeste', w_9:'Quanto já sabes?',
   w_10:'15 perguntas. Com 80% passas de nível.', w_11:'Passaste!', w_12:'Faltou pouco', w_13:'Precisas de 80%. Revê e tenta outra vez.', w_14:'Ver o meu certificado', w_15:'Rever agora', w_16:'Voltar ao início',
@@ -2344,7 +2385,7 @@ const Rota = {
   ir(vista){
     if(typeof Tradutor !== 'undefined' && Tradutor.vivo) Tradutor.pararVivo();
     Estado.vista = vista; Terra.muda = false; Vozes.calar(); Gravacao.largar();
-    document.body.classList.remove('em-exercicio');
+    document.body.classList.remove('em-exercicio', 'em-modulo', 'nav-fora');
     document.querySelectorAll('.vista').forEach(v => v.classList.remove('on'));
     const alvo = document.getElementById('v-' + vista);
     if(alvo) alvo.classList.add('on');
@@ -2359,6 +2400,7 @@ const Rota = {
   mostrarModulo(){
     Estado.vista = 'modulo'; Terra.muda = false; Vozes.calar(); Gravacao.largar();
     document.body.classList.remove('em-exercicio');
+    document.body.classList.add('em-modulo');          // dentro de uma actividade o menu sai da frente
     document.querySelectorAll('.vista').forEach(v => v.classList.remove('on'));
     document.getElementById('v-modulo').classList.add('on');
     document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('on'));
@@ -2446,7 +2488,7 @@ const Licoes = {
     document.body.classList.remove('em-exercicio');
     this.alvo().innerHTML = `
       <button class="voltar" data-sair>← ${t('voltar')}</button>
-      <h1 style="margin-bottom:14px;">Quanto já sabes?</h1>
+      <h1>Quanto já sabes?</h1><p class="pista esq">Toca na frase que se parece mais contigo.</p>
       <div data-conteudo>${Degraus.html(Estado.origem)}</div>`;
     window.scrollTo(0, 0);
     this.alvo().querySelector('[data-sair]').onclick = () => Rota.ir('praticar');
@@ -2484,6 +2526,7 @@ const Licoes = {
       ${(() => { const f = this.temas.length - Feitos.quantosFaltam(this.nivel, this.temas); return `
       <p style="font-size:15px;font-weight:600;">${f} de ${this.temas.length} feitos</p>
       <div class="te-barra"><i style="width:${Math.max(4, f / this.temas.length * 100)}%"></i></div>`; })()}
+      <p class="pista esq">Toca num tema para começar.</p>
       <div>
         ${lote.map((x, i) => {
           const feito = Feitos.lista(this.nivel).indexOf(x) > -1, seg = x === Feitos.proximoPorFazer(this.nivel, this.temas);
@@ -3525,7 +3568,7 @@ const Assistente = {
   },
 
   boasVindas(){
-    return `<div class="asst-vazio">
+    return `<div class="asst-vazio"><p class="pista">Toca numa pergunta ou escreve a tua em baixo.</p>
       <div class="asst-sugs">
         ${SUGESTOES.map(s => `<button class="asst-sug" data-sug="${s.m}">${s.r}</button>`).join('')}
       </div></div>`;
@@ -4260,6 +4303,7 @@ const Caminho = {
       <div class="topo-dois"><button class="voltar" id="caSair">← ${t('voltar')}</button><button class="voltar" id="caNivel">${n} ▾</button></div>
       <h1>O teu percurso</h1><p class="ca-n">${ja} de ${tot} lições</p>
       <div class="te-barra"><i style="width:${Math.max(3, ja / tot * 100)}%"></i></div>
+      ${prox ? '<p class="pista esq">Toca em Começar para abrir a tua lição.</p>' : ''}
       ${us.map((u, i) => { const k = u.temas.filter(x => f.has(x)).length, on = i === this.aberta;
         return `<section class="cu ${on ? 'on' : ''} ${k === 5 ? 'fim' : ''}" style="--c:${this.CORES[i]}">
           <button class="cu-t" data-u="${i}" aria-expanded="${on}"><i>${k === 5 ? visto : i + 1}</i><span><b>${u.t}</b><small>${u.d}</small></span><em>${k}/5</em></button>
@@ -4354,7 +4398,8 @@ const Aula = {
           <div class="fg-b"><button class="ouvir-frase" id="auOuvir">${ico('M4 9.500v5h3.500L13 19V5L7.500 9.500zM16.500 9a4.200 4.200 0 0 1 0 6')}<span>Ouvir</span></button>
           <button id="auLento">${ico('M12 7v5l3.500 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z')}<span>Devagar</span></button>
           <button class="gravar-frase" id="auFalar">${ico('M12 3.500a3 3 0 0 0-3 3V11a3 3 0 0 0 6 0V6.500a3 3 0 0 0-3-3zM5.500 11a6.500 6.500 0 0 0 13 0M12 17.500V21')}<span>Falar</span></button></div></div>
-        <button class="btn au-seg" id="auSeg">${ult ? 'Jogar' : 'Seguinte'}</button>`;
+        <p class="pista">Ouve e repete em voz alta. ${ult ? 'Depois toca em Jogar.' : 'Depois toca em Seguinte.'}</p>
+        <button class="btn au-seg pe" id="auSeg">${ult ? 'Jogar' : 'Seguinte'}</button>`;
       depois = () => {
         const o = document.getElementById('auOuvir');
         o.onclick = () => Licoes.falar(f.alvo, o);
@@ -4367,15 +4412,15 @@ const Aula = {
       const d = L.dica;
       dentro = `<div class="au-dica"><small>Repara nisto</small><h2 data-conteudo>${escHTML(d.t)}</h2><p data-conteudo>${escHTML(d.d)}</p>
         <button id="auEx" data-conteudo>${ico('M4 9.500v5h3.500L13 19V5L7.500 9.500zM16.500 9a4.200 4.200 0 0 1 0 6')}<span><b>${escHTML(d.ex)}</b>${escHTML(d.exo)}</span></button></div>
-        <button class="btn au-seg" id="auSeg">Percebi</button><button class="lg-link" id="auDuvida">Perguntar à professora</button>`;
+        <p class="pista">Lê a regra. Toca no exemplo para o ouvir.</p><button class="btn au-seg pe" id="auSeg">Percebi</button><button class="lg-link" id="auDuvida">Perguntar à professora</button>`;
       depois = () => { document.getElementById('auEx').onclick = e => Licoes.falar(d.ex, e.currentTarget); document.getElementById('auDuvida').onclick = () => { Vozes.calar(); Duvidas.abrir(L.tema, d.ex); }; };
     }else{
       // Pergunta rápida sobre o que acabou de ver
       const certo = p.q[Math.floor(Math.random() * p.q.length)], f = L.frases[certo];
       const ops = Exercicios.baralhar([certo, ...Exercicios.baralhar(L.frases.map((_, k) => k).filter(k => k !== certo && k <= Math.max(...p.q))).slice(0, 2)]);
       dentro = `<div class="xe-q" style="--q:#FFD12E"><div class="xe-t"><h2>Lembras-te?</h2>${Mascote.svg('')}</div><div class="xe-f" data-conteudo>${escHTML(f.alvo)}</div></div>
-        <div class="xo" data-conteudo>${ops.map((k, n) => `<button class="xo-o" data-k="${k}" style="--n:${n}"><i>${'ABC'[n]}</i><span>${escHTML(L.frases[k].origem)}</span></button>`).join('')}</div>
-        <button class="btn au-seg" id="auSeg" hidden>Seguinte</button>`;
+        <p class="pista">Toca na resposta certa.</p><div class="xo" data-conteudo>${ops.map((k, n) => `<button class="xo-o" data-k="${k}" style="--n:${n}"><i>${'ABC'[n]}</i><span>${escHTML(L.frases[k].origem)}</span></button>`).join('')}</div>
+        <button class="btn au-seg pe" id="auSeg" hidden>Seguinte</button>`;
       depois = () => alvo.querySelectorAll('[data-k]').forEach(b => b.onclick = () => {
         const bom = Number(b.dataset.k) === certo;
         alvo.querySelectorAll('[data-k]').forEach(x => { x.disabled = true; x.classList.add(Number(x.dataset.k) === certo ? 'op-certa' : x === b ? 'op-errada' : 'op-fora'); });
@@ -4398,7 +4443,7 @@ const Aula = {
 const Pergunta = {
   html(p, i, total, corpo){
     return `<div class="xe au-e" data-sem-gesto><div class="xe-topo"><div class="xe-barra"><i style="width:${Math.max(5, i / total * 100)}%"></i></div><span class="xe-serie">${i + 1}/${total}</span></div>
-      <div class="xe-q" style="--q:${Leque.CORES[i % 4]}"><div class="xe-t"><h2></h2>${Mascote.svg('')}</div><div class="xe-f pq-f" data-conteudo>${escHTML(p)}</div></div>${corpo}</div>`;
+      <div class="xe-q" style="--q:${Leque.CORES[i % 4]}"><div class="xe-t"><h2></h2>${Mascote.svg('')}</div><div class="xe-f pq-f" data-conteudo>${escHTML(p)}</div></div><p class="pista">Toca na resposta certa.</p>${corpo}</div>`;
   },
   opcoes(l){ return `<div class="xo" data-conteudo>${l.map((o, k) => `<button class="xo-o" data-op="${k}" style="--n:${k}"><i>${'ABCDEF'[k]}</i><span>${escHTML(o)}</span></button>`).join('')}</div>`; },
   nivel(T, nivel, feedback, id){
@@ -5213,6 +5258,7 @@ const Estatisticas = {
 const Exercicios = {
   lista:[], idx:0, acertos:0, erros:[], licao:null, serie:0, maior:0, revisao:false,
   COR:{traduzir:'#FFD12E', dizer:'#7FC8FF', completar:'#C2A8FF', ouvir:'#0A0A4A', ordenar:'#FF7262', pares:'#7FC8FF'},
+  PISTA:{traduzir:'Toca na resposta certa.', dizer:'Toca na resposta certa.', completar:'Toca na palavra que falta.', ouvir:'Toca no altifalante para ouvir outra vez. Depois escolhe a frase.', ordenar:'Toca nas palavras, pela ordem certa.', pares:'Toca numa frase e depois na tradução dela.'},
   NOME:{traduzir:'O que significa?', dizer:'Como se diz?', completar:'Que palavra falta?', ouvir:'O que ouviste?', ordenar:'Põe por ordem', pares:'Junta os pares'},
 
   baralhar(a){
@@ -5320,6 +5366,7 @@ const Exercicios = {
           : e.tipo === 'pares' ? ''
           : `<div class="xe-f" data-conteudo>${texto}</div>${e.tipo === 'completar' ? `<p data-conteudo>${escHTML(e.origem)}</p>` : ''}${e.tipo === 'traduzir' && !this.licao.terra ? `<button class="xe-ouve" id="exSom">${seta}Ouvir</button>` : ''}`}
       </div>
+      <p class="pista">${this.PISTA[e.tipo]}</p>
       <div id="exOpcoes" class="xo x-${e.tipo}" data-conteudo>${this.corpo(e)}</div>
       <div id="exReacao"></div></div>`;
     document.body.classList.add('em-exercicio');
@@ -5336,7 +5383,7 @@ const Exercicios = {
   },
 
   corpo(e){
-    if(e.tipo === 'ordenar') return `<div class="xo-linha" id="exLinha"></div><div class="xo-banco">${e.pecas.map((p, i) => `<span class="xo-lugar"><button class="xo-p" data-p="${i}">${escHTML(p)}</button></span>`).join('')}</div><button class="btn" id="exVer" disabled>Verificar</button>`;
+    if(e.tipo === 'ordenar') return `<div class="xo-linha" id="exLinha"></div><div class="xo-banco">${e.pecas.map((p, i) => `<span class="xo-lugar"><button class="xo-p" data-p="${i}">${escHTML(p)}</button></span>`).join('')}</div><button class="btn pe" id="exVer" disabled>Verificar</button>`;
     if(e.tipo === 'pares'){
       const lado = k => this.baralhar(e.pares.map((p, i) => i)).map((i, n) => `<button class="xo-par" data-lado="${k}" data-i="${i}" style="--n:${n}">${escHTML(e.pares[i][k])}</button>`).join('');
       return `<div>${lado(0)}</div><div>${lado(1)}</div>`;
@@ -5457,7 +5504,7 @@ const Exercicios = {
       <div class="hoje"><div class="hoje-l">${Leque.svg(primeiro ? hj : -1)}</div>
         <h2>${primeiro ? (hj > 4 ? 'Abriste o ' : 'Abriste a ') + Leque.NOMES[hj] + '!' : Jogo.e.sequencia + (Jogo.e.sequencia === 1 ? ' dia seguido' : ' dias seguidos')}</h2>
         <p>${falta ? `Faltam ${falta} pontos para a meta de hoje.` : 'Meta de hoje feita. ' + amanha}</p></div>
-      ${s ? `<button class="btn xf-b" id="exSeguinte"><span>${s.prova ? 'Prova final' : `${falta ? 'Mais uma' : 'Continuar'}: ${s.tema}`}</span><small>${s.pos} de ${s.total}</small></button>`
+      ${s ? `<button class="btn xf-b pe" id="exSeguinte"><span>${s.prova ? 'Prova final' : `${falta ? 'Mais uma' : 'Continuar'}: ${s.tema}`}</span><small>${s.pos} de ${s.total}</small></button>`
           : `<div class="ex-fim"><div class="ex-fim-t">Terminaste o nível ${Licoes.nivel}!</div><div class="ex-fim-d">Estudaste os ${Licoes.temasDoNivel().length} temas deste nível.</div></div>
              <button class="btn" id="exSubir">Passar ao nível seguinte</button><button class="btn btn-calmo" id="exMaisTemas">Estudar mais temas deste nível</button>`}
       <button class="btn btn-calmo" id="exInicio">Terminar por hoje</button>
@@ -5773,6 +5820,7 @@ const Terra = {
     this.alvo().innerHTML = `
       <button class="voltar" id="terSair">← ${t('voltar')}</button>
       <div class="ter-cab">${this.faixa()}<h1>Línguas da nossa terra</h1><p>Línguas bantu · <b data-conteudo>${TERRA.nome}</b></p></div>
+      <p class="pista esq">Toca numa lição para começar.</p>
       ${TERRA.aulas.map((a, n) => { const ok = f.includes(a.id), eu = a === s;
         return `<button class="te ${ok ? 'feito' : eu ? 'seguinte' : ''}" style="--n:${n}" data-aula="${n}">
           <i>${ok ? '<svg viewBox="0 0 24 24"><path d="m6 12.500 4 4 8-9"/></svg>' : n + 1}</i><span>${eu ? `<small>${n ? 'A seguir' : 'Começa aqui'}</small>` : ''}${a.t}</span></button>`; }).join('')}
@@ -5798,7 +5846,8 @@ const Terra = {
         <div class="ter-f" data-conteudo>${escHTML(f[0])}</div>
         <div class="ter-s">${escHTML(f[1])}</div>
         <div class="ter-p"><span>Lê assim</span><b data-conteudo>${escHTML(f[2])}</b></div></div>
-      <button class="btn" id="terSeg">${fim ? 'Jogar' : 'Seguinte'}</button>
+      <p class="pista">Lê em voz alta. ${fim ? 'Depois toca em Jogar.' : 'Depois toca em Seguinte.'}</p>
+      <button class="btn pe" id="terSeg">${fim ? 'Jogar' : 'Seguinte'}</button>
       <button class="lg-link" id="terErro">Não se diz assim?</button>`;
     window.scrollTo(0, 0);
     document.getElementById('terSair').onclick = () => i ? this.ver(a, i - 1) : this.abrir();
@@ -6697,9 +6746,8 @@ const Conversa = {
   // ── Escolher tema (ao vivo) ───────────────────────────
   verTemas(){
     document.getElementById('v-modulo').innerHTML = this.cabeca() + `
-      <h1 style="font-size:22px;margin-bottom:6px;">Sobre o que queres falar?</h1>
-
-      <div class="escolhas" style="margin-top:16px;">
+      <h1 style="font-size:22px;margin-bottom:6px;">Sobre o que queres falar?</h1><p class="pista esq">Toca num assunto para começares a falar.</p>
+      <div class="escolhas">
         ${TEMAS_CONVERSA.map((x,i) => ({x,i})).sort((a,b) => (b.x.n === this.nivel) - (a.x.n === this.nivel)).slice(0, this.todos ? 99 : 6).map(({x,i}) => `
           <button class="escolha" data-tema="${i}">
             <span><span style="display:block;">${x.t}</span>
@@ -6743,7 +6791,7 @@ const Conversa = {
             <path d="M18 11a6 6 0 0 1-12 0H4a8 8 0 0 0 7 7.9V22h2v-3.1A8 8 0 0 0 20 11z"/>
           </svg>
         </button>
-        <div class="gr-dica" id="cvDica">Toca e fala</div>
+        <div class="gr-dica" id="cvDica">Toca no botão vermelho e fala.</div>
       </div>`;
 
     document.getElementById('cvSair').onclick = () => {
@@ -6761,7 +6809,7 @@ const Conversa = {
 
     if(!this.historico.length && !this.aPensar){
       fio.innerHTML = `<div class="cv-vazio">
-        Toca no microfone e diz alguma coisa sobre <b>${this.tema.toLowerCase()}</b>.
+        Podes começar com uma palavra só. Errar faz parte.
       </div>`;
       return;
     }
@@ -6807,7 +6855,7 @@ const Conversa = {
     this.aFalar = true;
     bt.classList.add('a-gravar');
     dica.classList.remove('gr-dica-erro');
-    dica.textContent = 'A ouvir… toca para parar';
+    dica.textContent = 'Fala agora. Quando acabares, toca no botão para parar.';
   },
 
   pararTudo(){
@@ -6847,7 +6895,7 @@ const Conversa = {
       };
       this.historico.push(turno);
 
-      if(dica){ dica.textContent = 'Toca e fala'; }
+      if(dica){ dica.textContent = 'Toca no botão vermelho e fala.'; }
       this.verSala();
 
       if(r.audio){
@@ -6924,18 +6972,18 @@ const Conversa = {
       <div class="xf"><div class="xf-cab">${Mascote.svg('fala')}<div><h1>Boa conversa!</h1><p>${this.tema} · ${this.historico.length} falas</p></div></div>
       <div class="xf-xp"><b>${pontuacao || '+' + xp}</b><span>${pontuacao ? 'de 100' : 'pontos'}</span></div></div>
 
-      ${fortes ? `<div class="cartao" style="border-color:rgba(11,115,80,.4);background:rgba(11,115,80,.05);">
-        <div class="mini-rotulo" style="color:var(--teal);">Pontos fortes</div>
-        <p style="font-size:14px;line-height:1.6;">${fortes}</p></div>` : ''}
+      ${fortes ? `<div class="cartao">
+        <div class="mini-rotulo">Pontos fortes</div>
+        <p style="font-size:16px;line-height:1.6;">${fortes}</p></div>` : ''}
 
-      ${melhorar ? `<div class="cartao" style="border-color:#F0C88A;background:#FFF7EC;">
-        <div class="mini-rotulo" style="color:#B8860B;">A melhorar</div>
-        <p style="font-size:14px;line-height:1.6;">${melhorar}</p></div>` : ''}
+      ${melhorar ? `<div class="cartao">
+        <div class="mini-rotulo">A melhorar</div>
+        <p style="font-size:16px;line-height:1.6;">${melhorar}</p></div>` : ''}
 
-      ${geral ? `<div class="cartao" style="background:#F3EFFB;border-color:#DCD2F2;">
-        <p style="font-size:14px;line-height:1.6;">${geral}</p></div>` : ''}
+      ${geral ? `<div class="cartao">
+        <p style="font-size:16px;line-height:1.6;">${geral}</p></div>` : ''}
 
-      <button class="btn" id="cvNova" style="margin-top:8px;">Nova conversa</button>
+      <button class="btn pe" id="cvNova" style="margin-top:8px;">Nova conversa</button>
       <button class="btn btn-calmo" id="cvFim" style="margin-top:10px;">Voltar</button>`;
 
     document.getElementById('cvNova').onclick = () => {
@@ -7074,8 +7122,8 @@ const Vocabulario = {
 
     document.getElementById('v-modulo').innerHTML = `
       <button class="voltar" id="vcSair">← ${t('voltar')}</button>
-      <h1 style="font-size:22px;margin-bottom:6px;">Vocabulário</h1>
-      <p style="color:var(--texto-suave);font-size:13.5px;margin-bottom:20px;">Escolhe uma categoria para praticar.</p>
+      <h1>Palavras com imagens</h1>
+      <p class="pista esq">Toca numa categoria para começar.</p>
       <div class="escolhas">
         <button class="escolha" data-cat="todas">Todas misturadas<span class="n">${this.banco.length}</span></button>
         ${Object.keys(CATEGORIAS).filter(k => conta[k]).map(k =>
@@ -7113,25 +7161,17 @@ const Vocabulario = {
     const opcoes = this.baralhar([certa, ...erradas]);
 
     document.getElementById('v-modulo').innerHTML = `
-      <div style="display:flex;align-items:center;gap:11px;margin-bottom:18px;">
-        <button class="ex-sair" id="vcSair" aria-label="Sair">✕</button>
-        <div style="flex:1;height:6px;background:var(--linha);border-radius:3px;overflow:hidden;">
-          <div style="height:100%;width:${this.idx/this.ordem.length*100}%;background:var(--lima);transition:width .3s;"></div>
-        </div>
-        <span style="font-size:12px;color:var(--texto-suave);font-weight:600;">${this.idx+1}/${this.ordem.length}</span>
+      <div class="xe" data-sem-gesto><div class="xe-topo"><button class="ex-sair" id="vcSair" aria-label="Sair"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        <div class="xe-barra"><i style="width:${Math.max(5, this.idx / this.ordem.length * 100)}%"></i></div><span class="xe-serie">${this.idx + 1}/${this.ordem.length}</span></div>
+      <div class="vc-q"><img src="${Vocabulario.imagem(o)}" alt="" decoding="async"></div>
+      <p class="pista">O que é isto? Toca na palavra certa.</p>
+      <div class="xo" id="vcOpcoes">
+        ${opcoes.map((op, i) => `<button class="xo-o" data-op="${i}" data-txt="${escHTML(op)}" style="--n:${i}"><i>${'ABCD'[i]}</i><span>${escHTML(op)}</span></button>`).join('')}
       </div>
+      <div id="vcReacao"></div></div>`;
+    document.body.classList.add('em-exercicio'); window.scrollTo(0, 0);
 
-      <div class="ex-etiqueta">Que objeto é este?</div>
-      <div class="vc-imagem">
-        <img src="${Vocabulario.imagem(o)}" alt="" loading="lazy" decoding="async">
-      </div>
-
-      <div class="escolhas" id="vcOpcoes">
-        ${opcoes.map((op,i) => `<button class="escolha" data-op="${i}" data-txt="${op.replace(/"/g,'&quot;')}">${op}</button>`).join('')}
-      </div>
-      <div id="vcReacao"></div>`;
-
-    document.getElementById('vcSair').onclick = () => this.verCategorias();
+    document.getElementById('vcSair').onclick = () => { document.body.classList.remove('em-exercicio'); this.verCategorias(); };
     document.querySelectorAll('#vcOpcoes [data-op]').forEach(b => {
       b.onclick = () => this.responder(b.dataset.txt, certa, b, o);
     });
@@ -7147,16 +7187,16 @@ const Vocabulario = {
     document.querySelectorAll('#vcOpcoes [data-op]').forEach(b => {
       b.disabled = true;
       if(b.dataset.txt === certa) b.classList.add('op-certa');
-      else if(b === botao) b.classList.add('op-errada');
+      else b.classList.add(b === botao ? 'op-errada' : 'op-fora');
     });
+    if(acertou) Som.certo(1); else Som.errado();
+    Licoes.falar(certa);
 
     document.getElementById('vcReacao').innerHTML = `
-      <div class="ex-reacao ${acertou ? 'boa' : 'ma'}">
-        <div class="ex-reacao-t">${acertou ? 'Certo!' : 'Era: ' + certa}</div>
-        <div class="ex-reacao-d" style="font-weight:400;font-size:13.5px;color:var(--texto-suave);">${this.origem(objeto)}</div>
-      </div>
-      <button class="btn btn-calmo" id="vcOuvir" style="margin-bottom:10px;">🔊 Ouvir</button>
-      <button class="btn" id="vcProx">${this.idx + 1 < this.ordem.length ? 'Seguinte' : 'Ver resultado'}</button>`;
+      <div class="xr ${acertou ? 'boa' : 'ma'}" role="status"><div class="xr-i"><b>${acertou ? 'Certo!' : 'A resposta certa é:'}</b>
+        <p data-conteudo>${escHTML(certa)} · ${escHTML(this.origem(objeto))}</p>
+        <button class="xe-ouve" id="vcOuvir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L13 19V5L7.500 9.500z"/><path d="M16.500 9a4.200 4.200 0 0 1 0 6"/></svg>Ouvir</button>
+        <button class="btn" id="vcProx">${this.idx + 1 < this.ordem.length ? 'Seguinte' : 'Ver resultado'}</button></div></div>`;
 
     document.getElementById('vcOuvir').onclick = e => Licoes.falar(certa, e.currentTarget);
     document.getElementById('vcProx').onclick = () => {
@@ -7167,6 +7207,7 @@ const Vocabulario = {
 
   resultado(){
     const pct = Math.round(this.acertos / this.ordem.length * 100);
+    document.body.classList.remove('em-exercicio');
     const xp = Jogo.premiar('vocabulario', {acertos:this.acertos, total:this.ordem.length});
     const titulo = pct >= 90 ? 'Impecável!' : pct >= 70 ? 'Muito bem!' : pct >= 50 ? 'Estás quase lá!' : 'Bom treino!';
 
@@ -7183,7 +7224,7 @@ const Vocabulario = {
           </div>`).join('')}
         </div>` : ''}
 
-      <button class="btn" id="vcOutra" style="margin:14px 0 10px;">Outra ronda</button>
+      <button class="btn pe" id="vcOutra" style="margin:14px 0 10px;">Outra ronda</button>
       <button class="btn btn-calmo" id="vcCats">Trocar de categoria</button>`;
 
     document.getElementById('vcOutra').onclick = () => {
@@ -7215,24 +7256,7 @@ const Escrita = {
     if(this.nivel) this.verEscrever(); else this.verNiveis();
   },
 
-  verNiveis(){
-    document.getElementById('v-modulo').innerHTML = `
-      <button class="voltar" id="esSair">← ${t('voltar')}</button>
-      <h1 style="font-size:22px;margin-bottom:6px;">${t('qual_nivel')}</h1>
-      <p style="color:var(--texto-suave);font-size:13.5px;margin-bottom:20px;">Para corrigirmos ao teu nível.</p>
-      <div class="escolhas">
-        ${[['Iniciante','iniciante'],['Intermédio','intermedio'],['Avançado','avancado']]
-          .map(([v,k]) => `<button class="escolha" data-n="${v}">${t(k)}<span style="color:var(--indigo-40)">→</span></button>`).join('')}
-      </div>`;
-    document.getElementById('esSair').onclick = () => Rota.ir('praticar');
-    document.querySelectorAll('#v-modulo [data-n]').forEach(b => {
-      b.onclick = () => {
-        this.nivel = b.dataset.n;
-        try{ localStorage.setItem('linguai:nivel', this.nivel); }catch(e){}
-        this.verEscrever();
-      };
-    });
-  },
+  verNiveis(){ Licoes.verNiveis(() => { this.nivel = Estudo.nivel(); Rota.mostrarModulo(); this.verEscrever(); }); },
 
   verEscrever(){
     if(!this.tema) this.tema = TEMAS_ESCRITA[Math.floor(Math.random()*TEMAS_ESCRITA.length)];
@@ -7241,7 +7265,7 @@ const Escrita = {
     document.getElementById('v-modulo').innerHTML = `
       <div class="topo-dois"><button class="voltar" data-ir-praticar onclick="Rota.ir('praticar')">← ${t('voltar')}</button><button class="voltar" id="esNivel">${this.nivel || t('iniciante')} ▾</button></div>
       <h1 style="font-size:22px;margin-bottom:6px;">Escreve em ${dest.n}</h1>
-      <p style="color:var(--texto-suave);font-size:13.5px;margin-bottom:18px;">${this.nivel} · a professora corrige e explica.</p>
+      <p class="pista esq">Escreve uma ou mais frases sobre o tema e toca em Corrigir.</p>
 
       <div class="cartao es-sug">
         <div class="mini-rotulo">Sugestão de tema</div>
@@ -7251,10 +7275,9 @@ const Escrita = {
 
       <textarea id="esTexto" class="es-area" placeholder="Escreve aqui…"></textarea>
       <div class="es-conta"><span id="esN">0</span> palavras</div>
-      <button class="btn" id="esAvaliar">Corrigir</button>`;
+      <button class="btn pe" id="esAvaliar">Corrigir</button>`;
 
     document.getElementById('esNivel').onclick = () => {
-      try{ localStorage.removeItem('linguai:nivel'); }catch(e){}
       this.verNiveis();
     };
     document.getElementById('esTrocarTema').onclick = () => {
@@ -7356,24 +7379,7 @@ const Verbos = {
     if(this.nivel) this.carregar(); else this.verNiveis();
   },
 
-  verNiveis(){
-    document.getElementById('v-modulo').innerHTML = `
-      <button class="voltar" id="vbSair">← ${t('voltar')}</button>
-      <h1 style="font-size:22px;margin-bottom:6px;">${t('qual_nivel')}</h1>
-      <p style="color:var(--texto-suave);font-size:13.5px;margin-bottom:20px;">Verbos adequados ao teu nível.</p>
-      <div class="escolhas">
-        ${[['Iniciante','iniciante'],['Intermédio','intermedio'],['Avançado','avancado']]
-          .map(([v,k]) => `<button class="escolha" data-n="${v}">${t(k)}<span style="color:var(--indigo-40)">→</span></button>`).join('')}
-      </div>`;
-    document.getElementById('vbSair').onclick = () => Rota.ir('praticar');
-    document.querySelectorAll('#v-modulo [data-n]').forEach(b => {
-      b.onclick = () => {
-        this.nivel = b.dataset.n;
-        try{ localStorage.setItem('linguai:nivel', this.nivel); }catch(e){}
-        this.carregar();
-      };
-    });
-  },
+  verNiveis(){ Licoes.verNiveis(() => { this.nivel = Estudo.nivel(); Rota.mostrarModulo(); this.carregar(); }); },
 
   async carregar(mais){
     Espera.abrir('v-modulo', mais
@@ -7398,8 +7404,9 @@ const Verbos = {
     }catch(e){
       document.getElementById('v-modulo').innerHTML = `
         <button class="voltar" id="vbSair">← ${t('voltar')}</button>
-        <div class="aviso">Não consegui trazer os verbos. ${e.message}</div>`;
+        <div class="aviso"><b>Não consegui trazer os verbos.</b><br>Vê se tens internet e tenta outra vez.</div><button class="btn" id="vbOutra" style="margin-top:12px;">Tentar outra vez</button>`;
       document.getElementById('vbSair').onclick = () => Rota.ir('praticar');
+      document.getElementById('vbOutra').onclick = () => this.carregar(mais);
     }
   },
 
@@ -7411,7 +7418,7 @@ const Verbos = {
     document.getElementById('v-modulo').innerHTML = `
       <div class="topo-dois"><button class="voltar" data-ir-praticar onclick="Rota.ir('praticar')">← ${t('voltar')}</button><button class="voltar" id="vbNivel">${this.nivel || t('iniciante')} ▾</button></div>
       <h1 style="font-size:22px;margin-bottom:6px;">Verbos</h1>
-      <p style="color:var(--texto-suave);font-size:13.5px;margin-bottom:18px;">${this.nivel} · ${this.lista.length} ${this.lista.length === 1 ? 'verbo' : 'verbos'}</p>
+      <p class="pista esq">Toca num verbo para veres como se usa.</p>
 
       ${lote.map((v,i) => this.cartaoVerbo(v, ini+i)).join('')}
 
@@ -7424,7 +7431,6 @@ const Verbos = {
       <button class="btn" id="vbMais" style="margin-top:8px;">Mais verbos</button>`;
 
     document.getElementById('vbNivel').onclick = () => {
-      try{ localStorage.removeItem('linguai:nivel'); }catch(e){}
       this.lista = []; this.verNiveis();
     };
     document.getElementById('vbMais').onclick = () => this.carregar(true);
@@ -7519,7 +7525,8 @@ const Tradutor = {
 
       <textarea id="trTexto" class="es-area" style="min-height:110px;" placeholder="Escreve aqui…"></textarea>
 
-      <div style="display:flex;gap:10px;margin-top:12px;">
+      <p class="pista" style="margin-top:12px;">Escreve, ou toca no microfone e fala. Depois toca em Traduzir.</p>
+      <div class="pe" style="display:flex;gap:10px;border-radius:20px;background:#F2F6E6;">
         <button class="btn btn-calmo" id="trGravar" aria-label="Falar" style="flex:0 0 auto;width:58px;padding:14px 0;display:flex;align-items:center;justify-content:center;"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.300" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.500a3 3 0 0 0-3 3V11a3 3 0 0 0 6 0V6.500a3 3 0 0 0-3-3zM5.500 11a6.500 6.500 0 0 0 13 0M12 17.500V21"/></svg></button>
         <button class="btn" id="trTraduzir" style="flex:1;">Traduzir</button>
       </div>
@@ -7565,7 +7572,7 @@ const Tradutor = {
           </svg>
         </button>
         <div class="tv-ondas" aria-hidden="true">${[1,2,3,4,5,6,7,8,9].map(i => `<i style="--n:${i}"></i>`).join('')}</div>
-        <div class="gr-dica" id="tvEstado">Toca para começar a ouvir</div>
+        <div class="gr-dica" id="tvEstado">Toca no botão verde e fala.</div>
       </div>
 
       <div class="tv-parcial" id="tvParcial" data-conteudo></div>
@@ -7623,7 +7630,7 @@ const Tradutor = {
     if(!fio) return;
     fio.innerHTML = '';
     if(!this.segmentos.length){
-      fio.innerHTML = '<div class="tv-vazio">Toca no microfone e fala. A tradução aparece aqui, frase a frase.</div>';
+      fio.innerHTML = '<div class="tv-vazio">A tradução aparece aqui, frase a frase.</div>';
       return;
     }
     this.segmentos.forEach(s => this.pintarSegmento(s));
@@ -7667,7 +7674,7 @@ const Tradutor = {
     if(b) b.classList.toggle('a-gravar', this.vivo);
     if(!e) return;
     e.classList.toggle('gr-dica-erro', !!msgErro);
-    e.textContent = msgErro || (this.vivo ? 'A ouvir — fala à vontade' : 'Toca para começar a ouvir');
+    e.textContent = msgErro || (this.vivo ? 'Fala à vontade. Toca no botão para parar.' : 'Toca no botão verde e fala.');
   },
 
   async comecarVivo(){
@@ -7938,7 +7945,7 @@ const Gravacao = {
             <path d="M18 11a6 6 0 0 1-12 0H4a8 8 0 0 0 7 7.9V22h2v-3.1A8 8 0 0 0 20 11z"/>
           </svg><svg viewBox="0 0 24 24" fill="#B8F12B" width="30" height="30"><rect x="5" y="5" width="14" height="14" rx="4"/></svg>
         </button>
-        <div class="gr-dica" id="grDica">Toca para gravar</div>
+        <div class="gr-dica" id="grDica">Toca no botão vermelho e diz a frase em voz alta.</div>
       </div>
 
       <div id="grRever"></div>`;
@@ -7991,7 +7998,7 @@ const Gravacao = {
     this.inicio = Date.now(); this.pico = 0; this.ultimaVoz = 0; this.mediu = false;
     document.getElementById('grBotao').classList.add('a-gravar');
     document.getElementById('grBotao').setAttribute('aria-label', 'Parar');
-    this.dizer('Fala agora. Toca para parar.');
+    this.dizer('Diz a frase agora. Quando acabares, toca no botão para parar.');
 
     this.relogio = setInterval(() => {
       if(!document.getElementById('grBotao')) return this.parar(true);     // mudou de ecrã a meio
@@ -8086,7 +8093,7 @@ const Gravacao = {
     palco.hidden = true;
     rever.innerHTML = `<div class="gr-espera" role="status">${Mascote.svg('fala')}<b>A ouvir a tua voz…</b><button class="lg-link" id="grCancelar">Cancelar</button></div>`;
     const voltar = () => { palco.hidden = false; rever.innerHTML = ''; };
-    document.getElementById('grCancelar').onclick = () => { this.vez++; voltar(); this.dizer('Toca para gravar'); };
+    document.getElementById('grCancelar').onclick = () => { this.vez++; voltar(); this.dizer('Toca no botão vermelho e diz a frase em voz alta.'); };
 
     try{
       const base64 = await new Promise((ok, falha) => {
@@ -8138,11 +8145,12 @@ const Gravacao = {
       <div class="xf-xp" ${pontuacao < 50 ? 'style="background:var(--ceu)"' : ''}><b>${pontuacao}</b><span>de 100</span></div></div>
       <div class="gr-ouvido"><div class="gr-ouvido-r">A frase</div><div class="gr-ouvido-t" data-conteudo>${escHTML(this.alvoTxt())}</div>
         ${transcricao ? `<div class="gr-ouvido-r" style="margin-top:12px;">O que ouvi</div><div class="gr-ouvido-t" data-conteudo>${escHTML(transcricao)}</div>` : ''}</div>
+      <p class="pista">Toca para comparares a tua voz com a certa.</p>
       <div class="gr-comp">
         ${this.blob ? '<button id="grMinha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500a3 3 0 0 0-3 3V11a3 3 0 0 0 6 0V6.500a3 3 0 0 0-3-3zM5.500 11a6.500 6.500 0 0 0 13 0M12 17.500V21"/></svg><span>A minha voz</span></button>' : ''}
         <button id="grCerta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L13 19V5L7.500 9.500zM16.500 9a4.200 4.200 0 0 1 0 6"/></svg><span>Voz certa</span></button></div>
       ${feedback ? `<div class="cartao" data-conteudo><p style="font-size:16px;line-height:1.5;">${escHTML(feedback)}</p></div>` : ''}
-      <div class="gr-bts">${bs.map(([id, n], i) => `<button class="btn ${i ? 'btn-calmo' : ''}" id="${id}">${n}</button>`).join('')}</div>`;
+      <div class="gr-bts">${bs.map(([id, n], i) => `<button class="btn ${i ? 'btn-calmo' : 'pe'}" id="${id}">${n}</button>`).join('')}</div>`;
     window.scrollTo(0, 0);
 
     const calar = () => { if(this.minha){ this.minha.pause(); this.minha = null; } };
@@ -8453,6 +8461,16 @@ document.addEventListener('visibilitychange', () => {
   if(Tradutor.rec){ try{ Tradutor.rec.start(); }catch(e){} }
 });
 
+// Nos ecrãs principais, o menu esconde-se ao descer e volta ao subir ou no fim
+(() => {
+  let antes = 0;
+  addEventListener('scroll', () => {
+    const y = Math.max(0, scrollY), d = y - antes, fim = innerHeight + y > document.documentElement.scrollHeight - 40;
+    if(Math.abs(d) < 7 && !fim) return;
+    antes = y;
+    document.body.classList.toggle('nav-fora', d > 0 && y > 70 && !fim);
+  }, {passive:true});
+})();
 document.getElementById('btnPar').onclick = () => Seletor.abrir('origem');
 /* ══════════════════════════════════════════════════════════
    GESTOS — o que faz a app comportar-se como uma app nativa
