@@ -574,6 +574,7 @@ async function pagamentos(){
   const alvo = $('#pLista');
   try{
     const r = await chamar('pagamentos', {origem: origemP, estado: estadoP, pagina: paginaP});
+    r.lista = r.lista.filter(p => p.estado !== 'preparado');   // cartão adiantado que ninguém abriu
     alvo.innerHTML = r.lista.length ? `<div class="tabela"><table>
       <thead><tr><th>Conta</th><th>Plano</th><th>Valor</th><th>Meio</th><th>Estado</th><th>Criado</th><th>Confirmado</th></tr></thead>
       <tbody>${r.lista.map(p => `<tr ${p.utilizador ? `class="click" data-id="${esc(p.utilizador)}"` : ''}>
