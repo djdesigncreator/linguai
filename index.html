@@ -1,4 +1,4 @@
-<!-- LINGUAI-VERSAO-77 · falar dentro do jogo, sequência com amigo, histórias, pop-ups ao entrar · live -->
+<!-- LINGUAI-VERSAO-78 · entrada com Facebook (aparece quando estiver ligada no Supabase) · live -->
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -1526,6 +1526,7 @@ input,textarea,[contenteditable],.asst-bolha,#trSaida,.tv-seg,.cv-fala-t,.es-cor
 .cn-hi{display:flex;flex-direction:column;gap:7px;}.cn-hi b{align-self:flex-start;background:#fff;border-radius:15px 15px 15px 4px;padding:8px 14px;font-size:15px;}.cn-hi b + b{align-self:flex-end;background:#0A0A4A;color:#fff;border-radius:15px 15px 4px 15px;}
 .pop:focus{outline:none;}
 .hi-a.a-falar,.hi-l.d .hi-a.a-falar{background:#B8F12B!important;color:#0A0A4A!important;}
+.ggl.fbk{background:#1877F2!important;border-color:#1877F2;color:#fff;}.ggl[hidden]{display:none;}
 </style>
 </head>
 <body>
@@ -1621,7 +1622,7 @@ try{ if(localStorage.getItem('linguai:token') && !sessionStorage.getItem('lingua
    │  Resend) estão nos segredos das Edge Functions.        │
    └────────────────────────────────────────────────────────┘ */
 // Aparece no fundo do ecrã de entrada, para se saber que versão está aberta
-const VERSAO_APP = '77';
+const VERSAO_APP = '78';
 
 const CFG = {
   google:true,         // entrada com Google (função linguai-google)
@@ -6598,6 +6599,20 @@ const Telefone = {
 };
 
 const GGL = `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.4a5.5 5.5 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.6-5.2 3.6-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6H1.3a12 12 0 0 0 0 10.8l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9z"/></svg>`, BTG = `<button class="ggl" id="lgGoogle" type="button">${GGL}<span>Continuar com Google</span></button>`;
+const FBK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M24 12a12 12 0 1 0-13.900 11.850v-8.380H7.080V12h3.020V9.360c0-3 1.790-4.670 4.530-4.670 1.310 0 2.690.24 2.690.24v2.950h-1.510c-1.500 0-1.960.93-1.960 1.880V12h3.330l-.53 3.470h-2.800v8.380A12 12 0 0 0 24 12z"/></svg>';
+/* Facebook: só se mostra quando o Supabase disser que está ligado. Assim basta configurar lá */
+const Facebook = {
+  ligado(){ try{ return localStorage.getItem('linguai:fb') === '1'; }catch(e){ return false; } },
+  botao(id){ return `<button class="ggl fbk" id="${id}" data-fb type="button" ${this.ligado() ? '' : 'hidden'}>${FBK}<span>Continuar com Facebook</span></button>`; },
+  async ver(){
+    try{
+      const r = await fetch(CFG.supabase + '/auth/v1/settings', {headers:{apikey:CFG.chave}});
+      const sim = r.ok && (await r.json()).external.facebook === true;
+      localStorage.setItem('linguai:fb', sim ? '1' : '0');
+      document.querySelectorAll('[data-fb]').forEach(b => { b.hidden = !sim; });
+    }catch(e){}
+  }
+};
 /* ══ A PRIMEIRA LIÇÃO, ANTES DA CONTA ══
    Três frases e duas perguntas. Só depois se pede a conta, para guardar os pontos.
    Se a lição não chegar depressa, segue-se logo para a conta: nunca prende ninguém. */
@@ -6661,9 +6676,10 @@ const Amostra = {
     const [, nome] = OLA_NOME(l.c);
     Palco.por(el, '#B8F12B', `<div class="pal am"><div class="am-fim">${Mascote.svg('feliz')}<h1>Já falas um pouco de ${nome}!</h1><div class="am-xp">+${this.XP} pontos</div>
       <p>Aprendeste 3 frases. Cria a conta para guardares os teus pontos e continuares.</p></div>
-      <div class="am-pe">${CFG.google ? '<button class="ggl" id="amG" type="button">' + GGL + '<span>Continuar com Google</span></button>' : ''}<button class="btn" id="amMail">${CFG.google ? 'Usar o meu email' : 'Criar conta'}</button></div></div>`);
+      <div class="am-pe">${CFG.google ? '<button class="ggl" id="amG" type="button">' + GGL + '<span>Continuar com Google</span></button>' + Facebook.botao('amF') : ''}<button class="btn" id="amMail">${CFG.google ? 'Usar o meu email' : 'Criar conta'}</button></div></div>`);
     setTimeout(() => { Som.festa(); Mascote.festa(innerWidth / 2, 190); }, 260);
     const g = document.getElementById('amG'); if(g) g.onclick = () => Login.irAoGoogle(g);
+    const fb = document.getElementById('amF'); if(fb) fb.onclick = () => Login.irAoGoogle(fb, 'Facebook');
     document.getElementById('amMail').onclick = e => { Login.modo = 'criar'; Login.ver(e); };
   },
   // Ao entrar pela primeira vez: os pontos prometidos passam para a conta
@@ -6960,6 +6976,7 @@ const Login = {
 
   abrir(){
     Boas.foi = false;
+    Facebook.ver();
     document.body.classList.add('em-login');
     document.querySelectorAll('.vista').forEach(v => v.classList.remove('on'));
     document.getElementById('v-login').classList.add('on');
@@ -6991,7 +7008,7 @@ const Login = {
         ${esqueci ? `<p class="lg-lema">${CFG.telefone ? 'Escreve o teu email ou número de telemóvel' : 'Escreve o teu email'} e enviamos-te um link.</p>` : ''}
       </div>
 
-      ${criar && CFG.google ? BTG + '<div class="ou">ou com o teu email</div>' : ''}
+      ${criar && CFG.google ? BTG + Facebook.botao('lgFace') + '<div class="ou">ou com o teu email</div>' : ''}
       ${criar ? `
         <label class="rotulo">Nome</label>
         <input id="lgNome" class="campo" type="text" autocomplete="name" placeholder="Como te chamas?">` : ''}
@@ -7014,7 +7031,7 @@ const Login = {
         ${esqueci ? 'Enviar link' : criar ? 'Criar conta' : 'Entrar'}
       </button>
 
-      ${CFG.google && !esqueci && !criar ? '<div class="ou">ou</div>' + BTG : ''}
+      ${CFG.google && !esqueci && !criar ? '<div class="ou">ou</div>' + BTG + Facebook.botao('lgFace') : ''}
 
       ${!esqueci ? `<button class="lg-link" id="lgEsqueci">Esqueci-me da palavra-passe</button>` : ''}
 
@@ -7057,6 +7074,7 @@ const Login = {
     Telefone.ligarCampo();
     const gg = document.getElementById('lgGoogle');
     if(gg) gg.onclick = () => this.irAoGoogle(gg);
+    const fb = document.getElementById('lgFace'); if(fb) fb.onclick = () => this.irAoGoogle(fb, 'Facebook');
 
     document.getElementById('lgAcao').onclick = e => this.agir(e.currentTarget);
 
@@ -7068,12 +7086,12 @@ const Login = {
 
   // ── Google ────────────────────────────────────────────
   // A pessoa vai ao Google e volta com a sessão no endereço (#access_token=…)
-  irAoGoogle(b){
+  irAoGoogle(b, rede = 'Google'){
     b.disabled = true;
-    b.lastElementChild.textContent = 'A abrir o Google…';
-    try{ localStorage.setItem('linguai:google', String(Date.now())); }catch(e){}
-    setTimeout(() => { if(b.isConnected){ b.disabled = false; b.lastElementChild.textContent = 'Continuar com Google'; } }, 8000);
-    location.href = `${CFG.supabase}/auth/v1/authorize?provider=google&prompt=select_account&redirect_to=${encodeURIComponent(location.origin + '/')}`;
+    b.lastElementChild.textContent = `A abrir o ${rede}…`;
+    try{ localStorage.setItem('linguai:google', String(Date.now())); localStorage.setItem('linguai:rede', rede); }catch(e){}
+    setTimeout(() => { if(b.isConnected){ b.disabled = false; b.lastElementChild.textContent = 'Continuar com ' + rede; } }, 8000);
+    location.href = `${CFG.supabase}/auth/v1/authorize?provider=${rede === 'Google' ? 'google&prompt=select_account' : 'facebook&scopes=email'}&redirect_to=${encodeURIComponent(location.origin + '/')}`;
   },
 
   // Devolve '' se entrou ou se não há nada a tratar; senão, o recado a mostrar
@@ -7083,13 +7101,14 @@ const Login = {
     if(!token && !falha) return '';
     // A sessão sai logo do endereço, para não ficar no histórico
     try{ history.replaceState(null, '', location.pathname); }catch(e){}
-    let pedido = 0;
+    let pedido = 0, rede = 'Google';
+    try{ rede = localStorage.getItem('linguai:rede') === 'Facebook' ? 'Facebook' : 'Google'; }catch(e){}
     try{ pedido = Number(localStorage.getItem('linguai:google')) || 0; localStorage.removeItem('linguai:google'); }catch(e){}
     // Só conta se foi este aparelho a pedir, há menos de 20 minutos
     if(Date.now() - pedido > 12e5) return '';
-    if(falha) return falha === 'access_denied' ? 'Não chegaste a escolher a conta Google. Tenta outra vez.' : 'O Google não deixou entrar. Tenta outra vez ou usa o teu email.';
+    if(falha) return falha === 'access_denied' ? `Não chegaste a escolher a conta ${rede}. Tenta outra vez.` : /email/i.test(h.get('error_description') || q.get('error_description') || '') ? `A tua conta ${rede} não tem email. Cria a conta com o teu email.` : `O ${rede} não deixou entrar. Tenta outra vez ou usa o teu email.`;
     try{
-      const d = await Rede.pedir('entrar_google', {token, renovacao:h.get('refresh_token'), convite:Convites.pendente()}, 'linguai-google');
+      const d = await Rede.pedir('entrar_google', {token, renovacao:h.get('refresh_token'), convite:Convites.pendente(), rede:rede.toLowerCase()}, 'linguai-google');
       const r = d.response || {};
       if(!r.token) throw new Error('sem token');
       Rede.guardarToken(r.token); Rede.guardarRenovacao(r.renovacao); Sessao.guardar(r.sessao);
@@ -7097,7 +7116,7 @@ const Login = {
       try{ localStorage.removeItem('linguai:porConfirmar'); }catch(e){}
       return '';
     }catch(e){
-      return e.estado === 403 && /bloqueada/.test(e.message) ? 'Esta conta foi suspensa. Se achas que é engano, fala connosco.' : 'Não consegui entrar com o Google. Tenta outra vez ou usa o teu email.';
+      return e.estado === 403 && /bloqueada/.test(e.message) ? 'Esta conta foi suspensa. Se achas que é engano, fala connosco.' : `Não consegui entrar com o ${rede}. Tenta outra vez ou usa o teu email.`;
     }
   },
 
