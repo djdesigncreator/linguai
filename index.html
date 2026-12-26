@@ -3059,7 +3059,7 @@ const Entrada = {
     Interface.vigiar();
     Avisos.iniciar();
     // convite do amigo, instalar e notificações; depois entra logo na primeira lição
-    Boas.aoEntrar().then(() => { if(Estado.vista === 'inicio' && Estudo.nivel()) Estudo.agora(); });
+    Boas.aoEntrar(true).then(() => { if(Estado.vista === 'inicio' && Estudo.nivel()) Estudo.agora(); });
   }
 };
 
@@ -6750,8 +6750,8 @@ const Boas = {
   ja(k){ try{ return !!localStorage.getItem('linguai:pop:' + k); }catch(e){ return false; } },
   livre(){ return !document.querySelector('.folha-fundo') && !document.getElementById('splash') && !document.body.classList.contains('em-exercicio') && !document.body.classList.contains('em-login'); },
 
-  async aoEntrar(){
-    if(this.foi) return; this.foi = true;
+  async aoEntrar(nova){
+    if(this.foi) return; this.foi = true; this.nova = nova;
     for(let i = 0; i < 40 && document.getElementById('splash'); i++) await new Promise(r => setTimeout(r, 150));
     for(const passo of ['amigo', 'instalar', 'avisos']) if(this.livre() && await this[passo]() === 'espera') await new Promise(r => setTimeout(r, 2300));      // deixa ler o recado
   },
@@ -6774,7 +6774,7 @@ const Boas = {
   async instalar(){
     if(Instalar.dentro() || !this.pode('inst')) return;
     const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
-    for(let i = 0; i < 8 && !convitePWA && !ios; i++) await new Promise(r => setTimeout(r, 150));
+    for(let i = 0; i < 8 && !this.nova && !convitePWA && !ios; i++) await new Promise(r => setTimeout(r, 150));
     if(!convitePWA && !ios || !this.livre()) return;
     this.nota('inst');
     if(ios) return Pop.abrir({t:'Põe a Linguai no teu iPhone', html:'<ol><li><i>1</i><span>Toca em <b>Partilhar</b>, em baixo no Safari.</span></li><li><i>2</i><span>Escolhe <b>Adicionar ao ecrã principal</b>.</span></li><li><i>3</i><span>Abre a Linguai pelo novo ícone.</span></li></ol>', nao:'Percebi'});
