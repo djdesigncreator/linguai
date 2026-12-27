@@ -1,4 +1,4 @@
-<!-- LINGUAI-VERSAO-83 · aba Internacional e preços em Kz da Kikolo · live -->
+<!-- LINGUAI-VERSAO-84 · aba Cartão e card do dia sempre pequeno · live -->
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -740,7 +740,7 @@ button.pg-fora{background:none;border:0;width:100%;font-family:inherit;cursor:po
 .pg-fora{display:block;text-align:center;font-size:13px;font-weight:600;color:var(--teal);text-decoration:underline;padding:12px 8px 2px;}
 .pg-paises{display:flex;gap:6px;background:var(--branco);border:1.5px solid var(--linha);border-radius:999px;padding:4px;margin-bottom:14px;}
 .pg-pais{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;border:0;background:none;border-radius:999px;padding:9px 8px;font-family:inherit;font-weight:600;font-size:13.5px;color:var(--texto-suave);}
-.pg-pais svg{flex:0 0 auto;border-radius:50%;}
+.pg-pais svg{flex:0 0 auto;border-radius:50%;}.pg-pais[data-pais=INT] svg{border-radius:0;}
 .pg-pais.on{background:var(--indigo);color:#fff;}
 .pg-ao{background:var(--branco);border:1.5px solid var(--linha);border-radius:var(--r-md);padding:14px;}
 .pg-ao p{margin:10px 0 0;font-size:13px;color:var(--texto-suave);line-height:1.5;}
@@ -1430,10 +1430,12 @@ body.em-modulo .marca .lg3{background-image:url(boneco/logo-v.webp);}
 body{-webkit-user-select:none;user-select:none;}
 input,textarea,[contenteditable],.asst-bolha,#trSaida,.tv-seg,.cv-fala-t,.es-corrigida,.pg-ao-email-v{-webkit-user-select:text;user-select:text;}
 @media (display-mode:standalone){html,body{touch-action:pan-x pan-y;}}
-.hoje.feito{display:grid;grid-template-columns:112px 1fr;column-gap:14px;align-items:center;text-align:left;padding:14px 16px 14px 14px;}
-.hoje.feito .hoje-l{grid-row:1/3;}.hoje.feito .lsem{max-width:112px;}
-.hoje.feito h2{margin:0;align-self:end;font-size:23px;line-height:1.12;}.hoje.feito p{margin:3px 0 0;align-self:start;font-size:14.500px;line-height:1.35;text-wrap:balance;}
-.hoje.feito .hoje-b{grid-column:1/-1;min-height:54px;margin-top:12px;padding:8px 18px;border-radius:19px;background:#23236E;color:#fff;}
+.hoje.curto{display:grid;grid-template-columns:112px 1fr;column-gap:14px;align-items:center;text-align:left;padding:14px 16px 14px 14px;}
+.hoje.curto .hoje-l{grid-row:1/3;}.hoje.curto .lsem{max-width:112px;}
+.hoje.curto h2{margin:0;align-self:end;font-size:23px;line-height:1.12;}.hoje.curto p{margin:3px 0 0;align-self:start;font-size:14.500px;line-height:1.35;text-wrap:balance;}
+.hoje.curto .hoje-b{grid-column:1/-1;min-height:58px;margin-top:12px;padding:8px 18px;border-radius:19px;}.hoje.curto .hoje-b b{font-size:19px;}.hoje.curto .hoje-b small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden;font-size:13.500px;}
+.hoje.curto > :nth-child(n+4):not(.hoje-b){grid-column:1/-1;}
+.hoje.feito .hoje-b{min-height:54px;background:#23236E;color:#fff;}
 .hoje.feito .hoje-b b{font-size:17px;color:var(--verde);}.hoje.feito .hoje-b small{font-size:13.500px;font-weight:500;margin-top:1px;}.hoje.feito .hoje-b svg{width:22px;height:22px;color:var(--verde);animation:none;}
 .au-falha{text-align:center;padding-top:6px;}.au-falha canvas.masc{width:150px;margin:0 auto 10px 34%;align-self:center;}.au-falha canvas.masc{margin:0 auto 10px;transform:translateX(9%);}
 .xf-xp.fraco{background:var(--ceu);}
@@ -1536,6 +1538,7 @@ input,textarea,[contenteditable],.asst-bolha,#trSaida,.tv-seg,.cv-fala-t,.es-cor
 .pl-paises,.pg-paises{gap:2px;}.pl-paises button,.pg-pais{flex:1 1 auto;padding:10px 4px;font-size:13px;white-space:nowrap;min-width:0;}.pg-pais{gap:5px;}
 @media (max-width:379px){.pg-pais svg{display:none;}}
 .plano-preco .cerca{display:block;font-size:13px;font-weight:600;color:var(--texto-suave);margin-top:3px;}
+.hoje.curto{grid-template-columns:106px 1fr;column-gap:12px;}.hoje.curto .lsem{max-width:106px;}.hoje.curto h2{font-size:20px;letter-spacing:-.02em;}
 </style>
 </head>
 <body>
@@ -1631,7 +1634,7 @@ try{ if(localStorage.getItem('linguai:token') && !sessionStorage.getItem('lingua
    │  Resend) estão nos segredos das Edge Functions.        │
    └────────────────────────────────────────────────────────┘ */
 // Aparece no fundo do ecrã de entrada, para se saber que versão está aberta
-const VERSAO_APP = '83';
+const VERSAO_APP = '84';
 
 const CFG = {
   google:true,         // entrada com Google (função linguai-google)
@@ -1927,7 +1930,7 @@ const EXTRA_PT = {
 };
 Object.assign(RESERVA, {v77_0:"Instala a Linguai", v77_1:"Instalar agora", v77_2:"Fica no teu telemóvel, como o WhatsApp. Abre mais depressa e gasta menos dados.", v77_3:"Ativa as notificações", v77_4:"Ativar notificações", v77_5:"Lembramos-te da lição às 18h e avisamos quando um amigo estiver à tua espera.", v77_6:"Agora não", v77_7:"Percebi", v77_8:"Estudar com amigos", v77_9:"Convida alguém. Cada dia em que os dois estudam conta, e um puxa pelo outro.", v77_10:"Convidar um amigo", v77_11:"Convidar outro amigo", v77_12:"Hoje já estudaram os dois", v77_13:"Hoje ainda ninguém estudou", v77_14:"Avisar", v77_15:"Avisado", v77_16:"Diz em voz alta", v77_17:"Não posso falar agora", v77_18:"Tenta mais uma vez, devagar.", v77_19:"Difícil, não é? Voltamos a ela já a seguir.", v77_20:"Ouve uma história", v77_21:"Cada dia em que os dois estudam conta. Quem faltar parte a sequência.", v77_22:"Sim, vamos juntos"});
 Object.assign(RESERVA, {v75_0:"Saltar a lição", v75_1:"A abrir a tua primeira lição…", v75_2:"Continuar com Google", v75_3:"Usar o meu email", v75_4:"ou com o teu email", v75_5:"Aprendeste 3 frases. Cria a conta para guardares os teus pontos e continuares.", v75_6:"Tenta outra vez", v75_7:"Porquê?", v75_8:"Partilhar o meu dia", v75_9:"Ganhaste um dia de folga!", v75_10:"A folga salvou-te!", v75_11:"Tens 1 folga: podes falhar um dia", v75_12:"Tens 2 folgas: podes falhar dois dias", v75_13:"Sem folgas. Ganhas uma a cada 5 dias", v75_14:"Como queres pagar?", v75_15:"Toca num para abrir o pagamento.", v75_16:"O teu último", v75_17:"O pagamento não abriu. Tenta outra vez.", v75_18:"Estás sem internet. Liga os dados e tenta outra vez."});
-Object.assign(RESERVA, {v83_0:'Internacional', v83_1:'Pagas com cartão Visa ou Mastercard, de qualquer país. O teu banco converte os meticais ao câmbio do dia.'});
+Object.assign(RESERVA, {v83_0:'Cartão', v83_1:'Pagas com cartão Visa ou Mastercard, de qualquer país. O teu banco converte os meticais ao câmbio do dia.'});
 Object.assign(RESERVA, EXTRA_PT);
 RESERVA.x_confirma_telemovel = 'Confirma o pagamento no teu telemóvel';
 Object.assign(RESERVA, {
@@ -2393,7 +2396,7 @@ const Ecras = {
     document.getElementById('perfilConteudo').innerHTML = `
       <div class="pf-topo"><div class="avatar">${(u.nome || '?').trim().charAt(0).toUpperCase()}</div>
         <div><h1>${u.nome || 'Aluno'}</h1><p>${u.nivel || t('iniciante')} · ${dst.n}</p></div></div>
-      <div class="hoje"><div class="hoje-l">${Leque.svg()}</div>
+      <div class="hoje curto"><div class="hoje-l">${Leque.svg()}</div>
         <h2>${Jogo.e.sequencia} ${Jogo.e.sequencia === 1 ? 'dia seguido' : 'dias seguidos'}</h2>
         <p>Estuda 7 dias e ganhas ${Missoes.SEMANA} pontos.</p>${Jogo.folgaHTML()}</div>
       <div id="amigosPerfil"></div>
@@ -3135,7 +3138,7 @@ const Planos = {
       <div class="pl-paises" role="group" aria-label="País">
         <button type="button" data-plpais="MZ" class="${pais === 'MZ' ? 'on' : ''}" aria-pressed="${pais === 'MZ'}">Moçambique</button>
         <button type="button" data-plpais="AO" class="${ao ? 'on' : ''}" aria-pressed="${ao}">Angola</button>
-        <button type="button" data-plpais="INT" class="${fora ? 'on' : ''}" aria-pressed="${fora}">Internacional</button>
+        <button type="button" data-plpais="INT" class="${fora ? 'on' : ''}" aria-pressed="${fora}">Cartão</button>
       </div>
       <p class="pg-moeda">${ao
         ? 'Pagas com Multicaixa Express ou Referência. Só voltas a pagar se quiseres.'
@@ -3290,7 +3293,7 @@ const Pagamento = {
     return `<div class="pg-paises" role="group" aria-label="País">
       ${op('MZ', '<svg width="18" height="18" viewBox="0 0 64 64" aria-hidden="true"><clipPath id="pgMz"><circle cx="32" cy="32" r="30"/></clipPath><g clip-path="url(#pgMz)"><rect width="64" height="21" fill="#009A44"/><rect y="21" width="64" height="22" fill="#000"/><rect y="21" width="64" height="2.5" fill="#fff"/><rect y="40.5" width="64" height="2.5" fill="#fff"/><rect y="43" width="64" height="21" fill="#FCE100"/><path d="M0 0L30 32L0 64Z" fill="#D21034"/></g></svg>', 'Moçambique')}
       ${op('AO', '<svg width="18" height="18" viewBox="0 0 64 64" aria-hidden="true"><clipPath id="pgAo"><circle cx="32" cy="32" r="30"/></clipPath><g clip-path="url(#pgAo)"><rect width="64" height="32" fill="#CC092F"/><rect y="32" width="64" height="32" fill="#000"/><circle cx="33" cy="32" r="10" fill="none" stroke="#FFCB00" stroke-width="3.5"/></g></svg>', 'Angola')}
-      ${op('INT', '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c3.4 3 3.4 16 0 19M12 2.5c-3.4 3-3.4 16 0 19"/></svg>', 'Internacional')}
+      ${op('INT', '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg>', 'Cartão')}
     </div>`;
   },
   ligarPais(){
@@ -6105,9 +6108,9 @@ const Estudo = {
   heroi(){
     const r = this.recado(), p = this.proximo();
     const feito = Jogo.estudouHoje(), tt = !feito ? p.t : p.aberta ? 'Acabar a lição' : p.t === 'Mais uma' ? 'Fazer mais uma' : p.t;
-    return `<div class="hoje ${feito ? 'feito' : ''}"><div class="hoje-l">${Leque.svg()}</div>
+    return `<div class="hoje curto ${feito ? 'feito' : ''}"><div class="hoje-l">${Leque.svg()}</div>
       <h2>${r[0]}</h2><p>${r[1]}</p>
-      <button class="hoje-b" id="btnEstudar"><span><b>${tt}</b><small>${feito ? p.tema.split(' · ')[0] : p.tema}</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6.500 6.500 6.500-6.500 6.500"/></svg></button></div>`;
+      <button class="hoje-b" id="btnEstudar"><span><b>${tt}</b><small>${p.tema.split(' · ')[0]}</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6.500 6.500 6.500-6.500 6.500"/></svg></button></div>`;
   }
 };
 
