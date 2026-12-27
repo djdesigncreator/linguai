@@ -1,4 +1,4 @@
-<!-- LINGUAI-VERSAO-82 · o cartão prepara-se ao abrir os planos · live -->
+<!-- LINGUAI-VERSAO-83 · aba Internacional e preços em Kz da Kikolo · live -->
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -1533,6 +1533,9 @@ input,textarea,[contenteditable],.asst-bolha,#trSaida,.tv-seg,.cv-fala-t,.es-cor
 .pg-fora[hidden]{display:none;}
 .pg-pre{height:0;overflow:hidden;visibility:hidden;pointer-events:none;}
 .folha.so-cartao > :not(.pg-pre):not(.folha-topo){display:none;}.folha.so-cartao > .pg-pre{height:auto;overflow:visible;visibility:visible;pointer-events:auto;}
+.pl-paises,.pg-paises{gap:2px;}.pl-paises button,.pg-pais{flex:1 1 auto;padding:10px 4px;font-size:13px;white-space:nowrap;min-width:0;}.pg-pais{gap:5px;}
+@media (max-width:379px){.pg-pais svg{display:none;}}
+.plano-preco .cerca{display:block;font-size:13px;font-weight:600;color:var(--texto-suave);margin-top:3px;}
 </style>
 </head>
 <body>
@@ -1628,7 +1631,7 @@ try{ if(localStorage.getItem('linguai:token') && !sessionStorage.getItem('lingua
    │  Resend) estão nos segredos das Edge Functions.        │
    └────────────────────────────────────────────────────────┘ */
 // Aparece no fundo do ecrã de entrada, para se saber que versão está aberta
-const VERSAO_APP = '82';
+const VERSAO_APP = '83';
 
 const CFG = {
   google:true,         // entrada com Google (função linguai-google)
@@ -1924,6 +1927,7 @@ const EXTRA_PT = {
 };
 Object.assign(RESERVA, {v77_0:"Instala a Linguai", v77_1:"Instalar agora", v77_2:"Fica no teu telemóvel, como o WhatsApp. Abre mais depressa e gasta menos dados.", v77_3:"Ativa as notificações", v77_4:"Ativar notificações", v77_5:"Lembramos-te da lição às 18h e avisamos quando um amigo estiver à tua espera.", v77_6:"Agora não", v77_7:"Percebi", v77_8:"Estudar com amigos", v77_9:"Convida alguém. Cada dia em que os dois estudam conta, e um puxa pelo outro.", v77_10:"Convidar um amigo", v77_11:"Convidar outro amigo", v77_12:"Hoje já estudaram os dois", v77_13:"Hoje ainda ninguém estudou", v77_14:"Avisar", v77_15:"Avisado", v77_16:"Diz em voz alta", v77_17:"Não posso falar agora", v77_18:"Tenta mais uma vez, devagar.", v77_19:"Difícil, não é? Voltamos a ela já a seguir.", v77_20:"Ouve uma história", v77_21:"Cada dia em que os dois estudam conta. Quem faltar parte a sequência.", v77_22:"Sim, vamos juntos"});
 Object.assign(RESERVA, {v75_0:"Saltar a lição", v75_1:"A abrir a tua primeira lição…", v75_2:"Continuar com Google", v75_3:"Usar o meu email", v75_4:"ou com o teu email", v75_5:"Aprendeste 3 frases. Cria a conta para guardares os teus pontos e continuares.", v75_6:"Tenta outra vez", v75_7:"Porquê?", v75_8:"Partilhar o meu dia", v75_9:"Ganhaste um dia de folga!", v75_10:"A folga salvou-te!", v75_11:"Tens 1 folga: podes falhar um dia", v75_12:"Tens 2 folgas: podes falhar dois dias", v75_13:"Sem folgas. Ganhas uma a cada 5 dias", v75_14:"Como queres pagar?", v75_15:"Toca num para abrir o pagamento.", v75_16:"O teu último", v75_17:"O pagamento não abriu. Tenta outra vez.", v75_18:"Estás sem internet. Liga os dados e tenta outra vez."});
+Object.assign(RESERVA, {v83_0:'Internacional', v83_1:'Pagas com cartão Visa ou Mastercard, de qualquer país. O teu banco converte os meticais ao câmbio do dia.'});
 Object.assign(RESERVA, EXTRA_PT);
 RESERVA.x_confirma_telemovel = 'Confirma o pagamento no teu telemóvel';
 Object.assign(RESERVA, {
@@ -3099,7 +3103,8 @@ const Planos = {
     const usados = Number(u.minutos_usados || 0);
     const restam = Math.max(0, MINUTOS_GRATIS - usados);
     const bloqueado = !atual && restam <= 0;
-    const ao = Pagamento.pais() === 'AO';
+    const pais = Pagamento.pais(), ao = pais === 'AO', fora = pais === 'INT';
+    if(ao) Pagamento.lerPrecosAO();
 
     document.getElementById('planosConteudo').innerHTML = `
       ${(() => {
@@ -3128,11 +3133,13 @@ const Planos = {
       })()}
 
       <div class="pl-paises" role="group" aria-label="País">
-        <button type="button" data-plpais="MZ" class="${ao ? '' : 'on'}" aria-pressed="${!ao}">Moçambique</button>
+        <button type="button" data-plpais="MZ" class="${pais === 'MZ' ? 'on' : ''}" aria-pressed="${pais === 'MZ'}">Moçambique</button>
         <button type="button" data-plpais="AO" class="${ao ? 'on' : ''}" aria-pressed="${ao}">Angola</button>
+        <button type="button" data-plpais="INT" class="${fora ? 'on' : ''}" aria-pressed="${fora}">Internacional</button>
       </div>
       <p class="pg-moeda">${ao
         ? 'Pagas com Multicaixa Express ou Referência. Só voltas a pagar se quiseres.'
+        : fora ? 'Pagas com cartão Visa ou Mastercard, de qualquer país. O teu banco converte os meticais ao câmbio do dia.'
         : 'Pagas com M-Pesa, e-Mola ou cartão. Só voltas a pagar se quiseres.'}</p>
 
       ${PLANOS.filter(p => !ao || Pagamento.precosAO[p.id]).map(p => `
@@ -3140,7 +3147,7 @@ const Planos = {
           ${p.destaque && !ao ? '<div class="plano-fita">Poupas mais</div>' : ''}
           ${atual === p.id ? '<div class="plano-fita plano-fita-meu">O teu plano</div>' : ''}
           <div class="plano-nome">${p.nome}</div>
-          <div class="plano-preco"><span class="v">${ao ? Pagamento.kz(Pagamento.precosAO[p.id]) : p.preco}</span></div>
+          <div class="plano-preco"><span class="v">${ao ? Pagamento.kz(Pagamento.precosAO[p.id]) : p.preco}</span>${fora ? '<span class="cerca" data-conteudo>≈ ' + Pagamento.usd(p.valor) + '</span>' : ''}</div>
           <ul class="plano-itens">
             ${(ao ? PLANOS[0].itens : p.itens).map(i => `<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg><span>${i}</span></li>`).join('')}
           </ul>
@@ -3154,7 +3161,7 @@ const Planos = {
     Cupao.ligar();
     document.querySelectorAll('[data-plpais]').forEach(b => b.onclick = () => {
       try{ localStorage.setItem('linguai:pais', b.dataset.plpais); }catch(e){}
-      this.pintar();
+      this.pintar(); Pagamento.adiantar();
     });
     document.querySelectorAll('[data-plano]').forEach(b => {
       b.onclick = () => Pagamento.abrir(PLANOS.find(p => p.id === b.dataset.plano));
@@ -3225,6 +3232,11 @@ const Pagamento = {
      página, por isso aí o número pede-se aqui.) ── */
   pedirDados(){
     if(this.pais() === 'AO') return this.angola();
+    if(this.pais() === 'INT' && PAGAMENTO.via === 'checkout'){
+      this.vezCartao = (this.vezCartao || 0) + 1;
+      this.folha(this.painelCartao());
+      return this.cartao();
+    }
     const direto = PAGAMENTO.via !== 'checkout';
     let ultimo = '';
     try{ ultimo = localStorage.getItem('linguai:metodo') || ''; }catch(e){}
@@ -3266,22 +3278,25 @@ const Pagamento = {
   pais(){
     let p = '';
     try{ p = localStorage.getItem('linguai:pais') || ''; }catch(e){}
-    if(p === 'AO' || p === 'MZ') return p;
+    if(p === 'AO' || p === 'MZ' || p === 'INT') return p;
     try{ if(Intl.DateTimeFormat().resolvedOptions().timeZone === 'Africa/Luanda') return 'AO'; }catch(e){}
+    // Fora de África: começa no cartão (pode sempre mudar de aba)
+    try{ if(/^(Europe|America|Asia|Australia|Pacific|Atlantic|Indian)\//.test(Intl.DateTimeFormat().resolvedOptions().timeZone || '')) return 'INT'; }catch(e){}
     return 'MZ';
   },
   seletorPais(){
-    if(!this.precosAO[this.plano.id]) return '';   // este plano não existe em Angola
     const p = this.pais();
     const op = (id, bandeira, nome) => `<button type="button" class="pg-pais${p === id ? ' on' : ''}" data-pais="${id}" aria-pressed="${p === id}">${bandeira}<span>${nome}</span></button>`;
     return `<div class="pg-paises" role="group" aria-label="País">
       ${op('MZ', '<svg width="18" height="18" viewBox="0 0 64 64" aria-hidden="true"><clipPath id="pgMz"><circle cx="32" cy="32" r="30"/></clipPath><g clip-path="url(#pgMz)"><rect width="64" height="21" fill="#009A44"/><rect y="21" width="64" height="22" fill="#000"/><rect y="21" width="64" height="2.5" fill="#fff"/><rect y="40.5" width="64" height="2.5" fill="#fff"/><rect y="43" width="64" height="21" fill="#FCE100"/><path d="M0 0L30 32L0 64Z" fill="#D21034"/></g></svg>', 'Moçambique')}
       ${op('AO', '<svg width="18" height="18" viewBox="0 0 64 64" aria-hidden="true"><clipPath id="pgAo"><circle cx="32" cy="32" r="30"/></clipPath><g clip-path="url(#pgAo)"><rect width="64" height="32" fill="#CC092F"/><rect y="32" width="64" height="32" fill="#000"/><circle cx="33" cy="32" r="10" fill="none" stroke="#FFCB00" stroke-width="3.5"/></g></svg>', 'Angola')}
+      ${op('INT', '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c3.4 3 3.4 16 0 19M12 2.5c-3.4 3-3.4 16 0 19"/></svg>', 'Internacional')}
     </div>`;
   },
   ligarPais(){
     this.fundo.querySelectorAll('[data-pais]').forEach(b => b.onclick = () => {
       try{ localStorage.setItem('linguai:pais', b.dataset.pais); }catch(e){}
+      if(Estado.vista === 'planos') Planos.pintar();
       this.pedirDados();
     });
   },
@@ -3290,7 +3305,23 @@ const Pagamento = {
      A app regista a intenção no servidor (para o webhook saber de quem é o
      pagamento) e abre a página da Kikolo noutro separador. Esta janela fica
      à espera e fecha sozinha quando o plano activar. */
-  precosAO: {diario:5601, semanal:2150, mensal:10773},
+  precosAO: (() => { const o = {diario:286, semanal:2150, mensal:3562}; try{ Object.assign(o, JSON.parse(localStorage.getItem('linguai:precosAO') || '{}')); }catch(e){} return o; })(),
+  /* O servidor lê os preços na página da Kikolo de 10 em 10 minutos: basta mudá-los lá. */
+  lerPrecosAO(){
+    if(this.lidosAO && Date.now() - this.lidosAO < 3e5) return Promise.resolve();
+    this.lidosAO = Date.now();
+    return Rede.angola('planos_angola', {}).then(r => {
+      let mudou = false;
+      (r.planos || []).forEach(x => { const v = Number(x.valor); if(v > 0 && this.precosAO[x.plano] !== v){ this.precosAO[x.plano] = v; mudou = true; } });
+      if(!mudou) return;
+      try{ localStorage.setItem('linguai:precosAO', JSON.stringify(this.precosAO)); }catch(e){}
+      if(this.pais() !== 'AO') return;
+      if(Estado.vista === 'planos') Planos.pintar();
+      const b = document.getElementById('pgAoPagar');
+      if(b && !b.disabled) this.angola();
+    }).catch(() => { this.lidosAO = 0; });
+  },
+  usd(v){ return (Number(v) / 64).toLocaleString('pt-PT', {minimumFractionDigits:2, maximumFractionDigits:2}) + ' USD'; },   // só orientação: cobra-se em meticais
   kz(v){ return Number(v || 0).toLocaleString('pt-PT', {useGrouping:'always', maximumFractionDigits:0}) + ' Kz'; },
 
   angola(){
@@ -3314,11 +3345,7 @@ const Pagamento = {
     this.ligarPais();
 
     // Preços actualizados do servidor (sem esperar por eles para mostrar o ecrã)
-    Rede.angola('planos_angola', {}).then(r => {
-      (r.planos || []).forEach(x => { this.precosAO[x.plano] = Number(x.valor); });
-      const b = document.getElementById('pgAoPagar');
-      if(b && this.pais() === 'AO') b.textContent = 'Pagar ' + this.kz(this.precosAO[this.plano.id]);
-    }).catch(() => {});
+    this.lerPrecosAO();
 
     document.getElementById('pgAoPagar').onclick = async () => {
       const b = document.getElementById('pgAoPagar');
@@ -3570,9 +3597,10 @@ const Pagamento = {
     if(!document.getElementById('pgFrame')) this.prepararCartao();          // poupança de dados: só agora
     const vez = this.vezCartao, folha = this.fundo.querySelector('.folha'), velho = folha.querySelector('.folha-topo');
     if(velho) velho.remove();
-    folha.insertAdjacentHTML('afterbegin', this.topo('Visa / Mastercard', this.plano.preco, true));
+    folha.insertAdjacentHTML('afterbegin', this.topo('Visa / Mastercard', this.plano.preco + (this.pais() === 'INT' ? ' · ≈ ' + this.usd(this.plano.valor) : ''), true));
     folha.classList.add('so-cartao'); folha.scrollTop = 0;
-    this.ligarTopo(() => { this.pararVigia(); this.pedirDados(); });
+    const atras = () => { this.pararVigia(); if(this.pais() === 'INT') this.fechar(); else this.pedirDados(); };
+    this.ligarTopo(atras);
     try{
       const r = await this.preCartao;
       if(vez !== this.vezCartao || !folha.isConnected) return;
@@ -3587,9 +3615,9 @@ const Pagamento = {
       this.folha(this.topo('Visa / Mastercard', this.plano.preco, true) +
         '<div class="pg-erro" style="display:block;">' + this.motivo(e) + '</div>' +
         '<button class="btn" id="pgOutra" style="margin-top:14px;">Tentar outra vez</button>');
-      this.ligarTopo(() => this.pedirDados());
+      this.ligarTopo(atras);
       const o = document.getElementById('pgOutra');
-      if(o) o.onclick = () => { this.pedirDados(); this.cartao(); };
+      if(o) o.onclick = () => { this.pedirDados(); if(this.pais() !== 'INT') this.cartao(); };
     }
   },
 
