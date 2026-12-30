@@ -1,4 +1,4 @@
-<!-- LINGUAI-VERSAO-85 · voltar amanhã e continuar depois do teste · live -->
+<!-- LINGUAI-VERSAO-86 · acabou o teste: dias extra para quem paga logo · live -->
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -1551,6 +1551,8 @@ input,textarea,[contenteditable],.asst-bolha,#trSaida,.tv-seg,.cv-fala-t,.es-cor
 .fimt h2{font-size:22px;line-height:1.15;color:#fff;margin:0;}.fimt p{font-size:15px;line-height:1.4;color:#fff;margin:5px 0 0;}
 .fimt-n{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:14px;text-align:center;}.fimt-n div{background:#23236E;border-radius:16px;padding:10px 4px;font-size:13.5px;font-weight:600;}.fimt-n b{display:block;font-family:'Outfit',system-ui,sans-serif;font-size:22px;color:var(--verde);}
 .fimt-s{margin-top:10px;background:var(--verde);color:var(--indigo);border-radius:17px;padding:11px 14px;font-size:14px;font-weight:600;}.fimt-s b{display:block;font-family:'Outfit',system-ui,sans-serif;font-size:18px;line-height:1.2;}
+.ofe{background:#FFD12E;color:var(--indigo);border-radius:24px;padding:14px 16px;margin-bottom:14px;font-size:15px;font-weight:600;line-height:1.4;}.ofe b{display:block;font-family:'Outfit',system-ui,sans-serif;font-size:19px;line-height:1.2;margin-bottom:3px;}
+.pl-mais{display:inline-block;margin:-8px 0 14px;padding:6px 12px;border-radius:99px;background:#FFD12E;color:var(--indigo);font-size:14.5px;font-weight:700;}
 </style>
 </head>
 <body>
@@ -1646,7 +1648,7 @@ try{ if(localStorage.getItem('linguai:token') && !sessionStorage.getItem('lingua
    │  Resend) estão nos segredos das Edge Functions.        │
    └────────────────────────────────────────────────────────┘ */
 // Aparece no fundo do ecrã de entrada, para se saber que versão está aberta
-const VERSAO_APP = '85';
+const VERSAO_APP = '86';
 
 const CFG = {
   google:true,         // entrada com Google (função linguai-google)
@@ -1942,6 +1944,7 @@ const EXTRA_PT = {
 };
 Object.assign(RESERVA, {v77_0:"Instala a Linguai", v77_1:"Instalar agora", v77_2:"Fica no teu telemóvel, como o WhatsApp. Abre mais depressa e gasta menos dados.", v77_3:"Ativa as notificações", v77_4:"Ativar notificações", v77_5:"Lembramos-te da lição às 18h e avisamos quando um amigo estiver à tua espera.", v77_6:"Agora não", v77_7:"Percebi", v77_8:"Estudar com amigos", v77_9:"Convida alguém. Cada dia em que os dois estudam conta, e um puxa pelo outro.", v77_10:"Convidar um amigo", v77_11:"Convidar outro amigo", v77_12:"Hoje já estudaram os dois", v77_13:"Hoje ainda ninguém estudou", v77_14:"Avisar", v77_15:"Avisado", v77_16:"Diz em voz alta", v77_17:"Não posso falar agora", v77_18:"Tenta mais uma vez, devagar.", v77_19:"Difícil, não é? Voltamos a ela já a seguir.", v77_20:"Ouve uma história", v77_21:"Cada dia em que os dois estudam conta. Quem faltar parte a sequência.", v77_22:"Sim, vamos juntos"});
 Object.assign(RESERVA, {v75_0:"Saltar a lição", v75_1:"A abrir a tua primeira lição…", v75_2:"Continuar com Google", v75_3:"Usar o meu email", v75_4:"ou com o teu email", v75_5:"Aprendeste 3 frases. Cria a conta para guardares os teus pontos e continuares.", v75_6:"Tenta outra vez", v75_7:"Porquê?", v75_8:"Partilhar o meu dia", v75_9:"Ganhaste um dia de folga!", v75_10:"A folga salvou-te!", v75_11:"Tens 1 folga: podes falhar um dia", v75_12:"Tens 2 folgas: podes falhar dois dias", v75_13:"Sem folgas. Ganhas uma a cada 5 dias", v75_14:"Como queres pagar?", v75_15:"Toca num para abrir o pagamento.", v75_16:"O teu último", v75_17:"O pagamento não abriu. Tenta outra vez.", v75_18:"Estás sem internet. Liga os dados e tenta outra vez."});
+Object.assign(RESERVA, {v86_0:"Paga agora e ganhas dias extra", v86_1:"O teu teste acabou", v86_2:"+1 dia grátis", v86_3:"+5 dias grátis"});
 Object.assign(RESERVA, {v85_0:"A tua lição de hoje", v85_1:"Leva 5 minutos. Vamos?", v85_2:"Ficaste a meio", v85_3:"Falta pouco para acabares esta lição.", v85_4:"Cinco minutos chegam para recomeçar.", v85_5:"Semana completa!", v85_6:"Estudaste os 7 dias. Amanhã começa outra.", v85_7:"Boa, já estudaste hoje!", v85_8:"A que horas te lembro amanhã?", v85_9:"Manhã", v85_10:"Almoço", v85_11:"Noite", v85_12:"Mudar", v85_13:"Ver planos", v85_14:"O teu tempo acabou", v85_15:"O teu plano acabou", v85_16:"O teu progresso está guardado. Continua onde paraste.", v85_17:"lições", v85_18:"pontos", v85_19:"dias", v85_20:"A seguir", v85_21:"Queres um lembrete?", v85_22:"O teu progresso está guardado", v85_23:"Amanhã", v85_24:"Avisamos-te à hora que escolheres, se ainda não estudaste.", v85_25:"Lembramos-te da lição e avisamos quando um amigo estiver à tua espera."});
 Object.assign(RESERVA, {v83_0:'Cartão', v83_1:'Pagas com cartão Visa ou Mastercard, de qualquer país. O teu banco converte os meticais ao câmbio do dia.'});
 Object.assign(RESERVA, EXTRA_PT);
@@ -2323,6 +2326,7 @@ const Ecras = {
   async inicio(){
     const alvo = document.getElementById('inicioConteudo');
     const u = Estado.utilizador;
+    if(u && !Rota.podeUsar() && !Rota.vistoFim){ Rota.vistoFim = true; return Rota.ir('planos'); }
 
     if(!u){
       alvo.innerHTML = `
@@ -2462,7 +2466,7 @@ const Ecras = {
     });
   },
 
-  planos(){ Planos.pintar(); Pagamento.adiantar(); },
+  planos(){ if(!Rota.podeUsar()) Rota.vistoFim = true; Planos.pintar(); Oferta.ler(); Pagamento.adiantar(); },
 
   assistente(){ Assistente.pintar(); }
 };
@@ -2572,6 +2576,7 @@ const Rota = {
   },
 
   // Uma só verificação, usada em todo o lado
+  vistoFim:false,
   podeUsar(){
     const u = Estado.utilizador || {};
     if(!u.expira) return true;                 // sem data, deixa passar
@@ -3138,6 +3143,7 @@ const Planos = {
         return '';
       })()}
 
+      ${Oferta.html()}
       <div class="pl-paises" role="group" aria-label="País">
         <button type="button" data-plpais="MZ" class="${pais === 'MZ' ? 'on' : ''}" aria-pressed="${pais === 'MZ'}">Moçambique</button>
         <button type="button" data-plpais="AO" class="${ao ? 'on' : ''}" aria-pressed="${ao}">Angola</button>
@@ -3154,6 +3160,7 @@ const Planos = {
           ${atual === p.id ? '<div class="plano-fita plano-fita-meu">O teu plano</div>' : ''}
           <div class="plano-nome">${p.nome}</div>
           <div class="plano-preco"><span class="v">${ao ? Pagamento.kz(Pagamento.precosAO[p.id]) : p.preco}</span>${fora ? '<span class="cerca" data-conteudo>≈ ' + Pagamento.usd(p.valor) + '</span>' : ''}</div>
+          ${(x => x ? `<span class="pl-mais">+${x} ${x === 1 ? 'dia grátis' : 'dias grátis'}</span>` : '')(Oferta.dias(p.id))}
           <ul class="plano-itens">
             ${(ao ? PLANOS[0].itens : p.itens).map(i => `<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg><span>${i}</span></li>`).join('')}
           </ul>
@@ -4438,6 +4445,7 @@ const Memoria = {
     return Object.assign({tema, frases:l.map(x => ({alvo:x.a, origem:x.o, pronuncia:x.p})), som:l.some(x => x.s) ? 'x' : ''}, mais);
   },
   rever(){
+    if(!Rota.podeUsar()) return Rota.barrar();
     const d = this.devidas().slice(0, 8);
     if(d.length < 4) d.push(...Exercicios.baralhar(this.lista().filter(x => !d.includes(x))).slice(0, 4 - d.length));
     if(d.length < 4) return Estudo.agora();
@@ -4607,6 +4615,7 @@ const Aula = {
     return p;
   },
   abrir(L, i){
+    if(!Rota.podeUsar()) return Rota.barrar();
     L.frases = L.frases.slice(0, 8).map(f => ({alvo:f.alvo || f.en || '', origem:f.origem || f.pt || '', pronuncia:f.pronuncia || ''}));
     this.L = L; this.ps = this.montar(L); this.i = Math.min(i || 0, this.ps.length - 1);
     Vozes.juntar(L);
@@ -5962,7 +5971,7 @@ const Exercicios = {
     // Recomeça a lista: as lições são sempre geradas de novo
     liga('exMaisTemas', () => { Feitos.limpar(Licoes.nivel); Licoes.idxTema = -1; Rota.mostrarModulo(); Licoes.verTemas(); });
     liga('exSeguinte', () => { if(ter) return ta ? Terra.ver(ta, 0) : Terra.abrir(); const x = Licoes.temaSeguinte(); if(x) Licoes.seguir(x); });
-    liga('exRepetir', () => this.abrir(this.licao));
+    liga('exRepetir', () => Rota.podeUsar() ? this.abrir(this.licao) : Rota.barrar());
     liga('exVoltar', () => ter ? Terra.ver(Terra.aula, 0) : Aula.abrir(this.licao, 0));
   },
 
@@ -6072,6 +6081,34 @@ const Missoes = {
   }
 };
 
+/* ══ DIAS EXTRA ══ 1.ª compra feita até 24 h depois do fim do teste. O prazo e os dias
+   vêm da base de dados, que é também quem os dá quando o pagamento entra. */
+const Oferta = {
+  d:null, lida:0,
+  viva(){ const d = this.d; return d && !(Estado.utilizador || {}).plano && new Date(d.ate) > Date.now() ? d : null; },
+  dias(plano){ const d = this.viva(); return d ? Number(d[plano]) || 0 : 0; },
+  async ler(){
+    if((Estado.utilizador || {}).plano || Date.now() - this.lida < 6e4) return;
+    this.lida = Date.now();
+    try{
+      const r = await fetch(CFG.supabase + '/rest/v1/rpc/linguai_oferta', {method:'POST', headers:{apikey:CFG.chave, Authorization:'Bearer ' + Rede.token(), 'Content-Type':'application/json'}, body:'{}'});
+      if(!r.ok) return;
+      const x = await r.json(), antes = JSON.stringify(this.viva()); this.d = x && x.ate ? x : null;
+      if(JSON.stringify(this.viva()) !== antes && Estado.vista === 'planos' && !document.querySelector('.folha-fundo')) Planos.pintar();
+    }catch(e){}
+  },
+  prazo(){
+    const f = new Date(this.d.ate), h = new Date(); h.setHours(24, 0, 0, 0);
+    const hh = f.getHours() + 'h' + (f.getMinutes() ? String(f.getMinutes()).padStart(2, '0') : '');
+    return f < h ? `hoje às ${hh}` : f - h < 864e5 ? `amanhã às ${hh}` : `depois de amanhã às ${hh}`;
+  },
+  html(){
+    if(!this.viva()) return '';
+    const l = [[7, this.dias('semanal')], [30, this.dias('mensal')]].filter(x => x[1]).map(([a, b]) => `${a} dias passam a ${a + b}`);
+    return l.length ? `<div class="ofe"><b>Paga agora e ganhas dias extra</b>${l.join(' e ')}. Só até ${this.prazo()}.</div>` : '';
+  }
+};
+
 /* ══ AMANHÃ ══ no fim da lição a pessoa vê a próxima e escolhe a hora do lembrete.
    No fim do teste, vê o que já fez e o que vem a seguir. */
 const Amanha = {
@@ -6113,7 +6150,7 @@ const Amanha = {
     if(n) try{ f = Feitos.lista(n).length; const g = Licoes.nivel; Licoes.nivel = n; x = Licoes.temaSeguinte(); Licoes.nivel = g; }catch(_){}
     const d = Array.isArray(e.dias) ? e.dias.length : 0;
     const c = (v, um, muitos) => `<div><b>${v}</b>${v === 1 ? um : muitos}</div>`;
-    return `<div class="fimt"><div class="fimt-c">${Mascote.svg('fala')}<div><h2>O teu tempo acabou</h2><p>O teu progresso está guardado. Continua onde paraste.</p></div></div>
+    return `<div class="fimt"><div class="fimt-c">${Mascote.svg('fala')}<div><h2>${e.xp || u.licoes ? 'O teu tempo acabou' : 'O teu teste acabou'}</h2><p>O teu progresso está guardado. Continua onde paraste.</p></div></div>
       ${e.xp ? `<div class="fimt-n">${c(f, 'lição', 'lições')}${c(e.xp, 'ponto', 'pontos')}${c(d, 'dia', 'dias')}</div>` : ''}
       ${x ? `<div class="fimt-s">A seguir<b>${x.prova ? 'Prova final' : x.tema}</b></div>` : ''}</div>`;
   }
@@ -6324,6 +6361,7 @@ const Terra = {
 
   // Uma frase de cada vez
   ver(a, i){
+    if(!i && !Rota.podeUsar()) return Rota.barrar();
     if(Estado.vista !== 'modulo') Rota.mostrarModulo();
     document.body.classList.remove('em-exercicio');
     this.muda = true; this.aula = a; this.i = i;
