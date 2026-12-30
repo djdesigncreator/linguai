@@ -1,4 +1,4 @@
-<!-- LINGUAI-VERSAO-94 · a mascote fala entre as partes, mostra a resposta certa e diz o que vem a seguir · live -->
+<!-- LINGUAI-VERSAO-95 · dia feito não é porta fechada: continuar, repetir, jogar · live -->
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -1669,6 +1669,13 @@ input,textarea,[contenteditable],.asst-bolha,#trSaida,.tv-seg,.cv-fala-t,.es-cor
 .dk span{flex:1;min-width:0;}.dk small{display:block;font-size:14.5px;font-weight:600;}.dk b{display:block;font-family:'Outfit',system-ui,sans-serif;font-size:20px;font-weight:800;line-height:1.2;}
 .dk svg{width:28px;height:28px;flex:0 0 auto;}.xf.com-dk{padding-bottom:118px;}
 @media (prefers-reduced-motion:reduce){.cena,.cena *,.guia,.dk,.dk img{animation:none!important;}.cena{clip-path:none;}}
+.hoje .hoje-b span{flex:1;min-width:0;text-align:left;}
+.hoje.feito .hoje-b,.hoje.curto.feito .hoje-b{background:var(--verde);color:var(--indigo);}.hoje.feito .hoje-b b{color:var(--indigo);font-size:19px;}.hoje.feito .hoje-b svg{color:var(--indigo);}.hoje.feito .hoje-b small{font-weight:600;}
+.hj-mais{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:9px;width:100%;}
+.hj-mais button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:88px;padding:9px 5px;border-radius:19px;background:#23236E;color:#fff;font-size:14.5px;font-weight:700;line-height:1.2;text-align:center;transition:transform .15s;}
+.hj-mais button:active{transform:scale(.95);}.hj-mais img{width:36px;height:36px;object-fit:contain;}
+.mi-l.ok span{text-decoration:none!important;}.mi-l .mi-r{flex:0 0 auto;font-size:14px;font-weight:700;color:var(--indigo);background:#E9F0D2;border-radius:99px;padding:7px 12px;}
+@media (max-width:349px){.hj-mais button{font-size:13px;}}
 </style>
 </head>
 <body>
@@ -1764,7 +1771,7 @@ try{ if(localStorage.getItem('linguai:token') && !sessionStorage.getItem('lingua
    │  Resend) estão nos segredos das Edge Functions.        │
    └────────────────────────────────────────────────────────┘ */
 // Aparece no fundo do ecrã de entrada, para se saber que versão está aberta
-const VERSAO_APP = '94';
+const VERSAO_APP = '95';
 
 const CFG = {
   google:true,         // entrada com Google (função linguai-google)
@@ -2060,6 +2067,7 @@ const EXTRA_PT = {
 };
 Object.assign(RESERVA, {v77_0:"Instala a Linguai", v77_1:"Instalar agora", v77_2:"Fica no teu telemóvel, como o WhatsApp. Abre mais depressa e gasta menos dados.", v77_3:"Ativa as notificações", v77_4:"Ativar notificações", v77_5:"Lembramos-te da lição às 18h e avisamos quando um amigo estiver à tua espera.", v77_6:"Agora não", v77_7:"Percebi", v77_8:"Estudar com amigos", v77_9:"Convida alguém. Cada dia em que os dois estudam conta, e um puxa pelo outro.", v77_10:"Convidar um amigo", v77_11:"Convidar outro amigo", v77_12:"Hoje já estudaram os dois", v77_13:"Hoje ainda ninguém estudou", v77_14:"Avisar", v77_15:"Avisado", v77_16:"Diz em voz alta", v77_17:"Não posso falar agora", v77_18:"Tenta mais uma vez, devagar.", v77_19:"Difícil, não é? Voltamos a ela já a seguir.", v77_20:"Ouve uma história", v77_21:"Conta cada dia em que os dois estudam. Se um faltar, volta ao zero.", v77_22:"Sim, vamos juntos"});
 Object.assign(RESERVA, {v75_0:"Saltar a lição", v75_1:"A abrir a tua primeira lição…", v75_2:"Continuar com Google", v75_3:"Usar o meu email", v75_4:"ou com o teu email", v75_5:"Aprendeste 3 frases. Cria a conta para guardares os teus pontos e continuares.", v75_6:"Tenta outra vez", v75_7:"Porquê?", v75_8:"Partilhar o meu dia", v75_9:"Boa! Agora podes falhar 1 dia sem voltar ao zero.", v75_10:"A folga salvou-te!", v75_11:"Podes falhar 1 dia sem voltar ao zero", v75_12:"Podes falhar 2 dias sem voltar ao zero", v75_13:"Se falhares um dia, voltas ao zero", v75_14:"Como queres pagar?", v75_15:"Toca num para abrir o pagamento.", v75_16:"Último usado", v75_17:"O pagamento não abriu. Tenta outra vez.", v75_18:"Estás sem internet. Liga os dados e tenta outra vez."});
+Object.assign(RESERVA, {v95_0:"Queres continuar? Faz quantas quiseres.", v95_1:"Próxima lição", v95_2:"Repetir a lição", v95_3:"Jogar 60 segundos", v95_4:"Treinar a voz", v95_5:"Outra vez"});
 Object.assign(RESERVA, {v94_0:"Olá! Vamos a isso? Primeiro ouves, depois dizes tu.", v94_1:"Que bom ver-te! Ouve com calma e repete em voz alta.", v94_2:"Vamos aprender mais um pouco. Eu digo, e tu repetes.", v94_3:"Boa! Vamos ver se ficou na cabeça.", v94_4:"Espera aí. Ainda te lembras desta?", v94_5:"Agora um truque, para não te esqueceres.", v94_6:"Agora vamos jogar! Se errares, eu mostro-te a certa.", v94_7:"Chegou a hora do jogo. Não tenhas medo de errar, eu ajudo.", v94_8:"Agora com imagens. Olha bem e escolhe.", v94_9:"Já vais a meio. Continua assim!", v94_10:"Metade já está feita. Força!", v94_11:"Quase! É esta aqui.", v94_12:"Não faz mal. A certa é esta.", v94_13:"Muito bem, acabaste! Toca em baixo para continuares.", v94_14:"Boa! Mais uma feita. Vamos à próxima?", v94_15:"Foi difícil, mas não faz mal. Vamos rever juntos.", v94_16:"A seguir", v94_17:"Primeiro", v94_18:"Toca na certa.", v94_19:"Assim:", v94_20:"Escreve assim:", v94_21:"quer dizer", v94_22:"diz-se", v94_23:"Prova final"});
 Object.assign(RESERVA, {v93_0:"Ouve a tua voz", v93_1:"Gostaste? Vê a nota. Não gostaste? Apaga e grava outra.", v93_2:"Ver a minha nota", v93_3:"Disseste outra coisa", v93_4:"Não percebi o que disseste", v93_5:"Ouvi isto:", v93_6:"Ouve a frase e tenta de novo.", v93_7:"Fala mais perto do telemóvel e tenta de novo.", v93_8:"Verde saiu bem. Vermelho é para treinar."});
 Object.assign(RESERVA, {v92_0:"Ficou boa?", v92_1:"Ouve primeiro. Se não gostares, apaga e grava outra.", v92_2:"Ouvir a minha voz", v92_3:"Apagar e gravar outra", v92_4:"Está boa. Dar nota", v92_5:"Tentar de novo", v92_6:"Continuar a lição", v92_7:"Forma a palavra", v92_8:"Escreve a palavra que falta", v92_9:"Escreve em voz baixa", v92_10:"Como se escreve?", v92_11:"Escreve o que ouviste", v92_12:"Toca nas letras, pela ordem certa.", v92_13:"Escreve só a palavra que falta.", v92_14:"Escreve a frase toda.", v92_15:"Ouve e escreve a frase toda.", v92_16:"Escreve aqui…", v92_17:"Verificar", v92_18:"Quase! Vê o que falta:", v92_19:"Diz sem ler", v92_20:"Ajuda", v92_21:"Rever o que falhou", v92_22:"Mais uma lição", v92_23:"Estás a crescer!", v92_24:"A partir de agora já formas palavras inteiras.", v92_25:"A partir de agora já escreves palavras sem ajuda.", v92_26:"A partir de agora já escreves frases completas.", v92_27:"A partir de agora já falas e escreves sem ler.", v92_28:"Vamos com calma", v92_29:"As próximas lições vão ser mais fáceis. Depois voltamos a subir.", v92_30:"Primeiro ganhamos base. Depois voltamos a este nível.", v92_31:"Reconhecer palavras", v92_32:"Formar palavras", v92_33:"Escrever palavras", v92_34:"Escrever frases", v92_35:"Falar e escrever sem ajuda", v92_36:"Continuar a aprender", v92_37:"Terminar por hoje", v92_38:"Nível", v92_39:"Certo! Escreve-se assim:", v92_40:"Já estás pronto para passar de nível", v92_41:"Escrever outro texto", v92_42:"Continuar", v92_43:"Muito bem!", v92_44:"Falta pouco para fechares o dia."});
@@ -2495,6 +2503,7 @@ const Ecras = {
     Amigos.pintar(); Amigos.buscar();
 
     alvo.querySelector('#btnEstudar').onclick = () => Estudo.agora();
+    alvo.querySelectorAll('[data-mais]').forEach(b => b.onclick = () => Estudo.fazer(b.dataset.mais));
     Guia.pintar();
     const nt = document.getElementById('natIr'); if(nt) nt.onclick = () => { Som.toque(); const s = Terra.seguinte(); s ? Terra.ver(s, 0) : Terra.abrir(); };
     Missoes.ligar(alvo);
@@ -6297,7 +6306,7 @@ const Exercicios = {
   },
 
   resultado(){
-    this.esperou = false;
+    this.esperou = false; this.licao.fim = 1;
     document.body.classList.remove('em-exercicio');
     const total = this.total, pct = Math.round(this.acertos / total * 100), primeiro = !Jogo.estudouHoje();
     const {mem, prova} = this.licao;
@@ -6358,8 +6367,8 @@ const Exercicios = {
       const fr = this.licao.frases.map(f => ({alvo:f.alvo || f.en, origem:f.origem || f.pt, pronuncia:f.pronuncia || ''}));
       this.abrir({tema:'Revisão', mem:true, frases:fr.filter(f => maus.has(f.alvo)).concat(fr.filter(f => !maus.has(f.alvo))).slice(0, Math.max(5, maus.size))});
     });
-    liga('exRepetir', () => Rota.podeUsar() ? this.abrir(this.licao) : Rota.barrar());
-    liga('exVoltar', () => ter ? Terra.ver(Terra.aula, 0) : Aula.abrir(this.licao, 0));
+    liga('exRepetir', () => Rota.podeUsar() ? (this.licao.fim = 0, this.abrir(this.licao)) : Rota.barrar());
+    liga('exVoltar', () => ter ? Terra.ver(Terra.aula, 0) : (this.licao.fim = 0, Aula.abrir(this.licao, 0)));
   },
 
   contar(el, n){
@@ -6453,7 +6462,7 @@ const Missoes = {
   html(){
     const l = this.lista(), n = l.filter(m => this.feita(m)).length;
     return `<div class="mi"><div class="mi-topo"><b>Missões de hoje</b><span>${n === 3 ? 'Feitas!' : n + ' de 3'}</span></div>
-      ${l.map(m => `<button class="mi-l ${this.feita(m) ? 'ok' : ''}" data-missao="${m.ir}"><i><svg viewBox="0 0 24 24"><path d="m6 12.500 4 4 8-9"/></svg></i><span>${m.n}</span><svg class="mi-s" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>`).join('')}</div>`;
+      ${l.map(m => `<button class="mi-l ${this.feita(m) ? 'ok' : ''}" data-missao="${m.ir}"><i><svg viewBox="0 0 24 24"><path d="m6 12.500 4 4 8-9"/></svg></i><span>${m.n}</span>${this.feita(m) ? '<u class="mi-r" style="text-decoration:none">Outra vez</u>' : '<svg class="mi-s" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>'}</button>`).join('')}</div>`;
   },
   ligar(raiz){
     raiz.querySelectorAll('[data-missao]').forEach(b => b.onclick = () => this.ir(b.dataset.missao));
@@ -6464,7 +6473,11 @@ const Missoes = {
       if(ir === 'voz'){
         const a = Historico.licaoAberta();
         if(!a) return Estudo.licao();
-        Estudo.repor(a); return Gravacao.abrir(a.licao.frases[0], a.licao, 0);
+        a.licao.fim = Feitos.lista(a.nivel).includes(a.licao.tema) ? 1 : 0;
+        Estudo.repor(a);
+        // uma frase diferente de cada vez
+        const q = a.licao.fim ? Math.floor(Math.random() * Math.min(8, a.licao.frases.length)) : 0;
+        return Gravacao.abrir(a.licao.frases[q], a.licao, q);
       }
       if(ir) return Rota.abrirPratica(ir);
       Estudo.licao();
@@ -6594,9 +6607,9 @@ const Estudo = {
     const e = Jogo.e, meta = Jogo.metaAtual(), hj = Leque.hoje(), falta = 7 - Leque.feitos().filter(Boolean).length;
     if(Jogo.estudouHoje()){
       if(p && p.missao) return ['Muito bem!', 'Falta pouco para fechares o dia.'];
-      if(!falta) return ['Semana completa!', 'Estudaste os 7 dias. Amanhã começa outra.'];
+      if(!falta) return ['Semana completa!', 'Queres continuar? Faz quantas quiseres.'];
       if(e.xpHoje < meta.xp) return ['Boa, já estudaste hoje!', `Faltam ${meta.xp - e.xpHoje} pontos para a tua meta.`];
-      return ['Dia feito!', p && p.seguir ? `Amanhã: ${p.seguir.tema}.` : 'Volta amanhã para mais uma.'];
+      return ['Dia feito!', 'Queres continuar? Faz quantas quiseres.'];
     }
     if(e.folgaEm === Jogo.hoje() && e.sequencia) return ['Os teus dias estão salvos!', `Faltaste ontem, mas não voltaste ao zero. Continuas com ${e.sequencia} ${e.sequencia === 1 ? 'dia' : 'dias'}.`];
     if(p && p.aberta) return ['Ficaste a meio', 'Falta pouco para acabares esta lição.'];
@@ -6606,10 +6619,22 @@ const Estudo = {
   },
   heroi(){
     const p = this.proximo(), r = this.recado(p);
-    const feito = Jogo.estudouHoje(), tt = !Rota.podeUsar() ? 'Continuar' : p.missao || !feito ? p.t : p.aberta ? 'Acabar a lição' : p.t === 'Mais uma' ? 'Fazer mais uma' : p.t;
+    const feito = Jogo.estudouHoje(), tt = !Rota.podeUsar() ? 'Continuar' : p.missao || !feito ? p.t : p.aberta ? 'Acabar a lição' : p.t === 'Mais uma' ? 'Próxima lição' : p.t;
     return `<div class="hoje curto ${feito ? 'feito' : ''}"><div class="hoje-l">${Leque.svg()}</div>
       <h2>${r[0]}</h2><p>${r[1]}</p>
-      <button class="hoje-b" id="btnEstudar">${(g => g ? `<img class="hj-img" src="${Figuras.url(g)}" alt="" onerror="this.remove()">` : '')(p.missao ? Professor.IMG[p.missao.id] : Caminho.figura(this.nivel() || 'Iniciante', p.tema.split(' · ')[0]))}<span><b>${tt}</b><small>${p.tema.split(' · ')[0]}</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6.500 6.500 6.500-6.500 6.500"/></svg></button></div>`;
+      <button class="hoje-b" id="btnEstudar">${(g => g ? `<img class="hj-img" src="${Figuras.url(g)}" alt="" onerror="this.remove()">` : '')(p.missao ? Professor.IMG[p.missao.id] : Caminho.figura(this.nivel() || 'Iniciante', p.tema.split(' · ')[0]))}<span><b>${tt}</b><small>${p.tema.split(' · ')[0]}</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6.500 6.500 6.500-6.500 6.500"/></svg></button>${feito && !p.missao && Rota.podeUsar() ? this.mais() : ''}</div>`;
+  },
+  // Fez tudo o que era para hoje e ainda quer mais: nada fica fechado
+  ultima(){ const n = this.nivel(), f = Feitos.lista(n), h = Historico.lista().find(x => x.tipo === 'exercicio' && f.includes(x.titulo)); return h ? h.titulo : f[f.length - 1] || ''; },
+  mais(){
+    const b = (id, img, n) => `<button data-mais="${id}"><img src="${Figuras.url(img)}" alt="">${n}</button>`, u = this.ultima();
+    return `<div class="hj-mais">${u ? b('repetir', Caminho.figura(this.nivel(), u) || 'open-book', 'Repetir a lição') : b('rever', 'memo', 'Rever')}${Relampago.ha() ? b('relampago', 'stopwatch', 'Jogar 60 segundos') : b('vocab', 'sun', 'Palavras')}${b('voz', 'microphone', 'Treinar a voz')}</div>`;
+  },
+  fazer(id){
+    if(!Rota.podeUsar()) return Rota.barrar();
+    Som.toque();
+    if(id === 'repetir'){ Licoes.nivel = this.nivel(); return Licoes.gerar(this.ultima()); }
+    Missoes.ir(id);
   }
 };
 
@@ -9609,7 +9634,7 @@ const Gravacao = {
   // Depois da nota a lição segue: a frase seguinte, a pergunta, a regra e, no fim, o jogo
   continuar(){
     const L = this.licao, i = this.idx; this.calarMinha(); this.vez++; this.parar(true);
-    if(!L || Feitos.lista(Licoes.nivel).includes(L.tema)) return Estudo.agora();
+    if(!L || L.fim) return Estudo.agora();
     const ps = Aula.montar({frases:L.frases.slice(0, 8), dica:L.dica}), k = ps.findIndex(x => x.f === i);
     if(k < 0) return Licoes.verLicao();
     return k + 1 >= ps.length ? Aula.jogar(L) : Aula.abrir(L, k + 1);
