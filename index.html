@@ -1,4 +1,4 @@
-<!-- LINGUAI-VERSAO-88 · palavras que toda a gente percebe · live -->
+<!-- LINGUAI-VERSAO-89 · línguas de Moçambique na escolha da língua, só em Moçambique · live -->
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -1566,6 +1566,12 @@ input,textarea,[contenteditable],.asst-bolha,#trSaida,.tv-seg,.cv-fala-t,.es-cor
 .gd-seg.espera{background:#fff;color:var(--indigo);box-shadow:inset 0 0 0 2px var(--indigo);}
 @media (max-height:640px){.gd{min-height:54px;padding:5px 12px 5px 6px;border-radius:19px;}.gd .masc{width:42px;}.gd-t{font-size:17.5px;}.fg.au .fg-b{padding-top:12px;}.fg.au .fg-b button{min-height:58px;}.au-obj{margin-bottom:9px;}}
 @media (prefers-reduced-motion:reduce){.fg.au.vez > b,.fg.au .chama{animation:none;}}
+.nat{display:flex;align-items:center;gap:13px;width:100%;min-height:68px;background:var(--indigo);color:#fff;border-radius:20px;padding:0 15px 0 0;margin:0 0 12px;overflow:hidden;text-align:left;font-size:14px;font-weight:600;line-height:1.3;}
+.nat > i{align-self:stretch;flex:0 0 34px;background:conic-gradient(from 45deg at 0 50%,#FFD12E 90deg,transparent 0) 0 0/17px 34px repeat-y,conic-gradient(from -135deg at 100% 50%,#FF7262 90deg,transparent 0) 17px 17px/17px 34px repeat-y,#23236E;}
+.nat span{flex:1;min-width:0;padding:10px 0;}.nat b{display:block;font-family:'Outfit',system-ui,sans-serif;font-size:19px;line-height:1.2;color:var(--verde);}
+.nat svg{width:22px;height:22px;flex:0 0 auto;}
+.nat-in{margin:10px 0;border-radius:24px;}
+.le-h[data-cod=xt] .gr-som svg{display:none;}
 </style>
 </head>
 <body>
@@ -1661,7 +1667,7 @@ try{ if(localStorage.getItem('linguai:token') && !sessionStorage.getItem('lingua
    │  Resend) estão nos segredos das Edge Functions.        │
    └────────────────────────────────────────────────────────┘ */
 // Aparece no fundo do ecrã de entrada, para se saber que versão está aberta
-const VERSAO_APP = '88';
+const VERSAO_APP = '89';
 
 const CFG = {
   google:true,         // entrada com Google (função linguai-google)
@@ -1957,6 +1963,7 @@ const EXTRA_PT = {
 };
 Object.assign(RESERVA, {v77_0:"Instala a Linguai", v77_1:"Instalar agora", v77_2:"Fica no teu telemóvel, como o WhatsApp. Abre mais depressa e gasta menos dados.", v77_3:"Ativa as notificações", v77_4:"Ativar notificações", v77_5:"Lembramos-te da lição às 18h e avisamos quando um amigo estiver à tua espera.", v77_6:"Agora não", v77_7:"Percebi", v77_8:"Estudar com amigos", v77_9:"Convida alguém. Cada dia em que os dois estudam conta, e um puxa pelo outro.", v77_10:"Convidar um amigo", v77_11:"Convidar outro amigo", v77_12:"Hoje já estudaram os dois", v77_13:"Hoje ainda ninguém estudou", v77_14:"Avisar", v77_15:"Avisado", v77_16:"Diz em voz alta", v77_17:"Não posso falar agora", v77_18:"Tenta mais uma vez, devagar.", v77_19:"Difícil, não é? Voltamos a ela já a seguir.", v77_20:"Ouve uma história", v77_21:"Conta cada dia em que os dois estudam. Se um faltar, volta ao zero.", v77_22:"Sim, vamos juntos"});
 Object.assign(RESERVA, {v75_0:"Saltar a lição", v75_1:"A abrir a tua primeira lição…", v75_2:"Continuar com Google", v75_3:"Usar o meu email", v75_4:"ou com o teu email", v75_5:"Aprendeste 3 frases. Cria a conta para guardares os teus pontos e continuares.", v75_6:"Tenta outra vez", v75_7:"Porquê?", v75_8:"Partilhar o meu dia", v75_9:"Boa! Agora podes falhar 1 dia sem voltar ao zero.", v75_10:"A folga salvou-te!", v75_11:"Podes falhar 1 dia sem voltar ao zero", v75_12:"Podes falhar 2 dias sem voltar ao zero", v75_13:"Se falhares um dia, voltas ao zero", v75_14:"Como queres pagar?", v75_15:"Toca num para abrir o pagamento.", v75_16:"Último usado", v75_17:"O pagamento não abriu. Tenta outra vez.", v75_18:"Estás sem internet. Liga os dados e tenta outra vez."});
+Object.assign(RESERVA, {v89_0:"Línguas de Moçambique", v89_1:"8 lições, ainda sem voz", v89_2:"A seguir", v89_3:"Rever as lições"});
 Object.assign(RESERVA, {v87_0:"Ouve a frase", v87_1:"Toca em Ouvir", v87_2:"Agora diz tu, em voz alta", v87_3:"Já disse em voz alta", v87_4:"Já disse. Vamos jogar", v87_5:"Lê assim:", v87_6:"Gravar", v87_7:"8 frases e um jogo. 5 minutos.", v87_8:"Sem som? Sobe o volume do telemóvel."});
 Object.assign(RESERVA, {v86_0:"Paga agora e ganhas dias extra", v86_1:"O teu teste acabou", v86_2:"+1 dia grátis", v86_3:"+5 dias grátis"});
 Object.assign(RESERVA, {v85_0:"A tua lição de hoje", v85_1:"Leva 5 minutos. Vamos?", v85_2:"Ficaste a meio", v85_3:"Falta pouco para acabares esta lição.", v85_4:"Cinco minutos chegam para recomeçar.", v85_5:"Semana completa!", v85_6:"Estudaste os 7 dias. Amanhã começa outra.", v85_7:"Boa, já estudaste hoje!", v85_8:"A que horas te lembro amanhã?", v85_9:"Manhã", v85_10:"Almoço", v85_11:"Noite", v85_12:"Mudar", v85_13:"Ver planos", v85_14:"O teu tempo acabou", v85_15:"O teu plano acabou", v85_16:"O teu progresso está guardado. Continua onde paraste.", v85_17:"lições", v85_18:"pontos", v85_19:"dias", v85_20:"A seguir", v85_21:"Queres um lembrete?", v85_22:"O teu progresso está guardado", v85_23:"Amanhã", v85_24:"Avisamos-te à hora que escolheres, se ainda não estudaste.", v85_25:"Lembramos-te da lição e avisamos quando um amigo estiver à tua espera."});
@@ -2331,7 +2338,6 @@ const PRATICAS = [
   {id:'verbos',   cls:'p-verbos',   cor:'#C4564A', k:'p_verbos', ic:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9.5a4 4 0 0 1 0 5"/>'},
   {id:'escrita',  cls:'p-escrita',  cor:'#B8860B', k:'p_escrita', ic:'<path d="m4 20 4-1L20 7l-3-3L5 16z"/>'},
   {id:'vocab',    cls:'p-vocab',    cor:'#2F5E9E', k:'p_vocab', ic:'<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M8 9h8M8 13h5"/>'},
-  {id:'terra',    cls:'p-terra',    cor:'#0A0A4A', k:'p_terra', ic:'<path d="M12 21V11"/><path d="M12 11c-1-4-4.500-6-9-5 .5 4 4 6 9 5zM12 11c1-4 4.500-6 9-5-.5 4-4 6-9 5z"/><path d="M12 11c-2-2.500-2-5.500 0-8 2 2.500 2 5.500 0 8zM7 21h10"/>'},
   {id:'traduz',   cls:'p-traduz',   cor:'#6B4A99', k:'p_traduz', ic:'<path d="M4 13v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="13" width="4.5" height="7" rx="2"/><rect x="17" y="13" width="4.5" height="7" rx="2"/>'}
 ];
 
@@ -2365,6 +2371,7 @@ const Ecras = {
           return r ? 'faltam ' + r + (u.plano ? '' : ' de teste') : 'escolhe um plano';
         })()}</p></div>${Mascote.svg('', Jogo.estudouHoje() ? 'data-alegre="1"' : '')}</div>
       ${Estudo.heroi()}
+      ${Nativas.inicio()}
       <div id="guiaLugar"></div>
       <button class="in-meta" id="barraMeta"><div><b>${pct}%</b><span>${metaFeita ? '✓ ' + t('meta_feita') : t('meta_hoje')}<br>${Jogo.e.xpHoje} de ${meta.xp} pontos</span></div>
         <div class="barra"><div class="barra-fill" id="barraFill"></div></div></button>
@@ -2386,6 +2393,7 @@ const Ecras = {
 
     alvo.querySelector('#btnEstudar').onclick = () => Estudo.agora();
     Guia.pintar();
+    const nt = document.getElementById('natIr'); if(nt) nt.onclick = () => { Som.toque(); const s = Terra.seguinte(); s ? Terra.ver(s, 0) : Terra.abrir(); };
     Missoes.ligar(alvo);
     const boneco = alvo.querySelector('.in-topo .masc');
     boneco.onclick = () => { Mascote.gesto(boneco, 'salta', 640); const o = OLA[dest.c]; if(o) Mascote.dizer(o[0], o[2]); };
@@ -2503,6 +2511,7 @@ const Seletor = {
         <p style="font-size:12.5px;color:var(--texto-suave);margin-bottom:16px;">
           ${qual === 'origem' ? 'A língua em que tudo te é explicado.' : 'A língua que vais praticar.'}
         </p>
+        ${qual !== 'origem' && Nativas.mostra() ? Nativas.botao('selNat', '', 'Línguas de Moçambique', '8 lições, ainda sem voz') : ''}
         <div style="display:flex;flex-wrap:wrap;gap:8px;">
           ${IDIOMAS.map(l => `
             <button data-cod="${l.c}" style="display:flex;align-items:center;gap:8px;padding:12px 11px;border-radius:13px;background:${l.c === atual ? 'var(--verde)' : 'var(--branco)'};border:0;min-height:52px;font-weight:600;font-size:13.5px;width:calc(50% - 4px);text-align:left;">
@@ -2555,6 +2564,8 @@ const Seletor = {
     });
 
     const fechar = () => fundo.remove();
+    const nat = fundo.querySelector('#selNat');
+    if(nat) nat.onclick = () => { fechar(); if(!Rota.podeUsar()) return Rota.barrar(); Nativas.ligar(true); Som.toque(); Terra.abrir(); };
     fundo.querySelector('#fecharSel').onclick = fechar;
     fundo.onclick = e => { if(e.target === fundo) fechar(); };
   }
@@ -2966,6 +2977,7 @@ const Entrada = {
     // Já escolheu as línguas antes de criar a conta? Passa logo ao nível
     const e = Palco.escolha();
     const o = acharIdioma(e.o), d = acharIdioma(e.d);
+    if(Nativas.ligada() && o && d) return this.nativa();
     if(o && d && o.c !== d.c){ this.origem = o; this.destino = d; this.passoModo(); }
     else this.passoLingua('origem');
   },
@@ -2981,14 +2993,23 @@ const Entrada = {
     const T = this.txt();
     const origem = qual === 'origem';
     const excluir = !origem && this.origem ? this.origem.c : null;
-    Palco.linguas(this.alvo(), {ev, lista:MOSAICO.map(m => acharIdioma(m[0])).filter(l => l && l.c !== excluir),
+    Palco.linguas(this.alvo(), {ev, lista:Nativas.lista(origem ? 'x' : this.origem && this.origem.c).filter(l => l.c !== excluir),
       inicio:origem ? Palco.minhaLingua('') : '', titulo:origem ? T.fala : T.aprender,
       nota:l => origem ? T.falaSub : T.aprenderSub, botao:l => l.n,
       voltar:origem ? null : e => this.passoLingua('origem', e),
       feito:(l, e) => {
         if(origem){ this.origem = l; this.passoLingua('destino', e); }
-        else{ this.destino = l; this.passoModo(e); }
+        else if(l.c === 'xt') this.nativa();
+        else{ Nativas.ligar(false); this.destino = l; this.passoModo(e); }
       }});
+  },
+
+  // Língua de Moçambique: não há nível a escolher, entra-se logo na primeira lição
+  nativa(){
+    Nativas.ligar(true);
+    this.origem = acharIdioma('pt'); this.destino = acharIdioma('en'); this.nivel = 'Iniciante';
+    Palco.despir(this.alvo()); Espera.abrir(this.alvo(), ['A preparar a tua lição…']);
+    this.terminar();
   },
 
   // ── Passo 3: como avaliar ─────────────────────────────
@@ -3106,7 +3127,7 @@ const Entrada = {
     Interface.vigiar();
     Avisos.iniciar();
     // convite do amigo, instalar e notificações; depois entra logo na primeira lição
-    Boas.aoEntrar(true).then(() => { if(Estado.vista === 'inicio' && Estudo.nivel()) Estudo.agora(); });
+    Boas.aoEntrar(true).then(() => { if(Estado.vista !== 'inicio') return; if(Nativas.ligada() && Terra.seguinte()) return Terra.ver(Terra.seguinte(), 0); if(Estudo.nivel()) Estudo.agora(); });
   }
 };
 
@@ -5005,7 +5026,8 @@ const OLA = {
   pt:['Olá','português','pt-PT'], en:['Hello','inglês','en-US'], es:['Hola','espanhol','es-ES'], fr:['Bonjour','francês','fr-FR'],
   de:['Hallo','alemão','de-DE'], it:['Ciao','italiano','it-IT'], zh:['你好','chinês','zh-CN'], ja:['こんにちは','japonês','ja-JP'],
   ko:['안녕하세요','coreano','ko-KR'], ar:['مرحبا','árabe','ar-SA'], ru:['Привет','russo','ru-RU'], hi:['नमस्ते','hindi','hi-IN'],
-  nl:['Hallo','neerlandês','nl-NL'], sv:['Hej','sueco','sv-SE'], tr:['Merhaba','turco','tr-TR']
+  nl:['Hallo','neerlandês','nl-NL'], sv:['Hej','sueco','sv-SE'], tr:['Merhaba','turco','tr-TR'],
+  xt:['Avuxeni','xichangana','']      // língua de Moçambique: vive em Terra, sem voz
 };
 // Blocos de cor: [fundo, texto, palavra grande, botão, texto do botão]
 const BLOCO = (() => {
@@ -5013,7 +5035,7 @@ const BLOCO = (() => {
   return {n:[N, W, V, V, N], y:['#FFD12E', N, N, N, W], c:['#7FC8FF', N, N, N, W], f:['#FF7262', N, N, N, W], l:['#C2A8FF', N, N, N, W], w:[W, N, N, N, V]};
 })();
 // As línguas pela ordem em que mais se procuram, cada uma com a sua cor
-const MOSAICO = [['en','n'],['es','y'],['fr','c'],['zh','f'],['pt','w'],['it','l'],['de','y'],['ja','f'],['ko','w'],['ar','c'],['ru','l'],['hi','f'],['nl','w'],['tr','c'],['sv','y']];
+const MOSAICO = [['en','n'],['xt','f'],['es','y'],['fr','c'],['zh','f'],['pt','w'],['it','l'],['de','y'],['ja','f'],['ko','w'],['ar','c'],['ru','l'],['hi','f'],['nl','w'],['tr','c'],['sv','y']];
 // Bandeiras desenhadas (os emojis de bandeira não aparecem no Windows). Círculo de raio 12, centrado em 0,0
 const BANDEIRA = (() => {
   const q = (x, y, w, h, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`;
@@ -5021,6 +5043,7 @@ const BANDEIRA = (() => {
   const h3 = (a, b, c) => q(-12, -12, 24, 8.2, a) + q(-12, -4, 24, 8, b) + q(-12, 4, 24, 8, c);
   const es = (x, y, r, c) => { let d = ''; for(let i = 0; i < 10; i++){ const k = i % 2 ? r * .4 : r, a = i * Math.PI / 5 - Math.PI / 2; d += (i ? 'L' : 'M') + (x + k * Math.cos(a)).toFixed(2) + ' ' + (y + k * Math.sin(a)).toFixed(2); } return `<path d="${d}z" fill="${c}"/>`; };
   return {
+    xt:q(-12,-12,24,8,'#00923F') + q(-12,-4,24,8,'#111') + q(-12,-4.6,24,1.300,'#fff') + q(-12,3.400,24,1.300,'#fff') + q(-12,4.600,24,8,'#FFD12E') + '<path d="M-12-12L1 0-12 12z" fill="#D8213B"/>' + es(-7.600,0,3,'#FFD12E'),
     en:q(-12,-12,24,24,'#1D3A8A') + '<path d="M-12-12L12 12M12-12L-12 12" stroke="#fff" stroke-width="5"/><path d="M-12-12L12 12M12-12L-12 12" stroke="#D8213B" stroke-width="1.800"/><path d="M0-12V12M-12 0H12" stroke="#fff" stroke-width="7.500"/><path d="M0-12V12M-12 0H12" stroke="#D8213B" stroke-width="4.400"/>',
     es:q(-12,-12,24,6.5,'#C8102E') + q(-12,-6,24,12.2,'#FFC400') + q(-12,6,24,6,'#C8102E') + '<rect x="-7" y="-3.200" width="4.800" height="6.200" rx="1.500" fill="#C8102E"/>',
     fr:v3('#1F3F9E','#fff','#E1243B'), it:v3('#12924A','#fff','#D32B3A'), de:h3('#1B1B1B','#D8121C','#FFCE00'), ru:h3('#fff','#1C4DB0','#D8232F'), nl:h3('#B71F33','#fff','#21468B'),
@@ -5034,6 +5057,31 @@ const BANDEIRA = (() => {
     sv:q(-12,-12,24,24,'#0F5EA8') + '<path d="M-3.500-12V12M-12 0H12" stroke="#FFCD00" stroke-width="4.600"/>'
   };
 })();
+/* ══ LÍNGUAS DE MOÇAMBIQUE ══ escolhem-se ao lado das outras línguas, mas só as vê quem está
+   em Moçambique (pelo sítio de onde liga; sem resposta, pelo fuso do telemóvel) e percebe português. */
+const Nativas = {
+  L:{c:'xt', n:'Xichangana', b:''},
+  ligada(){ try{ return localStorage.getItem('linguai:terraOn') === '1'; }catch(e){ return false; } },
+  ligar(on){ try{ on ? localStorage.setItem('linguai:terraOn', '1') : localStorage.removeItem('linguai:terraOn'); }catch(e){} },
+  emMoz(){
+    try{ const g = JSON.parse(localStorage.getItem('linguai:sitio') || 'null'); if(g && g.p) return g.p === 'MZ'; }catch(e){}
+    try{ return Intl.DateTimeFormat().resolvedOptions().timeZone === 'Africa/Maputo'; }catch(e){ return false; }
+  },
+  mostra(origem){ return (origem || Estado.origem || 'pt') === 'pt' && (this.emMoz() || Terra.feitas().length > 0); },
+  async ver(){
+    try{ const g = JSON.parse(localStorage.getItem('linguai:sitio') || 'null'); if(g && Date.now() - g.em < 864e5) return; }catch(e){}
+    await Telefone.perguntarServidor(); const p = Telefone.sitio; if(!p) return;
+    try{ localStorage.setItem('linguai:sitio', JSON.stringify({p, em:Date.now()})); }catch(e){}
+  },
+  lista(origem){ return MOSAICO.map(m => m[0] === 'xt' ? (this.mostra(origem) ? this.L : null) : acharIdioma(m[0])).filter(Boolean); },
+  botao(id, cls, cima, baixo){ return `<button type="button" class="nat ${cls || ''}" id="${id}"><i aria-hidden="true"></i><span>${cima}<b data-conteudo>${TERRA.nome}</b>${baixo}</span>${SETA}</button>`; },
+  // No Início, só para quem já a escolheu
+  inicio(){
+    if(!this.mostra() || !(this.ligada() || Terra.feitas().length)) return '';
+    const s = Terra.seguinte();
+    return this.botao('natIr', 'nat-in', '', s ? `A seguir: ${s.t}` : 'Rever as lições');
+  }
+};
 const corLingua = c => BLOCO[(MOSAICO.find(m => m[0] === c) || ['', 'n'])[1]];
 const SOM = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4.200 4.200 0 0 1 0 6M18.300 6.200a8.200 8.200 0 0 1 0 11.600"/></svg>';
 const SETA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
@@ -5101,9 +5149,11 @@ const Palco = {
   // ── 2. Boas-vindas = escolher a língua, tudo num ecrã ──
   boasVindas(el, ev){ this.destino(el, ev); },
   destino(el, ev){
-    this.linguas(el, {ev, inicio:this.escolha().d, lista:MOSAICO.map(m => acharIdioma(m[0])).filter(Boolean), conta:true,
-      titulo:'Que língua<br>vais falar?', nota:l => 'É olá em ' + OLA[l.c][1], botao:l => 'Quero falar ' + OLA[l.c][1],
+    this.linguas(el, {ev, inicio:this.escolha().d, lista:Nativas.lista(this.minhaLingua('')), conta:true,
+      titulo:'Que língua<br>vais falar?', nota:l => (l.c === 'xt' ? 'É bom dia em ' : 'É olá em ') + OLA[l.c][1], botao:l => 'Quero falar ' + OLA[l.c][1],
       feito:(l, e) => {
+        if(l.c === 'xt'){ Nativas.ligar(true); this.escolha({d:'en', o:'pt'}); Login.modo = 'criar'; return Login.ver(e); }
+        Nativas.ligar(false);
         const o = this.escolha().o;
         this.escolha({d:l.c, o:o && o !== l.c ? o : this.minhaLingua(l.c)});
         Amostra.abrir(el, e);
@@ -5168,7 +5218,7 @@ const Palco = {
         const pq = Math.min(10.5, Math.max(5.5, larg * .33)), raioB = pq + (R * .135 - pq) * t, yB = -r + (raioB + 7 + 5 * t);
         ba.setAttribute('transform', `translate(0 ${yB.toFixed(1)}) scale(${(raioB / 13.4).toFixed(3)})`);
         // Nome ao comprido da vareta; na escolhida fica direito, por baixo da bandeira
-        const grande = t > .5, lado = p.a < 0 ? 90 : -90, tam = grande ? Math.min(R * .1, 24) : Math.max(12, Math.min(17, larg * .6));
+        const grande = t > .5, lado = p.a < 0 ? 90 : -90, tam = grande ? Math.min(R * .1, 24) * (L[i].n.length > 9 ? .84 : 1) : Math.max(12, Math.min(17, larg * .6));
         tx.setAttribute('font-size', tam.toFixed(1));
         tx.setAttribute('text-anchor', grande ? 'middle' : lado > 0 ? 'start' : 'end');
         tx.setAttribute('transform', grande ? `translate(0 ${(yB + raioB + tam * 1.12).toFixed(1)})` : `translate(0 ${(yB + raioB + 5).toFixed(1)}) rotate(${lado}) translate(0 ${(tam * .34).toFixed(1)})`);
@@ -5202,7 +5252,7 @@ const Palco = {
     };
     const levar = (k, ms) => { f = k; const A = agora, B = feitio(k); ordenar(k); puxar(k); correr(ms, t => desenhar(misto(A, B, mola(t)))); };
     const ajustar = () => { const p = atual < 0 ? null : mesa.querySelector('.le-h:last-child .gr-ola'); if(p) p.style.setProperty('--z', Math.min(mesa.clientHeight * .44, (mesa.clientWidth - 46) / tam(OLA[L[atual].c][0]), 132) + 'px'); };
-    const falar = l => { Mascote.dizer(OLA[l.c][0], OLA[l.c][2]); Mascote.gesto(m, 'fala', 1100); };
+    const falar = l => { if(OLA[l.c][2]) Mascote.dizer(OLA[l.c][0], OLA[l.c][2]); Mascote.gesto(m, 'fala', 1100); };
 
     // O card grande muda de língua no próprio lugar
     const puxar = (i, rapido) => {
@@ -5339,7 +5389,7 @@ const Palco = {
     const e = this.escolha(), c = corLingua(e.d), s = this.fundo(e.d) === c[0] ? BLOCO.n : c;
     return `<div class="rota"><label><small>Já falo ${SETA}</small><b id="lgDeT">${this.maiuscula(OLA[e.o][1])}</b>
         <select id="lgDe" aria-label="Língua que já falas">${IDIOMAS.filter(l => l.c !== e.d).map(l => `<option value="${l.c}" ${l.c === e.o ? 'selected' : ''}>${this.maiuscula(OLA[l.c][1])}</option>`).join('')}</select></label>
-      <button id="lgPara" type="button" style="--c:${s[0]};--t:${s[1]}"><small>Vou falar ${SETA}</small><b>${this.maiuscula(OLA[e.d][1])}</b></button></div>`;
+      <button id="lgPara" type="button" style="--c:${s[0]};--t:${s[1]}"><small>Vou falar ${SETA}</small><b>${Nativas.ligada() ? TERRA.nome : this.maiuscula(OLA[e.d][1])}</b></button></div>`;
   },
   erro(){
     const m = document.querySelector('#v-login .fo-topo .masc');
@@ -6398,7 +6448,7 @@ const Terra = {
       <button class="ter-ajuda" id="terEnsina"><b>Falas Emakhuwa, Cisena ou outra?</b><span>Ensina-nos uma frase.</span></button>
       <p class="ter-nota">Ainda sem voz. As frases vêm de livros e guias. Se vires um erro, avisa-nos.</p>`;
     window.scrollTo(0, 0);
-    document.getElementById('terSair').onclick = () => Rota.ir('praticar');
+    document.getElementById('terSair').onclick = () => Rota.ir('inicio');
     document.getElementById('terEnsina').onclick = () => this.ensinar();
     this.alvo().querySelectorAll('[data-aula]').forEach(b => b.onclick = () => { Som.toque(); this.ver(TERRA.aulas[Number(b.dataset.aula)], 0); });
   },
@@ -6769,8 +6819,10 @@ const Telefone = {
   async perguntarServidor(){
     if(this._servidor !== undefined) return this._servidor;
     try{
-      const r = await Rede.noutra(CFG.sms, 'pais', {});
-      this._servidor = (r && r.pais && this.PAISES.some(x => x[0] === r.pais)) ? r.pais : '';
+      const r = await fetch(CFG.supabase + '/rest/v1/rpc/linguai_sitio', {method:'POST', headers:{apikey:CFG.chave, 'Content-Type':'application/json'}, body:'{}'});
+      const iso = r.ok ? await r.json() : '';
+      this.sitio = /^[A-Z]{2}$/.test(iso) ? iso : '';
+      this._servidor = this.PAISES.some(x => x[0] === iso) ? iso : '';
     }catch(e){ this._servidor = ''; }
     return this._servidor;
   },
@@ -9797,6 +9849,7 @@ const Gestos = {
 
 Gestos.iniciar();
 Nucleo.arrancar();
+setTimeout(() => { Nativas.ver().catch(() => {}); }, 60);
 </script>
 </body>
 </html>
