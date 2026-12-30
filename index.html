@@ -1,4 +1,4 @@
-<!-- LINGUAI-VERSAO-92 · a app é o professor: escolhe, sobe de nível e pede cada vez mais · live -->
+<!-- LINGUAI-VERSAO-93 · nota da voz mais justa, palavra a palavra · live -->
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -1644,6 +1644,9 @@ input,textarea,[contenteditable],.asst-bolha,#trSaida,.tv-seg,.cv-fala-t,.es-cor
 .grau{display:flex;align-items:center;gap:7px;margin:-4px 0 14px;font-size:15px;font-weight:600;}.grau i{width:18px;height:9px;border-radius:5px;background:#CBD5AE;}.grau i.on{background:var(--indigo);}.grau span{margin-left:5px;}
 .nv-fixo{display:inline-flex;align-items:center;font-weight:700;font-size:15px;padding:0 4px;}
 @media (max-height:600px){.gr-minha p{display:none;}.gr-minha h3{margin-bottom:10px;}}
+.w-ok{color:#1C7A3E;}.w-mais{color:#9A5B00;}.w-mal{color:#C22B1B;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;}
+.gr-leg{font-size:14.5px;font-weight:500;color:var(--texto-suave);margin-top:4px;}
+.gr-np{background:#fff;border-radius:26px;padding:20px 18px 18px;text-align:center;}.gr-np h3{font-size:22px;}.gr-np p{font-size:16px;line-height:1.45;margin:6px 0 4px;}.gr-np p b{display:block;font-size:19px;}
 </style>
 </head>
 <body>
@@ -1739,7 +1742,7 @@ try{ if(localStorage.getItem('linguai:token') && !sessionStorage.getItem('lingua
    │  Resend) estão nos segredos das Edge Functions.        │
    └────────────────────────────────────────────────────────┘ */
 // Aparece no fundo do ecrã de entrada, para se saber que versão está aberta
-const VERSAO_APP = '92';
+const VERSAO_APP = '93';
 
 const CFG = {
   google:true,         // entrada com Google (função linguai-google)
@@ -2035,6 +2038,7 @@ const EXTRA_PT = {
 };
 Object.assign(RESERVA, {v77_0:"Instala a Linguai", v77_1:"Instalar agora", v77_2:"Fica no teu telemóvel, como o WhatsApp. Abre mais depressa e gasta menos dados.", v77_3:"Ativa as notificações", v77_4:"Ativar notificações", v77_5:"Lembramos-te da lição às 18h e avisamos quando um amigo estiver à tua espera.", v77_6:"Agora não", v77_7:"Percebi", v77_8:"Estudar com amigos", v77_9:"Convida alguém. Cada dia em que os dois estudam conta, e um puxa pelo outro.", v77_10:"Convidar um amigo", v77_11:"Convidar outro amigo", v77_12:"Hoje já estudaram os dois", v77_13:"Hoje ainda ninguém estudou", v77_14:"Avisar", v77_15:"Avisado", v77_16:"Diz em voz alta", v77_17:"Não posso falar agora", v77_18:"Tenta mais uma vez, devagar.", v77_19:"Difícil, não é? Voltamos a ela já a seguir.", v77_20:"Ouve uma história", v77_21:"Conta cada dia em que os dois estudam. Se um faltar, volta ao zero.", v77_22:"Sim, vamos juntos"});
 Object.assign(RESERVA, {v75_0:"Saltar a lição", v75_1:"A abrir a tua primeira lição…", v75_2:"Continuar com Google", v75_3:"Usar o meu email", v75_4:"ou com o teu email", v75_5:"Aprendeste 3 frases. Cria a conta para guardares os teus pontos e continuares.", v75_6:"Tenta outra vez", v75_7:"Porquê?", v75_8:"Partilhar o meu dia", v75_9:"Boa! Agora podes falhar 1 dia sem voltar ao zero.", v75_10:"A folga salvou-te!", v75_11:"Podes falhar 1 dia sem voltar ao zero", v75_12:"Podes falhar 2 dias sem voltar ao zero", v75_13:"Se falhares um dia, voltas ao zero", v75_14:"Como queres pagar?", v75_15:"Toca num para abrir o pagamento.", v75_16:"Último usado", v75_17:"O pagamento não abriu. Tenta outra vez.", v75_18:"Estás sem internet. Liga os dados e tenta outra vez."});
+Object.assign(RESERVA, {v93_0:"Ouve a tua voz", v93_1:"Gostaste? Vê a nota. Não gostaste? Apaga e grava outra.", v93_2:"Ver a minha nota", v93_3:"Disseste outra coisa", v93_4:"Não percebi o que disseste", v93_5:"Ouvi isto:", v93_6:"Ouve a frase e tenta de novo.", v93_7:"Fala mais perto do telemóvel e tenta de novo.", v93_8:"Verde saiu bem. Vermelho é para treinar."});
 Object.assign(RESERVA, {v92_0:"Ficou boa?", v92_1:"Ouve primeiro. Se não gostares, apaga e grava outra.", v92_2:"Ouvir a minha voz", v92_3:"Apagar e gravar outra", v92_4:"Está boa. Dar nota", v92_5:"Tentar de novo", v92_6:"Continuar a lição", v92_7:"Forma a palavra", v92_8:"Escreve a palavra que falta", v92_9:"Escreve em voz baixa", v92_10:"Como se escreve?", v92_11:"Escreve o que ouviste", v92_12:"Toca nas letras, pela ordem certa.", v92_13:"Escreve só a palavra que falta.", v92_14:"Escreve a frase toda.", v92_15:"Ouve e escreve a frase toda.", v92_16:"Escreve aqui…", v92_17:"Verificar", v92_18:"Quase! Vê o que falta:", v92_19:"Diz sem ler", v92_20:"Ajuda", v92_21:"Rever o que falhou", v92_22:"Mais uma lição", v92_23:"Estás a crescer!", v92_24:"A partir de agora já formas palavras inteiras.", v92_25:"A partir de agora já escreves palavras sem ajuda.", v92_26:"A partir de agora já escreves frases completas.", v92_27:"A partir de agora já falas e escreves sem ler.", v92_28:"Vamos com calma", v92_29:"As próximas lições vão ser mais fáceis. Depois voltamos a subir.", v92_30:"Primeiro ganhamos base. Depois voltamos a este nível.", v92_31:"Reconhecer palavras", v92_32:"Formar palavras", v92_33:"Escrever palavras", v92_34:"Escrever frases", v92_35:"Falar e escrever sem ajuda", v92_36:"Continuar a aprender", v92_37:"Terminar por hoje", v92_38:"Nível", v92_39:"Certo! Escreve-se assim:", v92_40:"Já estás pronto para passar de nível", v92_41:"Escrever outro texto", v92_42:"Continuar", v92_43:"Muito bem!", v92_44:"Falta pouco para fechares o dia."});
 Object.assign(RESERVA, {p_relampago:'60 segundos', p_relampago_d:'Quantas imagens acertas num minuto?', v91_0:"Abre o teu presente", v91_1:"Faz as 5 lições e ganhas um presente", v91_2:"Presente aberto", v91_3:"Ganhaste 40 pontos!", v91_4:"Fizeste as 5 lições desta parte. Continua assim!", v91_5:"Boa!", v91_6:"60 segundos", v91_7:"Quantas imagens acertas num minuto?", v91_8:"Lê a palavra e toca na imagem certa. Quantas consegues num minuto?", v91_9:"Começar", v91_10:"Jogar outra vez", v91_11:"Desafiar um amigo", v91_12:"Terminar", v91_13:"Novo recorde!", v91_14:"Tempo!", v91_15:"Para rever", v91_16:"certas num minuto", v91_17:"Joga os 60 segundos", v91_18:"As imagens não chegaram. Verifica a internet e tenta outra vez."});
 Object.assign(RESERVA, {v90_0:"Qual é a imagem?", v90_1:"Toca na imagem certa.", v90_2:"Toca no altifalante para ouvir outra vez. Depois escolhe a imagem.", v90_3:"Comida", v90_4:"Bebidas", v90_5:"Fruta e legumes", v90_6:"Animais", v90_7:"Roupa", v90_8:"Família", v90_9:"Corpo", v90_10:"Tempo e natureza", v90_11:"Transportes", v90_12:"Escola", v90_13:"Desporto e festa", v90_14:"Telemóvel e aparelhos", v90_15:"Dinheiro e compras", v90_16:"Lugares", v90_17:"Saúde", v90_18:"O que sentimos", v90_19:"Cores", v90_20:"Horas", v90_21:"Números"});
@@ -9494,10 +9498,10 @@ const Gravacao = {
   rever(){
     const palco = document.querySelector('.gr-palco'), rever = document.getElementById('grRever'); if(!palco || !rever) return;
     palco.hidden = true;
-    rever.innerHTML = `<div class="gr-minha"><h3>Ficou boa?</h3><p>Ouve primeiro. Se não gostares, apaga e grava outra.</p>
+    rever.innerHTML = `<div class="gr-minha"><h3>Ouve a tua voz</h3><p>Gostaste? Vê a nota. Não gostaste? Apaga e grava outra.</p>
       <div class="gr-comp"><button id="grOuvirMinha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Ouvir a minha voz</span></button>
       <button id="grApagar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 7h15M9.500 7V4.500h5V7M6.500 7l1 13h9l1-13M10 11v5.500M14 11v5.500"/></svg><span>Apagar e gravar outra</span></button></div>
-      <button class="btn" id="grAvaliar">Está boa. Dar nota</button></div>`;
+      <button class="btn" id="grAvaliar">Ver a minha nota</button></div>`;
     document.getElementById('grOuvirMinha').onclick = e => this.ouvirMinha(e.currentTarget);
     document.getElementById('grApagar').onclick = () => { this.calarMinha(); this.blob = null; rever.innerHTML = ''; palco.hidden = false; this.comecar(); };
     document.getElementById('grAvaliar').onclick = () => { this.calarMinha(); this.enviar(); };
@@ -9529,15 +9533,15 @@ const Gravacao = {
         l.onerror = () => falha(new Error('não consegui ler o áudio'));
         l.readAsDataURL(this.blob);
       });
-      const r = await Rede.correr('avaliar_gravacao', {
-        audio_base64:base64,
-        frase:this.alvoTxt(),
-        origem: acharIdioma(Estado.origem, IDIOMAS[0]).n,
-        destino:acharIdioma(Estado.destino, IDIOMAS[1]).n
-      });
+      const dados = {audio_base64:base64, frase:this.alvoTxt(), de:Estado.origem, para:Estado.destino,
+        origem: acharIdioma(Estado.origem, IDIOMAS[0]).n, destino:acharIdioma(Estado.destino, IDIOMAS[1]).n};
+      const r = await Rede.noutra('linguai-falar', 'avaliar_gravacao', dados).catch(e => { if(e.estado >= 500 || e.estado === 404) return Rede.correr('avaliar_gravacao', dados); throw e; });
       if(vez !== this.vez || !rever.isConnected || Estado.vista !== 'modulo') return;     // cancelou ou saiu
-      this.verNota(Number(r.pontuacao) || 0, r.feedback || '', r.transcricao || '');
+      const nota = Number(r.pontuacao) || 0;
+      if(!this.aoNota && (r.percebi === false || nota < 20)) return this.naoPercebi(r.transcricao || '');
+      this.verNota(nota, r.feedback || '', r.transcricao || '', r.palavras || []);
     }catch(e){
+      if(e.estado === 402){ if(vez === this.vez) Rota.barrar(); return; }
       if(vez !== this.vez || !rever.isConnected || Estado.vista !== 'modulo') return;
       voltar();
       this.dizer('Não consegui avaliar. A tua gravação está guardada.', true);
@@ -9555,8 +9559,21 @@ const Gravacao = {
     a.onended = fim; a.onerror = fim; b.classList.add('a-falar'); a.play().catch(fim);
   },
 
+  // Disse outra coisa, ou não se percebeu: não há nota zero. Explica e deixa tentar outra vez
+  naoPercebi(ouvi){
+    const rever = document.getElementById('grRever'); if(!rever) return;
+    Som.errado(); Gestos.vibrar([30, 50, 30]);
+    rever.innerHTML = `<div class="gr-np" role="status"><h3>${ouvi ? 'Disseste outra coisa' : 'Não percebi o que disseste'}</h3>
+      <p>${ouvi ? `Ouvi isto: <b data-conteudo>${escHTML(ouvi)}</b>` : ''}${ouvi ? 'Ouve a frase e tenta de novo.' : 'Fala mais perto do telemóvel e tenta de novo.'}</p>
+      <div class="gr-bts2" style="margin-bottom:0"><button class="btn de-novo pe" id="grOutra">Tentar de novo</button><button class="btn btn-calmo" id="grSeguinte">${this.licao ? 'Continuar a lição' : 'Continuar'}</button></div></div>`;
+    document.getElementById('grOutra').onclick = () => { rever.innerHTML = ''; this.blob = null; const p = document.querySelector('.gr-palco'); if(p) p.hidden = false; this.comecar(); };
+    document.getElementById('grSeguinte').onclick = () => this.continuar();
+    const r = rever.getBoundingClientRect(); if(r.bottom > innerHeight) window.scrollBy(0, r.bottom - innerHeight + 16);
+  },
+
   aoNota:null,
-  verNota(pontuacao, feedback, transcricao){
+  verNota(pontuacao, feedback, transcricao, palavras){
+    const cor = (palavras || []).length ? palavras.map(x => `<span class="${x.n >= 80 ? 'w-ok' : x.n >= 40 ? 'w-mais' : 'w-mal'}">${escHTML(x.p)}</span>`).join(' ') : '';
     if(this.aoNota) return this.aoNota(pontuacao, feedback, transcricao);
     const xp = Jogo.premiar('gravacao', {pontuacao});
     Historico.registar({tipo:'gravacao', titulo:this.alvoTxt(), pontuacao:pontuacao});
@@ -9569,7 +9586,7 @@ const Gravacao = {
       <div class="xf xf-g"><div class="xf-cab">${Mascote.svg(Mascote.nota(pontuacao))}<div><h1>${titulo}</h1><p>+${xp} pontos</p></div></div>
       <div class="xf-xp" ${pontuacao < 50 ? 'style="background:var(--ceu)"' : ''}><b>${pontuacao}</b><span>de 100</span></div></div>
       <div class="gr-bts2">${mal ? novo + segue : segue + novo}</div>
-      <div class="gr-ouvido"><div class="gr-ouvido-r">A frase</div><div class="gr-ouvido-t" data-conteudo>${escHTML(this.alvoTxt())}</div>
+      <div class="gr-ouvido"><div class="gr-ouvido-r">A frase</div><div class="gr-ouvido-t" data-conteudo>${cor || escHTML(this.alvoTxt())}</div>${cor && palavras.some(x => x.n < 80) ? '<div class="gr-leg">Verde saiu bem. Vermelho é para treinar.</div>' : ''}
         ${transcricao ? `<div class="gr-ouvido-r" style="margin-top:12px;">O que ouvi</div><div class="gr-ouvido-t" data-conteudo>${escHTML(transcricao)}</div>` : ''}</div>
       <p class="pista">Toca para comparares a tua voz com a certa.</p>
       <div class="gr-comp">
