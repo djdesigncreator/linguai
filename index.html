@@ -1,4 +1,4 @@
-<!-- LINGUAI-VERSAO-84 · aba Cartão e card do dia sempre pequeno · live -->
+<!-- LINGUAI-VERSAO-85 · voltar amanhã e continuar depois do teste · live -->
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -1539,6 +1539,18 @@ input,textarea,[contenteditable],.asst-bolha,#trSaida,.tv-seg,.cv-fala-t,.es-cor
 @media (max-width:379px){.pg-pais svg{display:none;}}
 .plano-preco .cerca{display:block;font-size:13px;font-weight:600;color:var(--texto-suave);margin-top:3px;}
 .hoje.curto{grid-template-columns:106px 1fr;column-gap:12px;}.hoje.curto .lsem{max-width:106px;}.hoje.curto h2{font-size:20px;letter-spacing:-.02em;}
+.amh{background:#fff;border-radius:26px;padding:16px;margin:10px 0;}
+.amh small{display:block;font-size:14px;font-weight:600;color:var(--texto-suave);}.amh h3{font-size:19px;line-height:1.2;margin:2px 0 0;}
+.amh p{font-size:15px;font-weight:600;margin:12px 0 8px;}
+.amh-h{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;}
+.amh-h button{min-height:58px;border-radius:17px;background:#EEF3DC;color:var(--indigo);font-size:14px;font-weight:600;line-height:1.25;}.amh-h button b{display:block;font-family:'Outfit',system-ui,sans-serif;font-size:19px;}
+.amh-h button:active{transform:scale(.96);}.amh-h button:disabled{opacity:.5;}
+.amh-ok{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;font-size:15px;font-weight:600;line-height:1.35;}.amh-ok button{flex:0 0 auto;min-height:44px;padding:0 6px;background:none;color:var(--indigo);font-size:15px;font-weight:700;text-decoration:underline;}
+.ult{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:58px;padding:11px 16px;margin:10px 0;border-radius:20px;background:#FFD12E;color:var(--indigo);text-align:left;font-size:15px;font-weight:600;line-height:1.3;}.ult b{white-space:nowrap;text-decoration:underline;}
+.fimt{background:var(--indigo);color:#fff;border-radius:28px;padding:18px;margin-bottom:14px;}.fimt-c{display:flex;align-items:center;gap:14px;}.fimt .masc{width:74px;flex:0 0 auto;}
+.fimt h2{font-size:22px;line-height:1.15;color:#fff;margin:0;}.fimt p{font-size:15px;line-height:1.4;color:#fff;margin:5px 0 0;}
+.fimt-n{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:14px;text-align:center;}.fimt-n div{background:#23236E;border-radius:16px;padding:10px 4px;font-size:13.5px;font-weight:600;}.fimt-n b{display:block;font-family:'Outfit',system-ui,sans-serif;font-size:22px;color:var(--verde);}
+.fimt-s{margin-top:10px;background:var(--verde);color:var(--indigo);border-radius:17px;padding:11px 14px;font-size:14px;font-weight:600;}.fimt-s b{display:block;font-family:'Outfit',system-ui,sans-serif;font-size:18px;line-height:1.2;}
 </style>
 </head>
 <body>
@@ -1634,7 +1646,7 @@ try{ if(localStorage.getItem('linguai:token') && !sessionStorage.getItem('lingua
    │  Resend) estão nos segredos das Edge Functions.        │
    └────────────────────────────────────────────────────────┘ */
 // Aparece no fundo do ecrã de entrada, para se saber que versão está aberta
-const VERSAO_APP = '84';
+const VERSAO_APP = '85';
 
 const CFG = {
   google:true,         // entrada com Google (função linguai-google)
@@ -1930,6 +1942,7 @@ const EXTRA_PT = {
 };
 Object.assign(RESERVA, {v77_0:"Instala a Linguai", v77_1:"Instalar agora", v77_2:"Fica no teu telemóvel, como o WhatsApp. Abre mais depressa e gasta menos dados.", v77_3:"Ativa as notificações", v77_4:"Ativar notificações", v77_5:"Lembramos-te da lição às 18h e avisamos quando um amigo estiver à tua espera.", v77_6:"Agora não", v77_7:"Percebi", v77_8:"Estudar com amigos", v77_9:"Convida alguém. Cada dia em que os dois estudam conta, e um puxa pelo outro.", v77_10:"Convidar um amigo", v77_11:"Convidar outro amigo", v77_12:"Hoje já estudaram os dois", v77_13:"Hoje ainda ninguém estudou", v77_14:"Avisar", v77_15:"Avisado", v77_16:"Diz em voz alta", v77_17:"Não posso falar agora", v77_18:"Tenta mais uma vez, devagar.", v77_19:"Difícil, não é? Voltamos a ela já a seguir.", v77_20:"Ouve uma história", v77_21:"Cada dia em que os dois estudam conta. Quem faltar parte a sequência.", v77_22:"Sim, vamos juntos"});
 Object.assign(RESERVA, {v75_0:"Saltar a lição", v75_1:"A abrir a tua primeira lição…", v75_2:"Continuar com Google", v75_3:"Usar o meu email", v75_4:"ou com o teu email", v75_5:"Aprendeste 3 frases. Cria a conta para guardares os teus pontos e continuares.", v75_6:"Tenta outra vez", v75_7:"Porquê?", v75_8:"Partilhar o meu dia", v75_9:"Ganhaste um dia de folga!", v75_10:"A folga salvou-te!", v75_11:"Tens 1 folga: podes falhar um dia", v75_12:"Tens 2 folgas: podes falhar dois dias", v75_13:"Sem folgas. Ganhas uma a cada 5 dias", v75_14:"Como queres pagar?", v75_15:"Toca num para abrir o pagamento.", v75_16:"O teu último", v75_17:"O pagamento não abriu. Tenta outra vez.", v75_18:"Estás sem internet. Liga os dados e tenta outra vez."});
+Object.assign(RESERVA, {v85_0:"A tua lição de hoje", v85_1:"Leva 5 minutos. Vamos?", v85_2:"Ficaste a meio", v85_3:"Falta pouco para acabares esta lição.", v85_4:"Cinco minutos chegam para recomeçar.", v85_5:"Semana completa!", v85_6:"Estudaste os 7 dias. Amanhã começa outra.", v85_7:"Boa, já estudaste hoje!", v85_8:"A que horas te lembro amanhã?", v85_9:"Manhã", v85_10:"Almoço", v85_11:"Noite", v85_12:"Mudar", v85_13:"Ver planos", v85_14:"O teu tempo acabou", v85_15:"O teu plano acabou", v85_16:"O teu progresso está guardado. Continua onde paraste.", v85_17:"lições", v85_18:"pontos", v85_19:"dias", v85_20:"A seguir", v85_21:"Queres um lembrete?", v85_22:"O teu progresso está guardado", v85_23:"Amanhã", v85_24:"Avisamos-te à hora que escolheres, se ainda não estudaste.", v85_25:"Lembramos-te da lição e avisamos quando um amigo estiver à tua espera."});
 Object.assign(RESERVA, {v83_0:'Cartão', v83_1:'Pagas com cartão Visa ou Mastercard, de qualquer país. O teu banco converte os meticais ao câmbio do dia.'});
 Object.assign(RESERVA, EXTRA_PT);
 RESERVA.x_confirma_telemovel = 'Confirma o pagamento no teu telemóvel';
@@ -1999,7 +2012,7 @@ Object.assign(RESERVA, {
   y_escolher:'Escolher', y_meu_plano:'É o teu plano', y_cupao:'Tens um cupão?', y_sair:'Sair da conta', y_quero:'Quero aprender', y_explicar:'Explicar em',
   y_prog:'O meu progresso', y_hist:'Ver o que já estudei', y_perguntar:'Perguntar à professora', y_outra:'Tentar outra vez', y_uma:'Escolhe uma ou mais.', y_criar:'Criar as minhas aulas',
   y_terra:'Línguas da nossa terra', y_le:'Lê assim', y_jogar:'Jogar', y_naodiz:'Não se diz assim?', y_ensina:'Ensina-nos uma frase.', y_seguir:'A seguir', y_aqui:'Começa aqui',
-  y_lemb:'Lembretes', y_lemb_q:'Queres um lembrete?', y_lemb_d:'Avisamos-te às 18h, se ainda não estudaste.', y_testar:'Testar',
+  y_lemb:'Lembretes', y_lemb_q:'Queres um lembrete?', y_lemb_d:'Avisamos-te à hora que escolheres, se ainda não estudaste.', y_testar:'Testar',
   y_sug1:'Como digo “obrigado”?', y_sug2:'Ensina-me 5 frases para o trabalho', y_sug3:'Corrige a minha frase', y_paga:'Pagas com M-Pesa, e-Mola ou cartão. Só voltas a pagar se quiseres.'
 });
 const t = ch => Estado.textos[ch] || RESERVA[ch] || ch;
@@ -2174,7 +2187,7 @@ const Vigia = {
     this.tique = setInterval(() => {
       if(Rota.podeUsar()) return;
       // Acabou o tempo a meio de uma prática
-      if(Estado.vista === 'modulo') Rota.barrar();
+      if(Estado.vista === 'modulo'){ if(!document.body.classList.contains('em-exercicio') && !document.querySelector('.fg, .xf')) Rota.barrar(); }
       else if(Estado.vista === 'inicio') Rota.ir('inicio');   // refresca o cartão
     }, 20000);
   }
@@ -3120,18 +3133,8 @@ const Planos = {
               Faltam <b style="color:var(--teal)">${resta}</b>.</p>
           </div>`;
         }
-        if(!atual){
-          return `<div class="cartao" style="margin-bottom:20px;${acabou ? 'border-color:#F0C88A;background:#FFF7EC;' : ''}">
-            <div style="font-family:'Outfit',system-ui,sans-serif;font-size:15.5px;margin-bottom:6px;">
-              ${acabou ? 'O teu tempo gratuito terminou' : 'Estás no plano gratuito'}
-            </div>
-            <p style="font-size:13.5px;color:var(--texto-suave);line-height:1.55;">
-              ${acabou
-                ? 'Escolhe um plano abaixo para continuares a praticar.'
-                : (resta ? 'Ainda tens <b style="color:var(--coral)">' + resta + '</b>.' : '')}
-            </p>
-          </div>`;
-        }
+        if(acabou) return Amanha.fim();
+        if(!atual) return `<p class="pg-moeda">${resta ? 'Estás no teste grátis: ainda tens <b>' + resta + '</b>.' : 'Estás no plano gratuito.'}</p>`;
         return '';
       })()}
 
@@ -4247,7 +4250,7 @@ const Avisos = {
       : 'Para ligar: toca no sinal ao lado do endereço, lá em cima, e permite as notificações.');
     if(this.inscrito()) return `<div class="cartao pf-lin av-cartao av-on"><b>Lembretes</b><button class="av-testar" id="avTestar">Testar</button><button class="chave on" id="avDesligar" role="switch" aria-checked="true" aria-label="Lembretes"></button></div>`;
     if(this.concedida() && this.falhou && !this.desligado()) return c('Lembretes', 'Não consegui ligar. Vê se tens internet.', '<button class="btn" id="avLigar">Tentar outra vez</button>');
-    return c('Queres um lembrete?', 'Avisamos-te às 18h, se ainda não estudaste.', '<button class="btn" id="avLigar">Ligar lembretes</button>');
+    return c('Queres um lembrete?', 'Avisamos-te à hora que escolheres, se ainda não estudaste.', '<button class="btn" id="avLigar">Ligar lembretes</button>');
   },
 
   ligarCartao(){
@@ -5925,7 +5928,6 @@ const Exercicios = {
 
     const titulo = pct >= 90 ? 'Impecável!' : pct >= 70 ? 'Muito bem!' : pct >= 50 ? 'Estás quase lá!' : 'Bom treino!';
     const hj = Leque.hoje(), meta = Jogo.metaAtual(), falta = Math.max(0, meta.xp - Jogo.e.xpHoje);
-    const amanha = hj < 6 ? `Volta amanhã para abrir a de ${Leque.NOMES[hj + 1]}.` : 'Amanhã começa um leque novo.';
     const ter = this.licao.terra, ta = ter && Terra.seguinte(), alvo = document.getElementById('v-modulo');
     const s = ter ? {tema:ta ? ta.t : 'Rever tudo', pos:Terra.feitas().length + (ta ? 1 : 0), total:TERRA.aulas.length} : Licoes.temaSeguinte();
     if(s && !ter && !s.prova) Licoes.adiantar(s.tema);
@@ -5933,19 +5935,22 @@ const Exercicios = {
     alvo.innerHTML = `<div class="xf">
       <div class="xf-cab">${Mascote.svg(Mascote.nota(pct))}<div><h1>${titulo}</h1><p>Acertaste ${this.acertos} de ${total}${this.maior > 2 ? ' · ' + this.maior + ' seguidas' : ''}</p></div></div>
       <div class="xf-xp"><b id="xfXp">+${xp}</b><span>pontos</span></div>
-      <div class="hoje"><div class="hoje-l">${Leque.svg(primeiro ? hj : -1)}</div>
-        <h2>${primeiro ? (hj > 4 ? 'Abriste o ' : 'Abriste a ') + Leque.NOMES[hj] + '!' : Jogo.e.sequencia + (Jogo.e.sequencia === 1 ? ' dia seguido' : ' dias seguidos')}</h2>
-        <p>${falta ? `Faltam ${falta} pontos para a meta de hoje.` : 'Meta de hoje feita. ' + amanha}</p></div>
+      <div class="hoje curto"><div class="hoje-l">${Leque.svg(primeiro ? hj : -1)}</div>
+        <h2>${primeiro ? 'Dia feito!' : Jogo.e.sequencia + (Jogo.e.sequencia === 1 ? ' dia seguido' : ' dias seguidos')}</h2>
+        <p>${falta ? `Faltam ${falta} pontos para a meta de hoje.` : 'Meta de hoje feita.'}</p></div>
       ${s ? `<button class="btn xf-b pe" id="exSeguinte"><span>${s.prova ? 'Prova final' : `${falta ? 'Mais uma' : 'Continuar'}: ${s.tema}`}</span><small>${s.pos} de ${s.total}</small></button>`
           : `<div class="ex-fim"><div class="ex-fim-t">Terminaste o nível ${Licoes.nivel}!</div><div class="ex-fim-d">Estudaste os ${Licoes.temasDoNivel().length} temas deste nível.</div></div>
              <button class="btn" id="exSubir">Passar ao nível seguinte</button><button class="btn btn-calmo" id="exMaisTemas">Estudar mais temas deste nível</button>`}
+      ${Amanha.ultimas()}
+      <div id="amanhaLugar"></div>
       <button class="btn btn-calmo xf-part" id="exPart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4M5 13v6h14v-6"/></svg><span>Partilhar o meu dia</span></button>
       <button class="btn btn-calmo" id="exInicio">Terminar por hoje</button>
       ${(e => e.length ? `<div class="seccao-titulo">Para rever</div>${e.map(x => `<div class="rev-linha" data-conteudo><div class="rev-p">${escHTML(x.pergunta)}</div><div class="rev-r"><span class="es-x">${escHTML(x.dado)}</span> → <span class="es-v">${escHTML(x.certo)}</span></div></div>`).join('')}` : '')(this.erros.filter(x => x.certo))}
       <div class="xf-dois"><button class="lg-link" id="exRepetir">Repetir</button>${mem ? '' : '<button class="lg-link" id="exVoltar">Ouvir as frases outra vez</button>'}</div></div>`;
     window.scrollTo(0, 0);
     this.contar(document.getElementById('xfXp'), xp);
-    setTimeout(() => Avisos.convidar(), 4200);
+    if(!ter && s && Rota.podeUsar()) Amanha.pintar(s); else setTimeout(() => Avisos.convidar(), 4200);
+    Amanha.ligarUltimas();
 
     const liga = (id, f) => { const b = document.getElementById(id); if(b) b.onclick = f; };
     liga('exInicio', () => Rota.ir('inicio')); liga('exPart', () => Partilha.abrir()); Partilha.preparar();
@@ -6067,6 +6072,53 @@ const Missoes = {
   }
 };
 
+/* ══ AMANHÃ ══ no fim da lição a pessoa vê a próxima e escolhe a hora do lembrete.
+   No fim do teste, vê o que já fez e o que vem a seguir. */
+const Amanha = {
+  HORAS:[[7, 'Manhã'], [13, 'Almoço'], [19, 'Noite']],
+  hora(){ try{ const h = localStorage.getItem('linguai:hora'); return h === null || h === '' ? null : Number(h); }catch(e){ return null; } },
+  // O servidor trabalha com a hora de Maputo
+  maputo(h){ const d = new Date(); d.setHours(h, 0, 0, 0); return (d.getUTCHours() + 2) % 24; },
+  dizer(dados){ return Rede.noutra(Avisos.FN, 'amanha', dados).catch(() => {}); },
+  email(){ const u = Estado.utilizador || {}; return u.email && !/@tel\.linguai\.top$/.test(u.email); },
+  pintar(s){
+    const l = document.getElementById('amanhaLugar'); if(!l) return;
+    if(this.dito !== s.tema){ this.dito = s.tema; this.dizer({tema:s.tema}); }
+    const h = this.hora(), via = Avisos.inscrito() ? 'Avisamos-te' : this.email() ? 'Mandamos-te um email' : '';
+    if(!Avisos.disponivel() && !this.email()){ l.innerHTML = ''; return; }
+    l.innerHTML = `<div class="amh"><small>Amanhã</small><h3>${s.prova ? 'Prova final' : s.tema}</h3>${h === null || !via
+      ? `<p>A que horas te lembro amanhã?</p><div class="amh-h">${this.HORAS.map(([n, t]) => `<button type="button" data-hora="${n}"><b>${n}h</b><span>${t}</span></button>`).join('')}</div>`
+      : `<div class="amh-ok"><span>${via} às ${h}h.</span><button type="button" id="amhMuda">Mudar</button></div>`}</div>`;
+    const m = document.getElementById('amhMuda');
+    if(m) m.onclick = () => { try{ localStorage.removeItem('linguai:hora'); }catch(e){} this.pintar(s); };
+    l.querySelectorAll('[data-hora]').forEach(b => b.onclick = async () => {
+      const n = Number(b.dataset.hora);
+      l.querySelectorAll('button').forEach(x => { x.disabled = true; });
+      try{ localStorage.setItem('linguai:hora', String(n)); localStorage.removeItem('linguai:avisosOff'); }catch(e){}
+      this.dizer({hora:this.maputo(n), tema:s.tema});
+      if(Avisos.porPerguntar() || Avisos.concedida() && !Avisos.inscrito()) await Avisos.pedir();
+      this.pintar(s);
+    });
+  },
+  // Nas últimas 6 horas do teste diz-se, uma vez por lição, sem tapar nada
+  ultimas(){
+    const u = Estado.utilizador || {}; if(u.plano || !u.expira) return '';
+    const ms = new Date(u.expira) - Date.now(); if(ms > 6 * 36e5) return '';
+    return `<button class="ult" id="amUlt" type="button"><span>${ms > 0 ? `O teu teste acaba em ${Rota.restante()}.` : 'O teu teste acabou.'} O progresso fica guardado.</span><b>Ver planos</b></button>`;
+  },
+  ligarUltimas(){ const b = document.getElementById('amUlt'); if(b) b.onclick = () => Rota.ir('planos'); },
+  fim(){
+    const u = Estado.utilizador || {}, e = Jogo.e, n = Estudo.nivel();
+    let f = 0, x = null;
+    if(n) try{ f = Feitos.lista(n).length; const g = Licoes.nivel; Licoes.nivel = n; x = Licoes.temaSeguinte(); Licoes.nivel = g; }catch(_){}
+    const d = Array.isArray(e.dias) ? e.dias.length : 0;
+    const c = (v, um, muitos) => `<div><b>${v}</b>${v === 1 ? um : muitos}</div>`;
+    return `<div class="fimt"><div class="fimt-c">${Mascote.svg('fala')}<div><h2>O teu tempo acabou</h2><p>O teu progresso está guardado. Continua onde paraste.</p></div></div>
+      ${e.xp ? `<div class="fimt-n">${c(f, 'lição', 'lições')}${c(e.xp, 'ponto', 'pontos')}${c(d, 'dia', 'dias')}</div>` : ''}
+      ${x ? `<div class="fimt-s">A seguir<b>${x.prova ? 'Prova final' : x.tema}</b></div>` : ''}</div>`;
+  }
+};
+
 /* O botão grande do início: sabe sempre o que vem a seguir */
 const Estudo = {
   nivel(){ try{ return localStorage.getItem('linguai:nivel') || (Estado.utilizador || {}).nivel || ''; }catch(e){ return ''; } },
@@ -6093,21 +6145,23 @@ const Estudo = {
     p.seguir ? Licoes.seguir(p.seguir) : Caminho.abrir();
   },
   // Uma frase curta que muda com o dia da pessoa
-  recado(){
+  recado(p){
+    if(!Rota.podeUsar()) return ['O teu tempo acabou', 'O teu progresso está guardado. Continua onde paraste.'];
     const e = Jogo.e, meta = Jogo.metaAtual(), hj = Leque.hoje(), falta = 7 - Leque.feitos().filter(Boolean).length;
     if(Jogo.estudouHoje()){
-      if(!falta) return ['Leque completo!', 'Estudaste os 7 dias da semana.'];
-      if(e.xpHoje < meta.xp) return ['Boa, já abriste a de hoje!', `Faltam ${meta.xp - e.xpHoje} pontos para a tua meta.`];
-      return ['Dia feito!', hj < 6 ? `Volta amanhã para abrir a de ${Leque.NOMES[hj + 1]}.` : 'Amanhã começa um leque novo.'];
+      if(!falta) return ['Semana completa!', 'Estudaste os 7 dias. Amanhã começa outra.'];
+      if(e.xpHoje < meta.xp) return ['Boa, já estudaste hoje!', `Faltam ${meta.xp - e.xpHoje} pontos para a tua meta.`];
+      return ['Dia feito!', p && p.seguir ? `Amanhã: ${p.seguir.tema}.` : 'Volta amanhã para mais uma.'];
     }
-    if(e.folgaEm === Jogo.hoje() && e.sequencia) return ['A folga salvou-te!', `Continuas com ${e.sequencia} ${e.sequencia === 1 ? 'dia' : 'dias seguidos'}. Estuda hoje.`];
+    if(e.folgaEm === Jogo.hoje() && e.sequencia) return ['A tua sequência está salva!', `Faltaste ontem, mas tinhas um dia de folga. Continuas com ${e.sequencia} ${e.sequencia === 1 ? 'dia' : 'dias'}.`];
+    if(p && p.aberta) return ['Ficaste a meio', 'Falta pouco para acabares esta lição.'];
     if(e.sequencia > 1) return [`${e.sequencia} dias seguidos`, 'Estuda hoje para não os perderes.'];
-    if(e.ultimoDia && !e.sequencia) return ['Que bom teres voltado!', 'Cinco minutos e já abres a de hoje.'];
-    return [`Abre a tua ${hj > 4 ? 'vareta de ' : ''}${Leque.NOMES[hj]}`, 'Uma lição de 5 minutos chega.'];
+    if(e.ultimoDia && !e.sequencia) return ['Que bom teres voltado!', 'Cinco minutos chegam para recomeçar.'];
+    return ['A tua lição de hoje', 'Leva 5 minutos. Vamos?'];
   },
   heroi(){
-    const r = this.recado(), p = this.proximo();
-    const feito = Jogo.estudouHoje(), tt = !feito ? p.t : p.aberta ? 'Acabar a lição' : p.t === 'Mais uma' ? 'Fazer mais uma' : p.t;
+    const p = this.proximo(), r = this.recado(p);
+    const feito = Jogo.estudouHoje(), tt = !Rota.podeUsar() ? 'Continuar' : !feito ? p.t : p.aberta ? 'Acabar a lição' : p.t === 'Mais uma' ? 'Fazer mais uma' : p.t;
     return `<div class="hoje curto ${feito ? 'feito' : ''}"><div class="hoje-l">${Leque.svg()}</div>
       <h2>${r[0]}</h2><p>${r[1]}</p>
       <button class="hoje-b" id="btnEstudar"><span><b>${tt}</b><small>${p.tema.split(' · ')[0]}</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6.500 6.500 6.500-6.500 6.500"/></svg></button></div>`;
@@ -6495,7 +6549,7 @@ const Jogo = {
     this.e.fez[tipo] = 1; Guia.marcar(tipo);
     if(!this.e.fez.premio && Missoes.lista().every(m => Missoes.feita(m))){ this.e.fez.premio = 1; extra += Missoes.PREMIO; aviso = `Missões feitas! +${Missoes.PREMIO} pontos`; }
     const sem = Leque.semana()[0];
-    if(this.e.semanaPremio !== sem && Leque.feitos().every(Boolean)){ this.e.semanaPremio = sem; extra += Missoes.SEMANA; aviso = `Leque completo! +${Missoes.SEMANA} pontos`; }
+    if(this.e.semanaPremio !== sem && Leque.feitos().every(Boolean)){ this.e.semanaPremio = sem; extra += Missoes.SEMANA; aviso = `Semana completa! +${Missoes.SEMANA} pontos`; }
 
     this.e.xp += xp + extra;
     this.e.xpHoje += xp + extra;
@@ -6927,7 +6981,7 @@ const Boas = {
     }
     if(!Avisos.porPerguntar()) return;
     this.nota('av');
-    await Pop.abrir({cor:'#7FC8FF', topo, t:'Ativa as notificações', d:'Lembramos-te da lição às 18h e avisamos quando um amigo estiver à tua espera.', sim:'Ativar notificações', faz:async () => {
+    await Pop.abrir({cor:'#7FC8FF', topo, t:'Ativa as notificações', d:'Lembramos-te da lição e avisamos quando um amigo estiver à tua espera.', sim:'Ativar notificações', faz:async () => {
       const ok = await Avisos.pedir();
       if(ok && Avisos.sub) Rede.noutra(Avisos.FN, 'testar', {endpoint:Avisos.sub.endpoint}).catch(() => {});
     }});
