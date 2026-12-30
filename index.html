@@ -1,4 +1,4 @@
-<!-- LINGUAI-VERSAO-86 · acabou o teste: dias extra para quem paga logo · live -->
+<!-- LINGUAI-VERSAO-87 · a lição diz o que fazer, uma coisa de cada vez · live -->
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -1553,6 +1553,19 @@ input,textarea,[contenteditable],.asst-bolha,#trSaida,.tv-seg,.cv-fala-t,.es-cor
 .fimt-s{margin-top:10px;background:var(--verde);color:var(--indigo);border-radius:17px;padding:11px 14px;font-size:14px;font-weight:600;}.fimt-s b{display:block;font-family:'Outfit',system-ui,sans-serif;font-size:18px;line-height:1.2;}
 .ofe{background:#FFD12E;color:var(--indigo);border-radius:24px;padding:14px 16px;margin-bottom:14px;font-size:15px;font-weight:600;line-height:1.4;}.ofe b{display:block;font-family:'Outfit',system-ui,sans-serif;font-size:19px;line-height:1.2;margin-bottom:3px;}
 .pl-mais{display:inline-block;margin:-8px 0 14px;padding:6px 12px;border-radius:99px;background:#FFD12E;color:var(--indigo);font-size:14.5px;font-weight:700;}
+.gd{display:flex;align-items:center;gap:10px;background:#fff;border-radius:22px;padding:8px 14px 8px 8px;text-align:left;min-height:64px;transition:background .25s,color .25s;}
+.gd .masc{width:54px;flex:0 0 auto;align-self:center;}.gd-t{flex:1;min-width:0;font-family:'Outfit',system-ui,sans-serif;font-size:20px;font-weight:700;line-height:1.15;}
+.gd-p{display:flex;gap:5px;flex:0 0 auto;}.gd-p i{width:26px;height:26px;border-radius:50%;background:#E4EACF;color:var(--texto-suave);font:700 14px/26px 'Outfit',system-ui,sans-serif;text-align:center;}
+.gd-p i.on{background:var(--indigo);color:#fff;}.gd-p i.ok{background:var(--verde);color:var(--indigo);}
+.gd.vez{background:var(--indigo);color:#fff;}.gd.vez .gd-p i.on{background:#fff;color:var(--indigo);}
+.fg.au.vez > b{animation:gdVez 1.5s ease-in-out infinite;}@keyframes gdVez{50%{transform:scale(1.045);}}
+.fg.au em small{font-weight:500;font-size:14px;margin-right:5px;}
+.fg.au .chama{animation:bate 1s ease-in-out infinite;}
+.au-obj p{font-size:15px;font-weight:600;color:var(--texto-suave);margin-top:4px;}
+.fg.au .gd + b{padding-top:12px;}
+.gd-seg.espera{background:#fff;color:var(--indigo);box-shadow:inset 0 0 0 2px var(--indigo);}
+@media (max-height:640px){.gd{min-height:54px;padding:5px 12px 5px 6px;border-radius:19px;}.gd .masc{width:42px;}.gd-t{font-size:17.5px;}.fg.au .fg-b{padding-top:12px;}.fg.au .fg-b button{min-height:58px;}.au-obj{margin-bottom:9px;}}
+@media (prefers-reduced-motion:reduce){.fg.au.vez > b,.fg.au .chama{animation:none;}}
 </style>
 </head>
 <body>
@@ -1648,7 +1661,7 @@ try{ if(localStorage.getItem('linguai:token') && !sessionStorage.getItem('lingua
    │  Resend) estão nos segredos das Edge Functions.        │
    └────────────────────────────────────────────────────────┘ */
 // Aparece no fundo do ecrã de entrada, para se saber que versão está aberta
-const VERSAO_APP = '86';
+const VERSAO_APP = '87';
 
 const CFG = {
   google:true,         // entrada com Google (função linguai-google)
@@ -1944,6 +1957,7 @@ const EXTRA_PT = {
 };
 Object.assign(RESERVA, {v77_0:"Instala a Linguai", v77_1:"Instalar agora", v77_2:"Fica no teu telemóvel, como o WhatsApp. Abre mais depressa e gasta menos dados.", v77_3:"Ativa as notificações", v77_4:"Ativar notificações", v77_5:"Lembramos-te da lição às 18h e avisamos quando um amigo estiver à tua espera.", v77_6:"Agora não", v77_7:"Percebi", v77_8:"Estudar com amigos", v77_9:"Convida alguém. Cada dia em que os dois estudam conta, e um puxa pelo outro.", v77_10:"Convidar um amigo", v77_11:"Convidar outro amigo", v77_12:"Hoje já estudaram os dois", v77_13:"Hoje ainda ninguém estudou", v77_14:"Avisar", v77_15:"Avisado", v77_16:"Diz em voz alta", v77_17:"Não posso falar agora", v77_18:"Tenta mais uma vez, devagar.", v77_19:"Difícil, não é? Voltamos a ela já a seguir.", v77_20:"Ouve uma história", v77_21:"Cada dia em que os dois estudam conta. Quem faltar parte a sequência.", v77_22:"Sim, vamos juntos"});
 Object.assign(RESERVA, {v75_0:"Saltar a lição", v75_1:"A abrir a tua primeira lição…", v75_2:"Continuar com Google", v75_3:"Usar o meu email", v75_4:"ou com o teu email", v75_5:"Aprendeste 3 frases. Cria a conta para guardares os teus pontos e continuares.", v75_6:"Tenta outra vez", v75_7:"Porquê?", v75_8:"Partilhar o meu dia", v75_9:"Ganhaste um dia de folga!", v75_10:"A folga salvou-te!", v75_11:"Tens 1 folga: podes falhar um dia", v75_12:"Tens 2 folgas: podes falhar dois dias", v75_13:"Sem folgas. Ganhas uma a cada 5 dias", v75_14:"Como queres pagar?", v75_15:"Toca num para abrir o pagamento.", v75_16:"O teu último", v75_17:"O pagamento não abriu. Tenta outra vez.", v75_18:"Estás sem internet. Liga os dados e tenta outra vez."});
+Object.assign(RESERVA, {v87_0:"Ouve a frase", v87_1:"Toca em Ouvir", v87_2:"Agora diz tu, em voz alta", v87_3:"Já disse em voz alta", v87_4:"Já disse. Vamos jogar", v87_5:"Lê assim:", v87_6:"Testar voz", v87_7:"8 frases e um jogo. 5 minutos.", v87_8:"Sem som? Sobe o volume do telemóvel."});
 Object.assign(RESERVA, {v86_0:"Paga agora e ganhas dias extra", v86_1:"O teu teste acabou", v86_2:"+1 dia grátis", v86_3:"+5 dias grátis"});
 Object.assign(RESERVA, {v85_0:"A tua lição de hoje", v85_1:"Leva 5 minutos. Vamos?", v85_2:"Ficaste a meio", v85_3:"Falta pouco para acabares esta lição.", v85_4:"Cinco minutos chegam para recomeçar.", v85_5:"Semana completa!", v85_6:"Estudaste os 7 dias. Amanhã começa outra.", v85_7:"Boa, já estudaste hoje!", v85_8:"A que horas te lembro amanhã?", v85_9:"Manhã", v85_10:"Almoço", v85_11:"Noite", v85_12:"Mudar", v85_13:"Ver planos", v85_14:"O teu tempo acabou", v85_15:"O teu plano acabou", v85_16:"O teu progresso está guardado. Continua onde paraste.", v85_17:"lições", v85_18:"pontos", v85_19:"dias", v85_20:"A seguir", v85_21:"Queres um lembrete?", v85_22:"O teu progresso está guardado", v85_23:"Amanhã", v85_24:"Avisamos-te à hora que escolheres, se ainda não estudaste.", v85_25:"Lembramos-te da lição e avisamos quando um amigo estiver à tua espera."});
 Object.assign(RESERVA, {v83_0:'Cartão', v83_1:'Pagas com cartão Visa ou Mastercard, de qualquer país. O teu banco converte os meticais ao câmbio do dia.'});
@@ -4602,6 +4616,36 @@ const Caminho = {
    AULA — uma frase de cada vez: ouvir, ler, repetir.
    A meio, perguntas rápidas e uma regra. No fim, o jogo.
    ══════════════════════════════════════════════════════════ */
+/* ══ GUIA DA FRASE ══ diz sempre uma só coisa: primeiro ouvir, depois falar.
+   Passa sozinho para "agora tu" quando a voz acaba. O botão de baixo nunca prende ninguém. */
+const GuiaFrase = {
+  html(){ return `<div class="gd" id="gd" role="status">${Mascote.svg('fala')}<span class="gd-t">Ouve a frase</span><span class="gd-p" aria-hidden="true"><i class="on">1</i><i>2</i></span></div>`; },
+  ligar(ouvir, seg, pronto){
+    const g = document.getElementById('gd'), cartao = g.closest('.fg'), txt = g.querySelector('.gd-t'), [um, dois] = g.querySelectorAll('.gd-p i'), depois = seg.textContent;
+    let falou = false, toques = 0;
+    seg.classList.add('gd-seg', 'espera');
+    const vez = () => {
+      if(!g.isConnected) return;
+      g.classList.add('vez'); cartao.classList.add('vez'); ouvir.classList.remove('chama');
+      um.className = 'ok'; um.textContent = '✓'; dois.className = 'on';
+      txt.textContent = 'Agora diz tu, em voz alta'; seg.textContent = pronto || depois; seg.classList.remove('espera');
+    };
+    const ouve = () => {
+      if(!g.isConnected) return;
+      g.classList.remove('vez'); cartao.classList.remove('vez'); ouvir.classList.remove('chama');
+      um.className = 'on'; um.textContent = '1'; dois.className = '';
+      txt.textContent = 'Ouve a frase';
+    };
+    new MutationObserver(() => {
+      const a = !!cartao.querySelector('.a-falar');
+      if(a && !falou){ falou = true; ouve(); } else if(!a && falou){ falou = false; vez(); }
+    }).observe(cartao.querySelector('.fg-b'), {subtree:true, attributes:true, attributeFilter:['class']});
+    // A voz não arrancou sozinha (o telemóvel não deixou, ou não há som): pede o toque
+    setTimeout(() => { if(g.isConnected && !falou && !g.classList.contains('vez')){ txt.textContent = 'Toca em Ouvir'; ouvir.classList.add('chama'); } }, 2600);
+    cartao.querySelector('.fg-b').addEventListener('click', () => { if(++toques === 3) Toast.mostrar('Sem som? Sobe o volume do telemóvel.'); });
+  }
+};
+
 const Aula = {
   L:null, i:0, ps:[],
   montar(L){
@@ -4633,15 +4677,15 @@ const Aula = {
     let dentro = '', depois = null;
     if(p.f !== undefined){
       const f = L.frases[p.f];
-      dentro = `${p.f === 0 ? `<div class="au-obj"><small>${L.tema}</small>${L.objectivo ? `<b data-conteudo>${escHTML(L.objectivo)}</b>` : ''}</div>` : ''}
-        <div class="fg au" style="--c:${Leque.CORES[p.f % 4]}"><b class="${f.alvo.length > 62 ? 'gr' : f.alvo.length > 26 ? 'md' : ''}" data-conteudo>${escHTML(f.alvo)}</b><p data-conteudo>${escHTML(f.origem)}</p>${f.pronuncia ? `<em data-conteudo>${escHTML(f.pronuncia)}</em>` : ''}
+      dentro = `${p.f === 0 ? `<div class="au-obj"><small>${L.tema}</small>${L.objectivo ? `<b data-conteudo>${escHTML(L.objectivo)}</b>` : ''}${L.frases.length === 8 ? '<p>8 frases e um jogo. 5 minutos.</p>' : ''}</div>` : ''}
+        <div class="fg au" style="--c:${Leque.CORES[p.f % 4]}">${GuiaFrase.html()}<b class="${f.alvo.length > 62 ? 'gr' : f.alvo.length > 26 ? 'md' : ''}" data-conteudo>${escHTML(f.alvo)}</b><p data-conteudo>${escHTML(f.origem)}</p>${f.pronuncia ? `<em><small>Lê assim:</small><span data-conteudo>${escHTML(f.pronuncia)}</span></em>` : ''}
           <div class="fg-b"><button class="ouvir-frase" id="auOuvir">${ico('M4 9.500v5h3.500L13 19V5L7.500 9.500zM16.500 9a4.200 4.200 0 0 1 0 6')}<span>Ouvir</span></button>
           <button id="auLento">${ico('M12 7v5l3.500 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z')}<span>Devagar</span></button>
-          <button class="gravar-frase" id="auFalar">${ico('M12 3.500a3 3 0 0 0-3 3V11a3 3 0 0 0 6 0V6.500a3 3 0 0 0-3-3zM5.500 11a6.500 6.500 0 0 0 13 0M12 17.500V21')}<span>Falar</span></button></div></div>
-        <p class="pista">Ouve e repete em voz alta. ${ult ? 'Depois toca em Jogar.' : 'Depois toca em Seguinte.'}</p>
+          <button class="gravar-frase" id="auFalar">${ico('M12 3.500a3 3 0 0 0-3 3V11a3 3 0 0 0 6 0V6.500a3 3 0 0 0-3-3zM5.500 11a6.500 6.500 0 0 0 13 0M12 17.500V21')}<span>Testar voz</span></button></div></div>
         <button class="btn au-seg pe" id="auSeg">${ult ? 'Jogar' : 'Seguinte'}</button>`;
       depois = () => {
         const o = document.getElementById('auOuvir');
+        GuiaFrase.ligar(o, document.getElementById('auSeg'), ult ? 'Já disse. Vamos jogar' : 'Já disse em voz alta');
         o.onclick = () => Licoes.falar(f.alvo, o);
         document.getElementById('auLento').onclick = e => Licoes.falar(f.alvo, e.currentTarget, true);
         document.getElementById('auFalar').onclick = () => { Vozes.calar(); document.body.classList.remove('em-exercicio'); Gravacao.abrir(f, L, p.f); };
@@ -6852,9 +6896,9 @@ const Amostra = {
     let d;
     if(p.f !== undefined){
       const f = F[p.f];
-      d = `<div class="fg au" style="--c:${Leque.CORES[p.f % 4]}"><b class="${f.alvo.length > 26 ? 'md' : ''}" data-conteudo>${escHTML(f.alvo)}</b><p data-conteudo>${escHTML(f.origem)}</p>${f.pronuncia ? `<em data-conteudo>${escHTML(f.pronuncia)}</em>` : ''}
+      d = `<div class="fg au" style="--c:${Leque.CORES[p.f % 4]}">${GuiaFrase.html()}<b class="${f.alvo.length > 26 ? 'md' : ''}" data-conteudo>${escHTML(f.alvo)}</b><p data-conteudo>${escHTML(f.origem)}</p>${f.pronuncia ? `<em><small>Lê assim:</small><span data-conteudo>${escHTML(f.pronuncia)}</span></em>` : ''}
         <div class="fg-b"><button class="ouvir-frase" id="amOuvir">${ico('M4 9.500v5h3.500L13 19V5L7.500 9.500zM16.500 9a4.200 4.200 0 0 1 0 6')}<span>Ouvir</span></button><button id="amLento">${ico('M12 7v5l3.500 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z')}<span>Devagar</span></button></div></div>
-        <p class="pista">Ouve e repete em voz alta. Depois toca em Seguinte.</p><button class="btn" id="amSeg">Seguinte</button>`;
+        <button class="btn" id="amSeg">Seguinte</button>`;
     }else{
       const f = F[p.q], ops = Exercicios.baralhar(p.n);
       d = `<div class="xe-q" style="--q:#FFD12E"><div class="xe-t"><h2>O que significa?</h2>${Mascote.svg('')}</div><div class="xe-f" data-conteudo>${escHTML(f.alvo)}</div></div>
@@ -6866,6 +6910,7 @@ const Amostra = {
     document.getElementById('amSeg').onclick = () => { Vozes.calar(); Som.toque(); if(ult) return this.fim(); this.i++; this.ver(); };
     if(p.f !== undefined){
       const f = F[p.f], o = document.getElementById('amOuvir');
+      GuiaFrase.ligar(o, document.getElementById('amSeg'), 'Já disse em voz alta');
       const diz = (b, dev) => Vozes.tocar(f.alvo, b, dev, () => Mascote.dizer(f.alvo, acharIdioma(Estado.destino, IDIOMAS[1]).c));
       o.onclick = () => diz(o); document.getElementById('amLento').onclick = e => diz(e.currentTarget, true);
       setTimeout(() => { if(o.isConnected) diz(o); }, 300);
