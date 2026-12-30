@@ -1,4 +1,4 @@
-<!-- LINGUAI-VERSAO-87 · a lição diz o que fazer, uma coisa de cada vez · live -->
+<!-- LINGUAI-VERSAO-88 · palavras que toda a gente percebe · live -->
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -1661,7 +1661,7 @@ try{ if(localStorage.getItem('linguai:token') && !sessionStorage.getItem('lingua
    │  Resend) estão nos segredos das Edge Functions.        │
    └────────────────────────────────────────────────────────┘ */
 // Aparece no fundo do ecrã de entrada, para se saber que versão está aberta
-const VERSAO_APP = '87';
+const VERSAO_APP = '88';
 
 const CFG = {
   google:true,         // entrada com Google (função linguai-google)
@@ -1741,10 +1741,10 @@ const RESERVA = {
   fechar:'Fechar', trocar:'Trocar', a_carregar:'A carregar',
   iniciante:'Iniciante', intermedio:'Intermédio', avancado:'Avançado',
   qual_nivel:'Qual é o teu nível?', escolhe_tema:'Escolhe um tema',
-  licoes:'Lições', conversas:'Conversas', escritas:'Escritas',
+  licoes:'Lições', conversas:'Conversas', escritas:'Textos',
   // Início
-  sem_dados:'Sem ligação aos teus dados.',
-  sem_dados_d:'Confirma que a Data API está ligada e que tens sessão iniciada.',
+  sem_dados:'Não consegui abrir a tua conta.',
+  sem_dados_d:'Vê se tens internet e tenta outra vez.',
   tens_minutos:'Tens', neste_plano:'neste plano', minutos:'minutos',
   dias:'dias', conquistas:'conquistas',
   meta_hoje:'Meta de hoje', meta_feita:'Meta de hoje cumprida',
@@ -1758,16 +1758,16 @@ const RESERVA = {
   p_traduz:'Tradutor', p_traduz_d:'Fala ou escreve. Nós traduzimos.',
   p_historias:'Histórias', p_historias_d:'Conversas curtas para ouvir e perceber.',
   p_terra:'Línguas da nossa terra', p_terra_d:'Aprende Xichangana (língua bantu).',
-  p_percurso:'O teu percurso', p_percurso_d:'90 lições com voz, do zero ao avançado.',
-  x_pc_titulo:'O teu percurso', x_pc_para_que:'Para que precisas da língua?',
-  x_pc_escolhe:'Escolhe o que quiseres — o percurso é montado à tua medida.',
-  x_pc_montar:'Montar o meu percurso', x_pc_outro:'Montar outro percurso',
+  p_percurso:'As tuas lições', p_percurso_d:'90 lições com voz, do zero ao avançado.',
+  x_pc_titulo:'As tuas lições', x_pc_para_que:'Para que precisas da língua?',
+  x_pc_escolhe:'Escolhe o que quiseres. Criamos as lições para ti.',
+  x_pc_montar:'Criar as minhas lições', x_pc_outro:'Criar outras lições',
   x_pc_aula:'Aula', x_pc_seguinte:'Seguinte', x_pc_passos:'passos',
   x_pc_ler:'Ler e ouvir', x_pc_ex:'Exercícios', x_pc_pron:'Pronúncia', x_pc_conv:'Conversar',
-  x_pc_concluido:'Percurso concluído',
-  x_pc_terminaste:'Terminaste o percurso', x_pc_ver_nivel:'Ver o meu nível',
+  x_pc_concluido:'Lições terminadas',
+  x_pc_terminaste:'Terminaste todas as lições', x_pc_ver_nivel:'Ver o meu nível',
   x_pc_subiu:'Subiste de nível!', x_pc_meu_nivel:'O teu nível',
-  x_pc_comecar:'Começar o percurso de',
+  x_pc_comecar:'Começar as lições de',
   x_dv_titulo:'Tirar dúvidas', x_dv_tema:'💡 Tirar dúvidas sobre este tema',
   x_dv_significa:'O que significa?', x_dv_ordem:'Porquê esta ordem das palavras?',
   x_dv_quando:'Quando se usa isto?', x_dv_pron:'Como pronuncio?',
@@ -1782,10 +1782,10 @@ const RESERVA = {
   x_ex_seguinte:'Tema seguinte:', x_ex_de:'de',
   x_ex_terminaste:'Terminaste o nível', x_ex_estudaste:'Estudaste os temas deste nível.',
   x_ex_subir:'Passar ao nível seguinte', x_ex_mais:'Estudar mais temas deste nível',
-  x_ex_estudados:'temas estudados', x_pc_aulas_feitas:'aulas feitas. Queres ver em que nível estás agora?', x_pc_erro:'Não consegui montar o percurso. Tenta outra vez.',
+  x_ex_estudados:'temas estudados', x_pc_aulas_feitas:'aulas feitas. Queres ver em que nível estás agora?', x_pc_erro:'Não consegui criar as lições. Tenta outra vez.',
   // Perfil
   teus_idiomas:'Os teus idiomas', explicacoes_em:'Explicações em', a_aprender:'A aprender',
-  atividade:'Atividade', terminar_sessao:'Terminar sessão',
+  atividade:'Atividade', terminar_sessao:'Sair da conta',
   tua_lingua:'A tua língua', tua_lingua_d:'A língua em que tudo te é explicado.',
   queres_aprender:'Queres aprender', queres_aprender_d:'A língua que vais praticar.',
   // Lição
@@ -1801,16 +1801,16 @@ const RESERVA = {
   // Gravação
   repete_frase:'Repete a frase', ouvir_frase:'Ouvir a frase',
   toca_gravar:'Toca para gravar', a_gravar:'A gravar', ouve_antes:'Ouve antes de enviares',
-  ouvir_minha_voz:'Ouvir a minha voz', enviar_avaliacao:'Enviar para avaliação',
+  ouvir_minha_voz:'Ouvir a minha voz', enviar_avaliacao:'Ver a minha nota',
   gravar_de_novo:'Gravar de novo', sem_microfone:'Não consegui aceder ao microfone.',
   o_que_ouvi:'O que ouvi', tentar_de_novo:'Tentar de novo', a_avaliar:'A avaliar',
   // Escrita
   escreve_em:'Escreve em', sugestao_tema:'Sugestão de tema', outro_tema:'Outro tema',
-  escreve_aqui:'Escreve aqui…', palavras:'palavras', avaliar_escrita:'Avaliar a minha escrita',
+  escreve_aqui:'Escreve aqui…', palavras:'palavras', avaliar_escrita:'Corrigir o meu texto',
   versao_corrigida:'Versão corrigida', erros_melhorar:'Erros a melhorar',
   comentario:'Comentário da professora', escrever_outro:'Escrever outro', a_corrigir:'A corrigir',
   // Verbos
-  conjugacao:'Conjugação', verbos:'verbos', gerar_mais:'Gerar mais verbos',
+  conjugacao:'Conjugação', verbos:'verbos', gerar_mais:'Ver mais verbos',
   a_preparar_verbos:'A preparar os verbos',
   // Tradutor
   tradutor:'Tradutor', escreve_ou_grava:'Escreve ou grava…', traduzir:'Traduzir',
@@ -1858,7 +1858,7 @@ const EXTRA_PT = {
  "x_a_palavra_passe_tem_de_ter_pelo_menos_8_cara": "A palavra-passe tem de ter pelo menos 8 caracteres.",
  "x_a_preparar_o_dialogo": "A preparar o diálogo",
  "x_a_procurar_mais_verbos": "A procurar mais verbos",
- "x_a_transcrever": "A transcrever…",
+ "x_a_transcrever": "A escrever o que disseste…",
  "x_a_tua_palavra_passe": "A tua palavra-passe",
  "x_a_verificar": "A verificar",
  "x_a_confirmar": "A confirmar",
@@ -1900,7 +1900,7 @@ const EXTRA_PT = {
  "x_enviamos_um_link_para_criares_uma_nova_palav": "enviámos um link para criares uma nova palavra-passe.",
  "x_sem_acesso_ao_microfone": "Sem acesso ao microfone.",
  "x_usar_outro_email": "Usar outro email",
- "x_ver_a_minha_avaliacao": "Ver a minha avaliação",
+ "x_ver_a_minha_avaliacao": "Ver como me saí",
  "x_verbos_adequados_ao_teu_nivel": "Verbos adequados ao teu nível.",
  "x_verifica_o_teu_email": "Verifica o teu email",
  "x_o_teu_nome": "O teu nome",
@@ -1920,8 +1920,8 @@ const EXTRA_PT = {
  "x_pronuncia_impecavel": "Pronúncia impecável",
  "x_vamos_treinar_mais": "Vamos treinar mais",
  "x_estas_quase": "Estás quase",
- "x_em_migracao": "Em migração",
- "x_este_modulo_ainda_vive_na_versao_antiga_da_a": "Este módulo ainda vive na versão antiga da app.",
+ "x_em_migracao": "Em breve",
+ "x_este_modulo_ainda_vive_na_versao_antiga_da_a": "Esta parte ainda não está pronta.",
  "x_email_ou_palavra_passe_errados": "Email ou palavra-passe errados.",
  "x_confirma_que_a_data_api_esta_ligada_nas_defi": "Verifica a ligação à internet e tenta outra vez.",
  "x_minuto": "minuto",
@@ -1938,7 +1938,7 @@ const EXTRA_PT = {
  "x_nao_consegui_preparar_a_licao": "Não consegui preparar a lição.",
  "x_nao_consegui_preparar_este_dialogo": "Não consegui preparar este diálogo.",
  "x_nao_consegui_traduzir": "Não consegui traduzir.",
- "x_nao_consegui_transcrever": "Não consegui transcrever.",
+ "x_nao_consegui_transcrever": "Não percebi o que disseste. Tenta outra vez.",
  "x_nao_recebi_enviar_outro": "Não recebi — enviar outro",
  "x_o_numero_tem_de_ter_9_digitos": "O número tem de ter 9 dígitos.",
  "x_o_pagamento_nao_foi_aceite": "O pagamento não foi aceite.",
@@ -1955,9 +1955,9 @@ const EXTRA_PT = {
  "x_o_p_ja_esta_ativo": "O {p} já está ativo.",
  "x_um_numero_x_comeca_por_y": "Um número {x} começa por {y}."
 };
-Object.assign(RESERVA, {v77_0:"Instala a Linguai", v77_1:"Instalar agora", v77_2:"Fica no teu telemóvel, como o WhatsApp. Abre mais depressa e gasta menos dados.", v77_3:"Ativa as notificações", v77_4:"Ativar notificações", v77_5:"Lembramos-te da lição às 18h e avisamos quando um amigo estiver à tua espera.", v77_6:"Agora não", v77_7:"Percebi", v77_8:"Estudar com amigos", v77_9:"Convida alguém. Cada dia em que os dois estudam conta, e um puxa pelo outro.", v77_10:"Convidar um amigo", v77_11:"Convidar outro amigo", v77_12:"Hoje já estudaram os dois", v77_13:"Hoje ainda ninguém estudou", v77_14:"Avisar", v77_15:"Avisado", v77_16:"Diz em voz alta", v77_17:"Não posso falar agora", v77_18:"Tenta mais uma vez, devagar.", v77_19:"Difícil, não é? Voltamos a ela já a seguir.", v77_20:"Ouve uma história", v77_21:"Cada dia em que os dois estudam conta. Quem faltar parte a sequência.", v77_22:"Sim, vamos juntos"});
-Object.assign(RESERVA, {v75_0:"Saltar a lição", v75_1:"A abrir a tua primeira lição…", v75_2:"Continuar com Google", v75_3:"Usar o meu email", v75_4:"ou com o teu email", v75_5:"Aprendeste 3 frases. Cria a conta para guardares os teus pontos e continuares.", v75_6:"Tenta outra vez", v75_7:"Porquê?", v75_8:"Partilhar o meu dia", v75_9:"Ganhaste um dia de folga!", v75_10:"A folga salvou-te!", v75_11:"Tens 1 folga: podes falhar um dia", v75_12:"Tens 2 folgas: podes falhar dois dias", v75_13:"Sem folgas. Ganhas uma a cada 5 dias", v75_14:"Como queres pagar?", v75_15:"Toca num para abrir o pagamento.", v75_16:"O teu último", v75_17:"O pagamento não abriu. Tenta outra vez.", v75_18:"Estás sem internet. Liga os dados e tenta outra vez."});
-Object.assign(RESERVA, {v87_0:"Ouve a frase", v87_1:"Toca em Ouvir", v87_2:"Agora diz tu, em voz alta", v87_3:"Já disse em voz alta", v87_4:"Já disse. Vamos jogar", v87_5:"Lê assim:", v87_6:"Testar voz", v87_7:"8 frases e um jogo. 5 minutos.", v87_8:"Sem som? Sobe o volume do telemóvel."});
+Object.assign(RESERVA, {v77_0:"Instala a Linguai", v77_1:"Instalar agora", v77_2:"Fica no teu telemóvel, como o WhatsApp. Abre mais depressa e gasta menos dados.", v77_3:"Ativa as notificações", v77_4:"Ativar notificações", v77_5:"Lembramos-te da lição às 18h e avisamos quando um amigo estiver à tua espera.", v77_6:"Agora não", v77_7:"Percebi", v77_8:"Estudar com amigos", v77_9:"Convida alguém. Cada dia em que os dois estudam conta, e um puxa pelo outro.", v77_10:"Convidar um amigo", v77_11:"Convidar outro amigo", v77_12:"Hoje já estudaram os dois", v77_13:"Hoje ainda ninguém estudou", v77_14:"Avisar", v77_15:"Avisado", v77_16:"Diz em voz alta", v77_17:"Não posso falar agora", v77_18:"Tenta mais uma vez, devagar.", v77_19:"Difícil, não é? Voltamos a ela já a seguir.", v77_20:"Ouve uma história", v77_21:"Conta cada dia em que os dois estudam. Se um faltar, volta ao zero.", v77_22:"Sim, vamos juntos"});
+Object.assign(RESERVA, {v75_0:"Saltar a lição", v75_1:"A abrir a tua primeira lição…", v75_2:"Continuar com Google", v75_3:"Usar o meu email", v75_4:"ou com o teu email", v75_5:"Aprendeste 3 frases. Cria a conta para guardares os teus pontos e continuares.", v75_6:"Tenta outra vez", v75_7:"Porquê?", v75_8:"Partilhar o meu dia", v75_9:"Boa! Agora podes falhar 1 dia sem voltar ao zero.", v75_10:"A folga salvou-te!", v75_11:"Podes falhar 1 dia sem voltar ao zero", v75_12:"Podes falhar 2 dias sem voltar ao zero", v75_13:"Se falhares um dia, voltas ao zero", v75_14:"Como queres pagar?", v75_15:"Toca num para abrir o pagamento.", v75_16:"Último usado", v75_17:"O pagamento não abriu. Tenta outra vez.", v75_18:"Estás sem internet. Liga os dados e tenta outra vez."});
+Object.assign(RESERVA, {v87_0:"Ouve a frase", v87_1:"Toca em Ouvir", v87_2:"Agora diz tu, em voz alta", v87_3:"Já disse em voz alta", v87_4:"Já disse. Vamos jogar", v87_5:"Lê assim:", v87_6:"Gravar", v87_7:"8 frases e um jogo. 5 minutos.", v87_8:"Sem som? Sobe o volume do telemóvel."});
 Object.assign(RESERVA, {v86_0:"Paga agora e ganhas dias extra", v86_1:"O teu teste acabou", v86_2:"+1 dia grátis", v86_3:"+5 dias grátis"});
 Object.assign(RESERVA, {v85_0:"A tua lição de hoje", v85_1:"Leva 5 minutos. Vamos?", v85_2:"Ficaste a meio", v85_3:"Falta pouco para acabares esta lição.", v85_4:"Cinco minutos chegam para recomeçar.", v85_5:"Semana completa!", v85_6:"Estudaste os 7 dias. Amanhã começa outra.", v85_7:"Boa, já estudaste hoje!", v85_8:"A que horas te lembro amanhã?", v85_9:"Manhã", v85_10:"Almoço", v85_11:"Noite", v85_12:"Mudar", v85_13:"Ver planos", v85_14:"O teu tempo acabou", v85_15:"O teu plano acabou", v85_16:"O teu progresso está guardado. Continua onde paraste.", v85_17:"lições", v85_18:"pontos", v85_19:"dias", v85_20:"A seguir", v85_21:"Queres um lembrete?", v85_22:"O teu progresso está guardado", v85_23:"Amanhã", v85_24:"Avisamos-te à hora que escolheres, se ainda não estudaste.", v85_25:"Lembramos-te da lição e avisamos quando um amigo estiver à tua espera."});
 Object.assign(RESERVA, {v83_0:'Cartão', v83_1:'Pagas com cartão Visa ou Mastercard, de qualquer país. O teu banco converte os meticais ao câmbio do dia.'});
@@ -1975,24 +1975,24 @@ Object.assign(RESERVA, {
   x_pg_num_moz:'Precisas de um número moçambicano. Se estás noutro país, usa o cartão.',
   x_gr_seguinte:'Frase seguinte →', x_gr_treinar:'Treinar pronúncia', x_gr_ouvir_t:'Ouvir',
   x_av_on:'Lembretes ligados', x_av_off:'Lembretes desligados',
-  x_av_quase:'Quase lá', x_av_quase_d:'Autorizaste as notificações, mas o registo ainda não terminou.',
-  x_av_terminar:'Terminar registo',
+  x_av_quase:'Quase lá', x_av_quase_d:'Falta um passo para ligares os lembretes.',
+  x_av_terminar:'Acabar de ligar',
   x_h_titulo:'Histórico', x_h_sub:'O que andaste a praticar.', x_h_ver:'Ver histórico',
   x_h_vazio:'Ainda sem histórico', x_h_vazio_d:'Faz uma lição e ela aparece aqui.',
   x_h_hoje:'Hoje', x_h_ontem:'Ontem', x_h_frases:'frases',
   x_nv_agora:'Agora vais aprender', x_nv_teste:'Queres fazer um teste rápido para sabermos o teu nível nesta língua?',
   x_nv_fazer:'Fazer o teste', x_nv_depois:'Agora não', x_nv_preparar:'A preparar o teste',
-  x_as_ouvir:'A ouvir… toca para parar', x_as_transcrever:'A transcrever…',
-  x_ses_titulo:'Sessão aberta noutro aparelho',
+  x_as_ouvir:'A ouvir… toca para parar', x_as_transcrever:'A escrever o que disseste…',
+  x_ses_titulo:'A tua conta abriu noutro telemóvel',
   x_ses_d:'A tua conta foi aberta noutro telemóvel. Só é possível usá-la num aparelho de cada vez.',
   x_ses_entrar:'Entrar aqui outra vez',
   x_esp_licao:'A preparar a tua lição…', x_esp_frases:'A escolher as frases mais úteis…',
   x_esp_pron:'A escrever a pronúncia…', x_esp_quase:'Quase pronto',
   x_esp_tudo:'A preparar tudo…', x_esp_instante:'Só um instante…',
   x_av_pergunta:'Queres que te lembremos?',
-  x_av_d:'Avisamos-te antes de perderes a sequência de dias, e quando faltar pouco para a meta.',
-  x_av_d_on:'Avisamos-te antes de perderes a sequência, e quando faltar pouco para a tua meta.',
-  x_av_d_off:'Bloqueaste as notificações neste browser. Para as voltar a ligar, muda nas definições do site.',
+  x_av_d:'Avisamos-te antes de voltares ao zero, e quando faltar pouco para a meta.',
+  x_av_d_on:'Avisamos-te antes de voltares ao zero, e quando faltar pouco para a tua meta.',
+  x_av_d_off:'As notificações estão bloqueadas. Para as ligar, toca no sinal ao lado do endereço, lá em cima.',
   x_av_ligar:'Ligar lembretes', x_av_sim:'Sim, avisa-me', x_av_nao:'Agora não',
   x_av_perder:'Queres que te avisemos antes de a perderes?'
 });
@@ -2000,9 +2000,9 @@ Object.assign(RESERVA, {
 Object.assign(RESERVA, {
   p_0:'Toca em Começar para abrir a tua lição.',   p_1:'Toca na frase que se parece mais contigo.',   p_2:'Toca num tema para começar.',   p_3:'Ouve e repete em voz alta. Depois toca em Seguinte.',   p_4:'Ouve e repete em voz alta. Depois toca em Jogar.',   p_5:'Lê em voz alta. Depois toca em Jogar.',   p_6:'Lê a regra. Toca no exemplo para o ouvir.',   p_7:'Toca na resposta certa.',   p_8:'Toca na palavra que falta.',   p_9:'Toca no altifalante para ouvir outra vez. Depois escolhe a frase.',   p_10:'Toca nas palavras, pela ordem certa.',   p_11:'Toca numa frase e depois na tradução dela.',   p_12:'Toca no botão vermelho e diz a frase em voz alta.',   p_13:'Diz a frase agora. Quando acabares, toca no botão para parar.',   p_14:'Toca para comparares a tua voz com a certa.',   p_15:'Toca numa lição para começar.',   p_16:'Lê em voz alta. Depois toca em Seguinte.',   p_17:'Toca num assunto para começares a falar.',   p_18:'Toca no botão vermelho e fala.',   p_19:'Fala agora. Quando acabares, toca no botão para parar.',   p_20:'Podes começar com uma palavra só. Errar faz parte.',   p_21:'Escreve uma ou mais frases sobre o tema e toca em Corrigir.',   p_22:'Toca num verbo para veres como se usa.',   p_23:'Escreve, ou toca no microfone e fala. Depois toca em Traduzir.',   p_24:'Toca no botão verde e fala.',   p_25:'Fala à vontade. Toca no botão para parar.',   p_26:'A tradução aparece aqui, frase a frase.',   p_27:'Toca numa categoria para começar.',   p_28:'O que é isto? Toca na palavra certa.',   p_29:'Toca num cartão para o abrires.',   p_30:'Toca numa pergunta ou escreve a tua em baixo.', 
   v_1:'Fala agora. Toca para parar.', v_2:'Não te ouvi. Tenta outra vez.', v_3:'A ouvir a tua voz…', v_4:'Cancelar', v_5:'Não consegui avaliar. A tua gravação está guardada.', v_6:'A minha voz', v_7:'Voz certa', v_8:'A frase', v_9:'Toca para gravar',
-  w_1:'O teu percurso', w_2:'Prova final', w_3:'Escolher outros temas', w_4:'Devagar', w_5:'Percebi', w_6:'Repara nisto', w_7:'Lembras-te?', w_8:'Revê o que já aprendeste', w_9:'Quanto já sabes?',
+  w_1:'As tuas lições', w_2:'Prova final', w_3:'Escolher outros temas', w_4:'Devagar', w_5:'Percebi', w_6:'Repara nisto', w_7:'Lembras-te?', w_8:'Revê o que já aprendeste', w_9:'Quanto já sabes?',
   w_10:'15 perguntas. Com 80% passas de nível.', w_11:'Passaste!', w_12:'Faltou pouco', w_13:'Precisas de 80%. Revê e tenta outra vez.', w_14:'Ver o meu certificado', w_15:'Rever agora', w_16:'Voltar ao início',
-  w_17:'Fazer a prova final', w_18:'Passa de nível', w_19:'Ver o percurso', w_20:'Ouvir as frases outra vez', w_21:'Não consegui abrir a lição.', w_22:'Vê se tens internet e tenta outra vez.', w_23:'Boa conversa!',
+  w_17:'Fazer a prova final', w_18:'Passa de nível', w_19:'Ver as lições', w_20:'Ouvir as frases outra vez', w_21:'Não consegui abrir a lição.', w_22:'Vê se tens internet e tenta outra vez.', w_23:'Boa conversa!',
   w_u0:'Primeiros contactos', w_v0:'Cumprimentar, apresentar-te e pedir ajuda.',
   w_u1:'Eu e os meus', w_v1:'Falar da família, dos amigos e do que gostas.',
   w_u2:'Números e dinheiro', w_v2:'Contar, dizer as horas e perceber preços.',
@@ -2017,7 +2017,7 @@ Object.assign(RESERVA, {
   w_u11:'Dar a tua opinião', w_v11:'Dizer o que pensas e porquê.',
   w_u12:'Convencer', w_v12:'Negociar e defender uma ideia.',
   w_u13:'Falar em público', w_v13:'Fazer apresentações e discursos.',
-  w_u14:'Trabalho e liderança', w_v14:'Dar feedback e gerir conflitos.',
+  w_u14:'Trabalho e liderança', w_v14:'Avaliar o trabalho dos outros e resolver conflitos.',
   w_u15:'O mundo de hoje', w_v15:'Discutir notícias, economia e tecnologia.',
   w_u16:'Falar com naturalidade', w_v16:'Usar expressões, humor e o tom certo.',
   w_u17:'Debater', w_v17:'Argumentar sobre temas difíceis.',
@@ -2345,7 +2345,7 @@ const Ecras = {
     if(!u){
       alvo.innerHTML = `
         <div class="aviso">
-          <b>Sem ligação aos teus dados.</b><br>
+          <b>Não consegui abrir a tua conta.</b><br>
           Verifica a ligação à internet e tenta outra vez.
         </div>`;
       return;
@@ -2635,8 +2635,8 @@ const Rota = {
     this.mostrarModulo();
     document.getElementById('v-modulo').innerHTML =
       '<button class="voltar" id="volt">← ' + t('voltar') + '</button>' +
-      '<div class="vazio"><div class="t">Em migração</div>' +
-      '<div class="d">Este módulo ainda vive na versão antiga da app.</div></div>';
+      '<div class="vazio"><div class="t">Em breve</div>' +
+      '<div class="d">Esta parte ainda não está pronta.</div></div>';
     document.getElementById('volt').onclick = () => Rota.ir('praticar');
   }
 };
@@ -3279,7 +3279,7 @@ const Pagamento = {
          <button class="metodo" type="button" data-metodo="${m.id}">
            <span class="metodo-ponto" style="background:${m.cor}"></span>
            <span style="flex:1;min-width:0;"><span class="m-n">${m.nome}</span><span class="m-s">${m.sub}</span></span>
-           ${m.id === ultimo ? '<span class="m-u">O teu último</span>' : ''}
+           ${m.id === ultimo ? '<span class="m-u">Último usado</span>' : ''}
            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="opacity:.45"><path d="m9 5 7 7-7 7"/></svg>
          </button>`).join('')}
        </div>` + (direto ? '' : this.painelCartao()));
@@ -3386,7 +3386,7 @@ const Pagamento = {
         try{ localStorage.setItem('linguai:checkout', JSON.stringify({codigo:r.codigo, plano:this.plano.id, em:Date.now(), via:'angola'})); }catch(e){}
         this.esperarAngola(r.url, r.email || email);
       }catch(e){
-        const m = e.estado === 403 ? 'Confirma primeiro o teu email para poderes pagar.' : (e.message && !/^\d{3}/.test(e.message) ? e.message : 'Não consegui ligar ao servidor. Tenta outra vez.');
+        const m = e.estado === 403 ? 'Confirma primeiro o teu email para poderes pagar.' : (e.message && !/^\d{3}/.test(e.message) ? e.message : 'Não consegui. Vê se tens internet e tenta outra vez.');
         erro.textContent = m; erro.style.display = 'block';
         b.disabled = false; b.textContent = 'Pagar ' + this.kz(this.precosAO[this.plano.id]);
       }
@@ -3469,7 +3469,7 @@ const Pagamento = {
   /* O motivo da falha, dito de forma que se perceba o que fazer */
   motivo(e){
     if(e && e.estado === 403) return 'Confirma primeiro o teu email para poderes pagar.';
-    if(e && e.estado === 401) return 'A tua sessão terminou. Entra outra vez para pagar.';
+    if(e && e.estado === 401) return 'Entra outra vez na tua conta para pagar.';
     if(!navigator.onLine) return 'Estás sem internet. Liga os dados e tenta outra vez.';
     const m = String((e && e.message) || '');
     return /^O pagamento|^Não consegui|^O número/.test(m) ? m : 'O pagamento não abriu. Tenta outra vez.';
@@ -3868,7 +3868,7 @@ const Assistente = {
       if(this.fluxo) this.fluxo.getTracks().forEach(t => t.stop());
       this.aGravar = false;
       b.classList.remove('a-gravar');
-      dizer('A transcrever…');
+      dizer('A escrever o que disseste…');
       return;
     }
 
@@ -3895,7 +3895,7 @@ const Assistente = {
         caixa.value = (caixa.value ? caixa.value + ' ' : '') + txt;
         caixa.focus();
         caixa.dispatchEvent(new Event('input'));
-      }catch(e){ dizer('Não consegui transcrever.'); }
+      }catch(e){ dizer('Não percebi o que disseste. Tenta outra vez.'); }
     };
     this.gravador.start();
     this.aGravar = true;
@@ -4101,7 +4101,7 @@ const Cupao = {
         msg.className = 'cp-msg cp-erro'; msg.textContent = (r && r.erro) || 'Não consegui usar o cupão.';
       }catch(e){
         msg.className = 'cp-msg cp-erro';
-        msg.textContent = e.estado === 429 ? 'Muitas tentativas. Espera um pouco e tenta outra vez.' : 'Não consegui ligar ao servidor. Tenta outra vez.';
+        msg.textContent = e.estado === 429 ? 'Muitas tentativas. Espera um pouco e tenta outra vez.' : 'Não consegui. Vê se tens internet e tenta outra vez.';
       }
       b.disabled = false;
     };
@@ -4176,7 +4176,7 @@ const Certificado = {
         const a = document.createElement('a');
         a.href = c.toDataURL('image/png'); a.download = nomeFich; document.body.appendChild(a); a.click(); a.remove();
       }
-    }catch(e){ Toast.mostrar('Não consegui gerar o certificado. Tenta outra vez.'); }
+    }catch(e){ Toast.mostrar('Não consegui criar o certificado. Tenta outra vez.'); }
     if(b){ b.disabled = false; b.textContent = antes; }
   }
 };
@@ -4525,7 +4525,7 @@ const ROTA = {
   "Avançado":[
     ["Convencer","Negociar e defender uma ideia.",[1,0,30,49,28]],
     ["Falar em público","Fazer apresentações e discursos.",[25,5,4,55,52]],
-    ["Trabalho e liderança","Dar feedback e gerir conflitos.",[2,10,50,26,13]],
+    ["Trabalho e liderança","Avaliar o trabalho dos outros e resolver conflitos.",[2,10,50,26,13]],
     ["O mundo de hoje","Discutir notícias, economia e tecnologia.",[11,7,9,16,45]],
     ["Falar com naturalidade","Usar expressões, humor e o tom certo.",[32,33,31,35,47]],
     ["Debater","Argumentar sobre temas difíceis.",[8,6,44,38,59]]]
@@ -4554,7 +4554,7 @@ const Caminho = {
     const visto = '<svg viewBox="0 0 24 24"><path d="m6 12.500 4 4 8-9"/></svg>', pv = this.prova(n);
     alvo.innerHTML = `
       <div class="topo-dois"><button class="voltar" id="caSair">← ${t('voltar')}</button><button class="voltar" id="caNivel">${n} ▾</button></div>
-      <h1>O teu percurso</h1><p class="ca-n">${ja} de ${tot} lições</p>
+      <h1>As tuas lições</h1><p class="ca-n">${ja} de ${tot} lições</p>
       <div class="te-barra"><i style="width:${Math.max(3, ja / tot * 100)}%"></i></div>
       ${prox ? '<p class="pista esq">Toca em Começar para abrir a tua lição.</p>' : ''}
       ${us.map((u, i) => { const k = u.temas.filter(x => f.has(x)).length, on = i === this.aberta;
@@ -4681,7 +4681,7 @@ const Aula = {
         <div class="fg au" style="--c:${Leque.CORES[p.f % 4]}">${GuiaFrase.html()}<b class="${f.alvo.length > 62 ? 'gr' : f.alvo.length > 26 ? 'md' : ''}" data-conteudo>${escHTML(f.alvo)}</b><p data-conteudo>${escHTML(f.origem)}</p>${f.pronuncia ? `<em><small>Lê assim:</small><span data-conteudo>${escHTML(f.pronuncia)}</span></em>` : ''}
           <div class="fg-b"><button class="ouvir-frase" id="auOuvir">${ico('M4 9.500v5h3.500L13 19V5L7.500 9.500zM16.500 9a4.200 4.200 0 0 1 0 6')}<span>Ouvir</span></button>
           <button id="auLento">${ico('M12 7v5l3.500 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z')}<span>Devagar</span></button>
-          <button class="gravar-frase" id="auFalar">${ico('M12 3.500a3 3 0 0 0-3 3V11a3 3 0 0 0 6 0V6.500a3 3 0 0 0-3-3zM5.500 11a6.500 6.500 0 0 0 13 0M12 17.500V21')}<span>Testar voz</span></button></div></div>
+          <button class="gravar-frase" id="auFalar">${ico('M12 3.500a3 3 0 0 0-3 3V11a3 3 0 0 0 6 0V6.500a3 3 0 0 0-3-3zM5.500 11a6.500 6.500 0 0 0 13 0M12 17.500V21')}<span>Gravar</span></button></div></div>
         <button class="btn au-seg pe" id="auSeg">${ult ? 'Jogar' : 'Seguinte'}</button>`;
       depois = () => {
         const o = document.getElementById('auOuvir');
@@ -4789,7 +4789,7 @@ const Sessao = {
     alvo.classList.add('on');
     Palco.folha(alvo, `
       <div class="lg-topo" style="padding-top:60px;">
-        <div class="lg-nome" style="font-size:20px;">Sessão aberta noutro aparelho</div>
+        <div class="lg-nome" style="font-size:20px;">A tua conta abriu noutro telemóvel</div>
         <p class="lg-lema">A tua conta foi aberta noutro telemóvel.<br>
           Só é possível usá-la num aparelho de cada vez.</p>
       </div>
@@ -6215,7 +6215,7 @@ const Estudo = {
     if(!n) return {tema:'Escolhe o teu nível', t:'Começar'};
     Licoes.nivel = n;
     const s = Licoes.temaSeguinte();
-    return s ? {seguir:s, tema:s.prova ? 'Passa de nível' : `${s.tema} · ${s.pos} de ${s.total}`, t:s.prova ? 'Fazer a prova final' : Jogo.estudouHoje() ? 'Mais uma' : 'Estudar agora'} : {tema:'Terminaste este nível', t:'Ver o percurso'};
+    return s ? {seguir:s, tema:s.prova ? 'Passa de nível' : `${s.tema} · ${s.pos} de ${s.total}`, t:s.prova ? 'Fazer a prova final' : Jogo.estudouHoje() ? 'Mais uma' : 'Estudar agora'} : {tema:'Terminaste este nível', t:'Ver as lições'};
   },
   agora(){
     if(!Rota.podeUsar()) return Rota.barrar();
@@ -6234,7 +6234,7 @@ const Estudo = {
       if(e.xpHoje < meta.xp) return ['Boa, já estudaste hoje!', `Faltam ${meta.xp - e.xpHoje} pontos para a tua meta.`];
       return ['Dia feito!', p && p.seguir ? `Amanhã: ${p.seguir.tema}.` : 'Volta amanhã para mais uma.'];
     }
-    if(e.folgaEm === Jogo.hoje() && e.sequencia) return ['A tua sequência está salva!', `Faltaste ontem, mas tinhas um dia de folga. Continuas com ${e.sequencia} ${e.sequencia === 1 ? 'dia' : 'dias'}.`];
+    if(e.folgaEm === Jogo.hoje() && e.sequencia) return ['Os teus dias estão salvos!', `Faltaste ontem, mas não voltaste ao zero. Continuas com ${e.sequencia} ${e.sequencia === 1 ? 'dia' : 'dias'}.`];
     if(p && p.aberta) return ['Ficaste a meio', 'Falta pouco para acabares esta lição.'];
     if(e.sequencia > 1) return [`${e.sequencia} dias seguidos`, 'Estuda hoje para não os perderes.'];
     if(e.ultimoDia && !e.sequencia) return ['Que bom teres voltado!', 'Cinco minutos chegam para recomeçar.'];
@@ -6534,9 +6534,9 @@ const CONQUISTAS = [
   {id:'falante',   c:'conversas', n:1, ic:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11h-8l-4.500 4v-4H4zM8.500 10.500h.01M12 10.500h.01M15.500 10.500h.01"/></svg>', nome:'Primeira conversa', d:'Falaste com a professora',             ver:e => e.conversas >= 1},
   {id:'escritor',  c:'escritas', n:1, ic:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.500L16 4.500l3.500 3.500-11 11zM13.500 7l3.500 3.500"/></svg>', nome:'Primeiro texto',    d:'Escreveste e foste corrigido',         ver:e => e.escritas >= 1},
   {id:'semana',    c:'sequencia', n:7, ic:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s5.500 4.500 5.500 10a5.500 5.500 0 0 1-11 0c0-2.200 1-3.800 2-5 .4 1.600 1.200 2.400 2 2.600C10.500 8 11 5 12 3z"/></svg>', nome:'Uma semana',        d:'7 dias seguidos a praticar',           ver:e => e.sequencia >= 7},
-  {id:'mes',       c:'sequencia', n:30, ic:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2.500 5 13.500h6l-1 8 8-11h-6z"/></svg>', nome:'Um mês',            d:'30 dias seguidos — impressionante',    ver:e => e.sequencia >= 30},
+  {id:'mes',       c:'sequencia', n:30, ic:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2.500 5 13.500h6l-1 8 8-11h-6z"/></svg>', nome:'Um mês',            d:'30 dias seguidos. Impressionante!',    ver:e => e.sequencia >= 30},
   {id:'mil',       c:'xp', n:1000, ic:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.500 4h11L21.500 9.500 12 20.500 2.500 9.500zM2.500 9.500h19M9 9.500l3 11 3-11"/></svg>', nome:'Mil pontos',            d:'Somaste 1000 pontos',                  ver:e => e.xp >= 1000},
-  {id:'perfeito',  c:'perfeitos', n:1, ic:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v6a5 5 0 0 1-10 0zM7 6H3.500c0 3.500 1.500 5 3.800 5M17 6h3.500c0 3.500-1.500 5-3.800 5M12 15v4M8 20.500h8"/></svg>', nome:'Sem falhar uma',    d:'100% num conjunto de exercícios',      ver:e => e.perfeitos >= 1}
+  {id:'perfeito',  c:'perfeitos', n:1, ic:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v6a5 5 0 0 1-10 0zM7 6H3.500c0 3.500 1.500 5 3.800 5M17 6h3.500c0 3.500-1.500 5-3.800 5M12 15v4M8 20.500h8"/></svg>', nome:'Sem falhar uma',    d:'Acertaste tudo num jogo',      ver:e => e.perfeitos >= 1}
 ];
 
 const METAS = [
@@ -6597,7 +6597,7 @@ const Jogo = {
   folgas(){ return Number.isInteger(this.e.folgas) ? Math.max(0, Math.min(2, this.e.folgas)) : 1; },
   folgaHTML(){
     const n = this.folgas();
-    return `<span class="folga"><i class="${n > 0 ? '' : 'fora'}"></i><i class="${n > 1 ? '' : 'fora'}"></i><span>${n ? (n === 1 ? 'Tens 1 folga: podes falhar um dia' : 'Tens 2 folgas: podes falhar dois dias') : 'Sem folgas. Ganhas uma a cada 5 dias'}</span></span>`;
+    return `<span class="folga"><i class="${n > 0 ? '' : 'fora'}"></i><i class="${n > 1 ? '' : 'fora'}"></i><span>${n ? (n === 1 ? 'Podes falhar 1 dia sem voltar ao zero' : 'Podes falhar 2 dias sem voltar ao zero') : 'Se falhares um dia, voltas ao zero'}</span></span>`;
   },
 
   metaAtual(){ return METAS.find(m => m.id === this.e.meta) || METAS[1]; },
@@ -6622,7 +6622,7 @@ const Jogo = {
     let extra = 0, aviso = '';
     if(this.e.ultimoDia !== h){
       this.e.sequencia++; this.e.ultimoDia = h;
-      if(this.e.sequencia % 5 === 0 && this.folgas() < 2){ this.e.folgas = this.folgas() + 1; aviso = 'Ganhaste um dia de folga!'; }
+      if(this.e.sequencia % 5 === 0 && this.folgas() < 2){ this.e.folgas = this.folgas() + 1; aviso = 'Boa! Agora podes falhar 1 dia sem voltar ao zero.'; }
     }
     this.e.dias = (this.e.dias || []).filter(d => d !== h).slice(-400).concat(h);
 
@@ -7036,7 +7036,7 @@ const Boas = {
     const larga = () => { try{ localStorage.removeItem('linguai:amigo'); }catch(e){} };
     if(r.cod !== 200){ larga(); if(r.ja) Toast.mostrar(`Já estudas com ${r.nome}.`); return; }
     if(!this.livre()) return;
-    const sim = await Pop.abrir({cor:'#FFD12E', t:`Estudar com ${escHTML(r.nome)}?`, d:'Cada dia em que os dois estudam conta. Quem faltar parte a sequência.', sim:'Sim, vamos juntos', faz:async () => {
+    const sim = await Pop.abrir({cor:'#FFD12E', t:`Estudar com ${escHTML(r.nome)}?`, d:'Conta cada dia em que os dois estudam. Se um faltar, volta ao zero.', sim:'Sim, vamos juntos', faz:async () => {
       const x = await Rede.noutra(Avisos.FN, 'amigo_aceitar', {codigo:c}).catch(() => ({}));
       Toast.mostrar(x.cod === 200 ? `Combinado! Tu e ${x.nome} começam hoje.` : x.cheio ? 'Já não há lugar: cada pessoa pode ter 5 amigos.' : 'Não consegui ligar-vos. Abre o convite outra vez.');
       if(x.cod === 200) Amigos.buscar();
@@ -7390,7 +7390,7 @@ const Login = {
       </div>
       <div id="nsErro" class="pg-erro" style="display:none;"></div>
       <button class="btn" id="nsGuardar" style="margin-top:20px;">Guardar e entrar</button>
-      <div class="lg-fundo"><button class="lg-troca" id="nsSair">Voltar ao início de sessão</button></div>`, {cor:'#B9DC3A', fala:'Quase lá!'});
+      <div class="lg-fundo"><button class="lg-troca" id="nsSair">Voltar a entrar</button></div>`, {cor:'#B9DC3A', fala:'Quase lá!'});
 
     const limparUrl = () => { try{ history.replaceState(null, '', location.pathname); }catch(e){} };
     const campo = document.getElementById('nsSenha');
@@ -7902,7 +7902,7 @@ const Conversa = {
       `<div class="cv-sugestao">
         <div style="font-weight:600;margin-bottom:4px;">Já falaste bastante</div>
         ${motivo ? `<div style="font-size:12.5px;color:var(--texto-suave);line-height:1.5;">${motivo}</div>` : ''}
-        <button class="btn" id="cvFecharJa" style="margin-top:12px;">Ver a minha avaliação</button>
+        <button class="btn" id="cvFecharJa" style="margin-top:12px;">Ver como me saí</button>
       </div>`);
     fio.scrollTop = fio.scrollHeight;
     document.getElementById('cvFecharJa').onclick = () => this.terminar();
@@ -7930,7 +7930,7 @@ const Conversa = {
     const xp = Jogo.premiar('conversa', {pontuacao});
     Estatisticas.registar('conversa');
     Historico.registar({tipo:'conversa', titulo:this.tema, pontuacao:pontuacao || undefined,
-                        detalhe:this.historico.length + ' trocas'});
+                        detalhe:this.historico.length + ' falas'});
     document.getElementById('v-modulo').innerHTML = `
       <div class="xf"><div class="xf-cab">${Mascote.svg(pontuacao ? Mascote.nota(pontuacao) : 'feliz')}<div><h1>${pontuacao && pontuacao < 50 ? 'Foi um bom treino!' : 'Boa conversa!'}</h1><p>${this.tema} · ${this.historico.length} falas</p></div></div>
       <div class="xf-xp"><b>${pontuacao || '+' + xp}</b><span>${pontuacao ? 'de 100' : 'pontos'}</span></div></div>
@@ -8788,7 +8788,7 @@ const Tradutor = {
       if(this.fluxo) this.fluxo.getTracks().forEach(t => t.stop());
       this.aGravar = false;
       b.classList.remove('a-gravar');
-      dica.textContent = 'A transcrever…';
+      dica.textContent = 'A escrever o que disseste…';
       return;
     }
 
@@ -8818,7 +8818,7 @@ const Tradutor = {
       const r = await Rede.correr('transcrever', {audio_base64:base64});
       document.getElementById('trTexto').value = r.texto || '';
       dica.textContent = '';
-    }catch(e){ dica.textContent = 'Não consegui transcrever.'; }
+    }catch(e){ dica.textContent = 'Não percebi o que disseste. Tenta outra vez.'; }
   },
 
   async traduzir(botao){
