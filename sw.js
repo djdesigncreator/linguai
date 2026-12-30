@@ -33,7 +33,7 @@ self.addEventListener('fetch', ev => {
   if (url.pathname.includes('/push/') || url.pathname.endsWith('/cartao.html')) return;
 
   // As imagens do vocabulário nunca mudam: guardam-se e reaproveitam-se
-  if (url.pathname.includes('/vocabulario/')) {
+  if (url.pathname.includes('/vocabulario/') || url.pathname.includes('/img/')) {
     ev.respondWith(
       caches.match(pedido).then(guardado =>
         guardado || fetch(pedido).then(r => {
