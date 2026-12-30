@@ -1,4 +1,4 @@
-<!-- LINGUAI-VERSAO-90 · imagens dentro das lições · live -->
+<!-- LINGUAI-VERSAO-91 · caminho com imagens e presentes, jogo dos 60 segundos · live -->
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -1590,6 +1590,38 @@ input,textarea,[contenteditable],.asst-bolha,#trSaida,.tv-seg,.cv-fala-t,.es-cor
 .escolha .cat-n{display:flex;align-items:center;gap:13px;}.escolha .cat-n img{width:38px;height:38px;object-fit:contain;}
 @media (max-height:660px){.xg{height:108px;border-radius:22px;}.xe-q.q-figura .masc,.xe-q.q-nome .masc{width:58px;}.xe-q.q-figura .xe-t,.xe-q.q-nome .xe-t{min-height:56px;}}
 @media (prefers-reduced-motion:reduce){.xg,.xe-fig,.au-fig{animation:none!important;}}
+.cm{position:relative;padding:4px 14px 10px;animation:flCresce .3s cubic-bezier(.3,1.200,.45,1);transform-origin:top;}
+.cm-l{position:absolute;left:14px;top:4px;width:140px;height:552px;overflow:visible;fill:none;stroke-linecap:round;}
+.cm-l path{stroke:#fff;stroke-width:10;}.cm-l .f{stroke:var(--indigo);}
+.cm-b{position:relative;display:flex;align-items:center;gap:13px;width:100%;height:92px;padding-left:var(--x);text-align:left;color:var(--indigo);font-size:17px;font-weight:700;line-height:1.25;transition:transform .15s;}
+.cm-b:active{transform:scale(.97);}
+.cm-n{position:relative;width:74px;height:74px;flex:0 0 auto;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 5px 0 rgba(10,10,74,.16);}
+.cm-n img{width:50px;height:50px;object-fit:contain;}
+.cm-n svg{position:absolute;right:-5px;bottom:-4px;width:29px;height:29px;border-radius:50%;background:var(--indigo);padding:5px;fill:none;stroke:var(--verde);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;}
+.cm-b.ok .cm-n{background:var(--verde);}
+.cm-b.eu .cm-n{width:84px;height:84px;margin:0 -5px;background:var(--indigo);box-shadow:0 0 0 5px #fff,0 5px 0 5px rgba(10,10,74,.16);}
+.cm-b.eu .cm-n img{width:58px;height:58px;animation:cmPula 1.800s ease-in-out infinite;}
+.cm-b.eu > span{font-size:18px;}
+.cm-b span{flex:1;min-width:0;}.cm-b u{display:table;text-decoration:none;margin-top:6px;background:var(--indigo);color:var(--verde);border-radius:999px;padding:8px 16px;font-size:15px;font-weight:700;}
+.cm-b small{display:block;font-size:14px;font-weight:500;margin-top:2px;}
+.cm-b.pres .cm-n{border-radius:24px;}.cm-b.pres.fechado .cm-n img{opacity:.42;}
+.cm-b.pres.abre .cm-n{background:var(--indigo);}.cm-b.pres.abre .cm-n img{animation:cmPula 1s ease-in-out infinite;}
+@keyframes cmPula{0%,100%{transform:none}40%{transform:translateY(-5px) rotate(-5deg)}70%{transform:translateY(0) rotate(4deg)}}
+.pop-img{display:block;width:112px;height:112px;margin:0 auto;}
+.p-relampago{background:#2FBF8F;}@media (max-width:349px){.hoje-b .hj-img{display:none;}.gu>b{font-size:15px;}.gu .masc{width:34px;}.gu{gap:8px;}.gu-s,.gu-n{padding:0 13px;}}
+.cn-voc i img{width:58px;height:58px;object-fit:contain;}
+.hoje-b .hj-img{width:44px;height:44px;flex:0 0 auto;object-fit:contain;margin-right:11px;}
+.rl .xe-q{padding:16px 20px 18px;display:flex;align-items:center;justify-content:center;min-height:104px;animation:none;--q:#FFD12E;}
+.rl .xe-f{margin:0;text-align:center;font-size:clamp(30px,9vw,40px);animation:pulo .25s cubic-bezier(.3,1.700,.5,1);}
+.rl .xe-barra i{transition:width .12s linear;}.rl.quase .xe-barra i{background:var(--fogo);}
+.rl .xg{animation-duration:.22s;height:clamp(120px,24dvh,190px);}
+.rl-n{min-width:52px;text-align:center;font-family:'Outfit',system-ui,sans-serif;font-weight:800;font-size:24px;}
+.rl-n.sobe{animation:pulo .25s cubic-bezier(.3,1.900,.5,1);}
+.rl-abre{display:flex;flex-direction:column;align-items:center;text-align:center;padding:26px 20px 24px;border-radius:32px;background:#FFD12E;color:var(--indigo);margin-bottom:12px;}
+.rl-abre img{width:132px;height:132px;animation:cmPula 1.200s ease-in-out infinite;}.rl-abre h1{margin:12px 0 4px;}.rl-abre p{font-size:17px;font-weight:500;}
+.rl-abre b{margin-top:12px;background:rgba(255,255,255,.55);border-radius:999px;padding:8px 16px;font-size:15.500px;}
+@media (max-height:600px){.rl .xe-q{min-height:80px;padding:10px 16px;}.rl-abre img{width:96px;height:96px;}}
+@media (prefers-reduced-motion:reduce){.cm,.cm-b *,.rl *,.rl-abre img{animation:none!important;}}
 </style>
 </head>
 <body>
@@ -1685,7 +1717,7 @@ try{ if(localStorage.getItem('linguai:token') && !sessionStorage.getItem('lingua
    │  Resend) estão nos segredos das Edge Functions.        │
    └────────────────────────────────────────────────────────┘ */
 // Aparece no fundo do ecrã de entrada, para se saber que versão está aberta
-const VERSAO_APP = '90';
+const VERSAO_APP = '91';
 
 const CFG = {
   google:true,         // entrada com Google (função linguai-google)
@@ -1981,6 +2013,7 @@ const EXTRA_PT = {
 };
 Object.assign(RESERVA, {v77_0:"Instala a Linguai", v77_1:"Instalar agora", v77_2:"Fica no teu telemóvel, como o WhatsApp. Abre mais depressa e gasta menos dados.", v77_3:"Ativa as notificações", v77_4:"Ativar notificações", v77_5:"Lembramos-te da lição às 18h e avisamos quando um amigo estiver à tua espera.", v77_6:"Agora não", v77_7:"Percebi", v77_8:"Estudar com amigos", v77_9:"Convida alguém. Cada dia em que os dois estudam conta, e um puxa pelo outro.", v77_10:"Convidar um amigo", v77_11:"Convidar outro amigo", v77_12:"Hoje já estudaram os dois", v77_13:"Hoje ainda ninguém estudou", v77_14:"Avisar", v77_15:"Avisado", v77_16:"Diz em voz alta", v77_17:"Não posso falar agora", v77_18:"Tenta mais uma vez, devagar.", v77_19:"Difícil, não é? Voltamos a ela já a seguir.", v77_20:"Ouve uma história", v77_21:"Conta cada dia em que os dois estudam. Se um faltar, volta ao zero.", v77_22:"Sim, vamos juntos"});
 Object.assign(RESERVA, {v75_0:"Saltar a lição", v75_1:"A abrir a tua primeira lição…", v75_2:"Continuar com Google", v75_3:"Usar o meu email", v75_4:"ou com o teu email", v75_5:"Aprendeste 3 frases. Cria a conta para guardares os teus pontos e continuares.", v75_6:"Tenta outra vez", v75_7:"Porquê?", v75_8:"Partilhar o meu dia", v75_9:"Boa! Agora podes falhar 1 dia sem voltar ao zero.", v75_10:"A folga salvou-te!", v75_11:"Podes falhar 1 dia sem voltar ao zero", v75_12:"Podes falhar 2 dias sem voltar ao zero", v75_13:"Se falhares um dia, voltas ao zero", v75_14:"Como queres pagar?", v75_15:"Toca num para abrir o pagamento.", v75_16:"Último usado", v75_17:"O pagamento não abriu. Tenta outra vez.", v75_18:"Estás sem internet. Liga os dados e tenta outra vez."});
+Object.assign(RESERVA, {p_relampago:'60 segundos', p_relampago_d:'Quantas imagens acertas num minuto?', v91_0:"Abre o teu presente", v91_1:"Faz as 5 lições e ganhas um presente", v91_2:"Presente aberto", v91_3:"Ganhaste 40 pontos!", v91_4:"Fizeste as 5 lições desta parte. Continua assim!", v91_5:"Boa!", v91_6:"60 segundos", v91_7:"Quantas imagens acertas num minuto?", v91_8:"Lê a palavra e toca na imagem certa. Quantas consegues num minuto?", v91_9:"Começar", v91_10:"Jogar outra vez", v91_11:"Desafiar um amigo", v91_12:"Terminar", v91_13:"Novo recorde!", v91_14:"Tempo!", v91_15:"Para rever", v91_16:"certas num minuto", v91_17:"Joga os 60 segundos", v91_18:"As imagens não chegaram. Verifica a internet e tenta outra vez."});
 Object.assign(RESERVA, {v90_0:"Qual é a imagem?", v90_1:"Toca na imagem certa.", v90_2:"Toca no altifalante para ouvir outra vez. Depois escolhe a imagem.", v90_3:"Comida", v90_4:"Bebidas", v90_5:"Fruta e legumes", v90_6:"Animais", v90_7:"Roupa", v90_8:"Família", v90_9:"Corpo", v90_10:"Tempo e natureza", v90_11:"Transportes", v90_12:"Escola", v90_13:"Desporto e festa", v90_14:"Telemóvel e aparelhos", v90_15:"Dinheiro e compras", v90_16:"Lugares", v90_17:"Saúde", v90_18:"O que sentimos", v90_19:"Cores", v90_20:"Horas", v90_21:"Números"});
 Object.assign(RESERVA, {v89_0:"Línguas de Moçambique", v89_1:"8 lições, ainda sem voz", v89_2:"A seguir", v89_3:"Rever as lições"});
 Object.assign(RESERVA, {v87_0:"Ouve a frase", v87_1:"Toca em Ouvir", v87_2:"Agora diz tu, em voz alta", v87_3:"Já disse em voz alta", v87_4:"Já disse. Vamos jogar", v87_5:"Lê assim:", v87_6:"Gravar", v87_7:"8 frases e um jogo. 5 minutos.", v87_8:"Sem som? Sobe o volume do telemóvel."});
@@ -2351,6 +2384,7 @@ const ICONES = {
 
 const PRATICAS = [
   {id:'percurso', cls:'p-percurso', cor:'#0E7C86', k:'p_percurso', ic:'<path d="M5 20V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v14"/><path d="M9 8h6M9 12h6M9 16h3"/>'},
+  {id:'relampago', cls:'p-relampago', cor:'#0A0A4A', k:'p_relampago', ic:'<circle cx="12" cy="13.500" r="7.500"/><path d="M12 13.500V9.500M9.500 2.500h5M12 2.500V6M18.500 6.500 20 8"/>'},
   {id:'licoes',   cls:'p-licoes',   cor:'#6B5AD6', k:'p_licoes',  ic:'<path d="M3 5h7a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H3zM21 5h-7a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h7z"/>'},
   {id:'historias', cls:'p-historias', cor:'#0A0A4A', k:'p_historias', ic:'<path d="M4 5h11a3 3 0 0 1 3 3v3a3 3 0 0 1-3 3H9l-4 3.500V14a2 2 0 0 1-1-2z"/><path d="M20 11v6a2 2 0 0 1-2 2h-6"/>'},
   {id:'conversa', cls:'p-conversa', cor:'#2E8F66', k:'p_conversa', ic:'<rect x="3" y="4.5" width="18" height="13" rx="3"/><path d="m8 20.5 3-3h3"/>'},
@@ -2657,6 +2691,7 @@ const Rota = {
       verbos:  () => Verbos.abrir(),
       traduz:  () => Tradutor.abrir(),
       vocab:   () => Vocabulario.abrir(),
+      relampago:() => Relampago.abrir(),
       conversa:() => Conversa.abrir(),
       historias:() => Historias.abrir(),
       terra:   () => Terra.abrir()
@@ -4571,12 +4606,37 @@ const ROTA = {
     ["Debater","Argumentar sobre temas difíceis.",[8,6,44,38,59]]]
 };
 
+// A imagem de cada lição do caminho, pela mesma ordem da ROTA
+const ROTA_IMG = {"Iniciante":[["waving-hand","man-raising-hand","victory-hand","folded-hands","red-question-mark"],["old-woman","man-mechanic","busts-in-silhouette","red-heart","smiling-face-with-heart-eyes"],["keycap-1","keycap-10","dollar-banknote","alarm-clock","calendar"],["hot-beverage","basket","fork-and-knife-with-plate","banana","t-shirt"],["motorcycle","world-map","cityscape","bus","sun-behind-rain-cloud"],["toothbrush","house","mobile-phone","stethoscope","party-popper"]],"Intermédio":[["handshake","soccer-ball","open-book","guitar","woman"],["clinking-glasses","beach-with-umbrella","balloon","three-oclock","briefcase"],["airplane","bed","compass","cooking","star"],["wrench","receipt","ambulance","raising-hands","bouquet"],["identification-card","office-building","telephone","e-mail","necktie"],["speech-balloon","clapper-board","money-bag","house-with-garden","newspaper"]],"Avançado":[["megaphone","handshake","shield","balance-scale","memo"],["microphone","bar-chart","open-book","chart-increasing","scroll"],["clipboard","compass","check-mark-button","fire","rocket"],["newspaper","globe-showing-europe-africa","robot","coin","light-bulb"],["top-hat","owl","face-with-tears-of-joy","long-drum","globe-with-meridians"],["thinking-face","classical-building","hourglass-not-done","graduation-cap","crystal-ball"]]};
 const Caminho = {
   aberta:-1, CORES:['#FFD12E','#7FC8FF','#FF7262','#C2A8FF','#2FBF8F','#FF9F1C'],
   banco(n){ const b = TEMAS[Estado.origem] || TEMAS.pt; return b[n] || b.Iniciante; },
   unidades(n){ const b = this.banco(n); return (ROTA[n] || ROTA.Iniciante).map(([t, d, ix]) => ({t, d, temas:ix.map(i => b[i])})); },
   temas(n){ return this.unidades(n).flatMap(u => u.temas); },
   outros(n){ const c = new Set(this.temas(n)); return this.banco(n).filter(x => !c.has(x)); },
+  // A imagem de uma lição (vazio se o tema não for do caminho)
+  figura(n, tema){ const i = this.temas(n).indexOf(tema); return i < 0 ? '' : ((ROTA_IMG[n] || [])[Math.floor(i / 5)] || [])[i % 5] || ''; },
+  X:[0, 36, 58, 36, 0, 30], PREMIO:40,
+  chave(n, i){ return [Estado.destino, n, i].join('|'); },
+  aberto(n, i){ return (Jogo.e.presentes || []).includes(this.chave(n, i)); },
+  // A parte aberta: um caminho com a imagem de cada lição e um presente no fim
+  mapa(n, i, u, f, prox, visto){
+    const X = this.X, p = k => [X[k] + 37, k * 92 + 46], k5 = u.temas.filter(x => f.has(x)).length;
+    const troco = k => { const [a, b] = p(k), [c, d] = p(k + 1); return `<path class="${f.has(u.temas[k]) ? 'f' : ''}" d="M${a} ${b}C${a} ${b + 46} ${c} ${d - 46} ${c} ${d}"/>`; };
+    const est = this.aberto(n, i) ? 'ok' : k5 === 5 ? 'abre' : 'fechado';
+    return `<div class="cm"><svg class="cm-l" aria-hidden="true">${[0,1,2,3,4].map(troco).sort((a, b) => a.includes('"f"') - b.includes('"f"')).join('')}</svg>
+      ${u.temas.map((x, k) => `<button class="cm-b cu-b2 ${f.has(x) ? 'ok' : x === prox ? 'eu' : ''}" data-tema="${escHTML(x)}" style="--x:${X[k]}px"><i class="cm-n"><img src="${Figuras.url(ROTA_IMG[n][i][k])}" alt="">${f.has(x) ? visto : ''}</i><span>${x}${x === prox ? '<u>Começar</u>' : ''}</span></button>`).join('')}
+      <button class="cm-b pres ${est}" id="caPres" data-p="${i}" style="--x:${X[5]}px"><i class="cm-n"><img src="${Figuras.url('wrapped-gift')}" alt="">${est === 'ok' ? visto : ''}</i><span>${est === 'ok' ? 'Presente aberto' : est === 'abre' ? 'Abre o teu presente' : 'Faz as 5 lições e ganhas um presente'}</span></button></div>`;
+  },
+  async presente(n, i){
+    if(this.aberto(n, i)) return;
+    if(!document.querySelector('#caPres.abre')) return Som.toque();
+    Jogo.e.presentes = [...(Jogo.e.presentes || []), this.chave(n, i)];
+    Jogo.verificarDia(); Jogo.e.xp += this.PREMIO; Jogo.e.xpHoje += this.PREMIO; Jogo.guardar();
+    this.abrir();
+    setTimeout(() => { Som.festa(); Mascote.festa(innerWidth / 2, innerHeight / 3); }, 200);
+    await Pop.abrir({t:`Ganhaste ${this.PREMIO} pontos!`, d:'Fizeste as 5 lições desta parte. Continua assim!', cor:'#FFD12E', cara:'feliz', nao:'Boa!'});
+  },
   unidadeDe(n, tema){ return this.unidades(n).findIndex(u => u.temas.includes(tema)); },
   feitas(n){ const f = new Set(Feitos.lista(n)); return this.temas(n).filter(x => f.has(x)).length; },
   provas(){ try{ return JSON.parse(localStorage.getItem('linguai:provas') || '{}') || {}; }catch(e){ return {}; } },
@@ -4600,11 +4660,13 @@ const Caminho = {
       ${us.map((u, i) => { const k = u.temas.filter(x => f.has(x)).length, on = i === this.aberta;
         return `<section class="cu ${on ? 'on' : ''} ${k === 5 ? 'fim' : ''}" style="--c:${this.CORES[i]}">
           <button class="cu-t" data-u="${i}" aria-expanded="${on}"><i>${k === 5 ? visto : i + 1}</i><span><b>${u.t}</b><small>${u.d}</small></span><em>${k}/5</em></button>
-          ${on ? `<div class="cu-l">${u.temas.map(x => `<button class="cu-b ${f.has(x) ? 'ok' : x === prox ? 'eu' : ''}" data-tema="${escHTML(x)}"><i>${f.has(x) ? visto : ''}</i><span>${x}</span>${x === prox ? '<u>Começar</u>' : ''}</button>`).join('')}</div>` : ''}</section>`; }).join('')}
+          ${on ? this.mapa(n, i, u, f, prox, visto) : ''}</section>`; }).join('')}
       <button class="ca-prova ${ja >= this.MIN ? 'on' : ''}" id="caProva"><b>Prova final</b><span>${pv ? `Passaste com ${pv.pct}%. Podes repetir.` : ja >= this.MIN ? '15 perguntas. Com 80% passas de nível.' : `Abre quando fizeres ${this.MIN} lições.`}</span></button>
       <button class="btn btn-calmo" id="caMais" style="margin-top:10px;">Escolher outros temas</button>`;
     window.scrollTo(0, 0);
     document.getElementById('caSair').onclick = () => Rota.ir('praticar');
+    const pr = document.getElementById('caPres'); if(pr) pr.onclick = () => this.presente(n, Number(pr.dataset.p));
+    const eu = alvo.querySelector('.cm-b.eu'), fundo = eu ? eu.parentElement.getBoundingClientRect().top + ([...eu.parentElement.querySelectorAll('.cm-b')].indexOf(eu) + 1) * 92 : 0; if(fundo > innerHeight - 40) window.scrollTo(0, fundo - innerHeight + 60);      // a lição a fazer fica sempre à vista
     document.getElementById('caNivel').onclick = () => Licoes.verNiveis(() => { this.aberta = -1; this.abrir(); });
     document.getElementById('caMais').onclick = () => { Licoes.pagina = 0; Licoes.verTemas(); };
     document.getElementById('caProva').onclick = () => ja >= this.MIN ? this.fazerProva() : Toast.mostrar(`Faltam ${this.MIN - ja} lições para a prova.`);
@@ -6181,12 +6243,14 @@ const Missoes = {
   PREMIO:30, SEMANA:50,
   // Uma de cada, a terceira roda com o dia
   lista(){
-    const extra = [
+    const roda = [
       {id:'vocabulario', n:'Vê palavras com imagens', ir:'vocab'},
       {id:'conversa',    n:'Fala com a professora',   ir:'conversa'},
       {id:'escrita',     n:'Escreve um texto curto',  ir:'escrita'},
+      {id:'relampago',   n:'Joga os 60 segundos',     ir:'relampago'},
       {id:'historia',    n:'Ouve uma história',       ir:'historias'}
-    ][new Date().getDate() % (Estado.origem === 'pt' ? 4 : 3)];
+    ].filter(x => x.id === 'historia' ? Estado.origem === 'pt' : x.id !== 'relampago' || Relampago.ha());
+    const extra = roda[new Date().getDate() % roda.length];
     // Quando há frases à espera de revisão, a revisão passa à frente
     const f = Jogo.e.fez && Jogo.e.fez.dia === Jogo.hoje() ? Jogo.e.fez : {};
     return [{id:'exercicio', n:'Faz uma lição', ir:''}, f.revisao || Memoria.hoje() > 3 ? {id:'revisao', n:'Revê o que já aprendeste', ir:'rever'} : {id:'gravacao', n:'Grava a tua voz', ir:'voz'}, extra];
@@ -6333,7 +6397,7 @@ const Estudo = {
     const feito = Jogo.estudouHoje(), tt = !Rota.podeUsar() ? 'Continuar' : !feito ? p.t : p.aberta ? 'Acabar a lição' : p.t === 'Mais uma' ? 'Fazer mais uma' : p.t;
     return `<div class="hoje curto ${feito ? 'feito' : ''}"><div class="hoje-l">${Leque.svg()}</div>
       <h2>${r[0]}</h2><p>${r[1]}</p>
-      <button class="hoje-b" id="btnEstudar"><span><b>${tt}</b><small>${p.tema.split(' · ')[0]}</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6.500 6.500 6.500-6.500 6.500"/></svg></button></div>`;
+      <button class="hoje-b" id="btnEstudar">${(g => g ? `<img class="hj-img" src="${Figuras.url(g)}" alt="" onerror="this.remove()">` : '')(Caminho.figura(this.nivel() || 'Iniciante', p.tema.split(' · ')[0]))}<span><b>${tt}</b><small>${p.tema.split(' · ')[0]}</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6.500 6.500 6.500-6.500 6.500"/></svg></button></div>`;
   }
 };
 
@@ -6575,7 +6639,8 @@ const Baralho = {
       conversa:`<div class="cn cn-conv"><span class="a">${la}!</span><span class="b"><i></i><i></i><i></i></span><span class="c">${la}!</span></div>`,
       verbos:`<div class="cn cn-verb"><span>eu</span><em><b>falo</b><b>falei</b><b>falarei</b><b>falo</b></em></div>`,
       escrita:`<div class="cn cn-esc"><span>Eu <s>gosta</s> <b>gosto</b> de ler</span></div>`,
-      vocab:`<div class="cn cn-voc"><i><svg viewBox="0 0 24 24"><path d="M4 11.500 12 5l8 6.500V20H4zM10 20v-5h4v5"/></svg></i><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.200"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.700 5.700l1.400 1.400M16.900 16.900l1.400 1.400M18.300 5.700l-1.400 1.400M7.100 16.900l-1.400 1.400"/></svg></i><i><svg viewBox="0 0 24 24"><path d="M12 8c-2-2.500-7-1.500-7 3.500 0 5 4 9 5.500 9 .8 0 1-.5 1.500-.5s.7.500 1.500.500c1.500 0 5.500-4 5.500-9 0-5-5-6-7-3.500zM12 8c0-2 1-4 3-4.500"/></svg></i></div>`,
+      vocab:`<div class="cn cn-voc">${['house','sun','red-apple'].map(f => `<i><img src="${Figuras.url(f)}" alt=""></i>`).join('')}</div>`,
+      relampago:`<div class="cn cn-voc">${['lion','stopwatch','mango'].map(f => `<i><img src="${Figuras.url(f)}" alt=""></i>`).join('')}</div>`,
       terra:`<div class="cn cn-ter">${Terra.faixa()}<em><b>Avuxeni</b><b>Khanimambo</b><b>Hoyo-hoyo</b><b>Avuxeni</b></em></div>`,
       traduz:`<div class="cn cn-trad"><span>${ca}</span><em>${[1,2,3,4,5,6,7].map(i => `<i style="--n:${i}"></i>`).join('')}</em><b>${la}</b></div>`
     }[id] || '';
@@ -6583,7 +6648,7 @@ const Baralho = {
 
   pintar(raiz){
     const ab = this.aberto();
-    raiz.innerHTML = `<div class="ba-m">${PRATICAS.filter(p => p.id !== 'historias' || Estado.origem === 'pt').map((p, i) => `
+    raiz.innerHTML = `<div class="ba-m">${PRATICAS.filter(p => p.id === 'historias' ? Estado.origem === 'pt' : p.id !== 'relampago' || Relampago.ha()).map((p, i) => `
       <section class="bc ${p.cls} ${p.id === ab ? 'on' : ''}" data-card="${p.id}" style="--i:${i};z-index:${i + 1}">
         <button class="bc-t" aria-expanded="${p.id === ab}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${p.ic}</svg><span>${t(p.k)}</span></button>
         <div class="bc-d" ${p.id === ab ? '' : 'inert'}><p>${t(p.k + '_d')}</p><div data-conteudo>${this.cena(p.id)}</div>
@@ -6704,6 +6769,7 @@ const Jogo = {
     else if(tipo === 'escrita'){    xp = XP_POR.escrita;  this.e.escritas++; }
     else if(tipo === 'vocabulario') xp = XP_POR.vocabulario;
     else if(tipo === 'historia')    xp = XP_POR.historia;
+    else if(tipo === 'relampago')   xp = Math.min(20, dados.acertos);
 
     // Sequência: conta o dia assim que há atividade
     const h = this.hoje();
@@ -8222,6 +8288,95 @@ const Figuras = {
 };
 const quieto = window.requestIdleCallback || (f => setTimeout(f, 600));
 quieto(() => Figuras.carregar().catch(() => {}));
+
+/* ══ 60 SEGUNDOS ══ uma palavra, quatro imagens, um minuto. O recorde fica guardado e desafia-se um amigo. */
+const Relampago = {
+  SEG:60, vez:0,
+  ha(){ return Figuras.LING.includes(Estado.destino) && Figuras.LING.includes(Estado.origem); },
+  recorde(){ return (Jogo.e.recorde60 || {})[Estado.destino] || 0; },
+  parar(){ clearInterval(this.rel); this.vez++; Vozes.calar(); document.body.classList.remove('em-exercicio'); },
+  abrir(){
+    if(!Rota.podeUsar()) return Rota.barrar();
+    this.parar(); Rota.mostrarModulo(); Terra.muda = false;
+    const r = this.recorde();
+    document.getElementById('v-modulo').innerHTML = `<button class="voltar" id="rlSair">← ${t('voltar')}</button>
+      <div class="rl-abre"><img src="${Figuras.url('stopwatch')}" alt=""><h1>60 segundos</h1><p>Lê a palavra e toca na imagem certa. Quantas consegues num minuto?</p>${r ? `<b>O teu recorde: ${r}</b>` : ''}</div>
+      <button class="btn" id="rlVai">Começar</button>`;
+    window.scrollTo(0, 0);
+    document.getElementById('rlSair').onclick = () => Rota.ir('praticar');
+    document.getElementById('rlVai').onclick = e => { e.currentTarget.disabled = true; Som.toque(); this.jogar(); };
+    Figuras.carregar().then(() => this.preparar()).catch(() => {});
+  },
+  // Mantém sempre perguntas prontas à frente, com as imagens já no telemóvel
+  preparar(){
+    if(!Figuras.sim()) return;
+    this.saco = this.saco && this.saco.length > 9 ? this.saco : Exercicios.baralhar(Figuras.banco.filter(o => o.c !== 'horas'));
+    this.fila = this.fila || [];
+    while(this.fila.length < 6) this.fila.push(Figuras.exercicio(this.saco.pop(), 'figura'));
+  },
+  async jogar(){
+    const vez = ++this.vez; this.saco = null; this.fila = [];
+    try{ await Figuras.carregar(); }catch(e){}
+    this.preparar();
+    for(let i = 0; i < 50 && !(this.fila[0] && Figuras.boa(this.fila[0]) && Figuras.boa(this.fila[1])); i++) await new Promise(r => setTimeout(r, 100));
+    if(vez !== this.vez || Estado.vista !== 'modulo') return;
+    if(!this.fila.some(e => Figuras.boa(e))){ this.abrir(); return Toast.mostrar('As imagens não chegaram. Verifica a internet e tenta outra vez.'); }
+    this.n = 0; this.feitas = 0; this.falhas = []; this.resta = this.SEG * 1000;
+    const alvo = document.getElementById('v-modulo');
+    alvo.innerHTML = `<div class="xe rl" data-sem-gesto><div class="xe-topo"><button class="ex-sair" id="rlX" aria-label="Sair"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <div class="xe-barra"><i style="width:100%"></i></div><span class="rl-n" id="rlN">0</span></div>
+      <div class="xe-q"><div class="xe-f" id="rlP" data-conteudo></div></div><div class="xo x-figura" id="rlO" data-conteudo></div></div>`;
+    document.body.classList.add('em-exercicio'); window.scrollTo(0, 0);
+    document.getElementById('rlX').onclick = () => this.abrir();
+    const caixa = alvo.querySelector('.rl'), barra = caixa.querySelector('.xe-barra i'); let antes = performance.now();
+    this.rel = setInterval(() => {
+      if(!caixa.isConnected){ clearInterval(this.rel); this.vez++; return; }
+      const a = performance.now(); this.resta -= Math.min(300, a - antes); antes = a;      // com a app escondida, o tempo pára
+      barra.style.width = Math.max(0, this.resta / this.SEG / 10) + '%'; caixa.classList.toggle('quase', this.resta < 1e4);
+      if(this.resta <= 0) this.fim();
+    }, 100);
+    this.seguinte();
+  },
+  seguinte(){
+    this.preparar();
+    let k = this.fila.findIndex(e => Figuras.boa(e)); if(k < 0) return void setTimeout((v => () => v === this.vez && this.seguinte())(this.vez), 150);
+    const e = this.e = this.fila.splice(k, 1)[0], vez = this.vez; this.preparar();
+    document.getElementById('rlP').outerHTML = `<div class="xe-f" id="rlP" data-conteudo>${escHTML(e.alvo)}</div>`;
+    const O = document.getElementById('rlO'); O.innerHTML = Figuras.cartas(e); Licoes.falar(e.alvo);
+    O.querySelectorAll('.xg').forEach(b => b.onclick = () => {
+      if(this.e !== e || this.resta <= 0) return;
+      this.e = null; this.feitas++;
+      const certo = e.opcoes[b.dataset.op] === e.certo;
+      O.querySelectorAll('.xg').forEach((x, i) => x.classList.add(e.opcoes[i] === e.certo ? 'op-certa' : x === b ? 'op-errada' : 'op-fora'));
+      if(certo){ this.n++; const n = document.getElementById('rlN'); n.textContent = this.n; n.classList.remove('sobe'); void n.offsetWidth; n.classList.add('sobe'); Som.certo(this.n % 8); Gestos.vibrar(12); }
+      else{ this.falhas.push(e); Som.errado(); Gestos.vibrar([30, 50, 30]); }
+      setTimeout(() => { if(vez === this.vez) this.seguinte(); }, certo ? 230 : 850);
+    });
+  },
+  fim(){
+    this.parar();
+    const n = this.n, velho = this.recorde(), novo = n > velho;
+    if(novo) Jogo.e.recorde60 = {...(Jogo.e.recorde60 || {}), [Estado.destino]:n};
+    const xp = n ? Jogo.premiar('relampago', {acertos:n, total:Math.max(1, this.feitas)}) : 0;
+    Figuras.marcar(this.falhas.map(e => e.fig));
+    document.getElementById('v-modulo').innerHTML = `<div class="xf">
+      <div class="xf-cab">${Mascote.svg(n ? 'feliz' : 'aflito')}<div><h1>${novo && velho ? 'Novo recorde!' : 'Tempo!'}</h1><p>${xp ? `+${xp} pontos` : ''}${velho && !novo ? `${xp ? ' · ' : ''}O teu recorde: ${velho}` : ''}</p></div></div>
+      <div class="xf-xp"><b id="xfXp">${n}</b><span>certas num minuto</span></div>
+      <button class="btn pe" id="rlOutra">Jogar outra vez</button>
+      <button class="btn btn-calmo xf-part" id="rlDesafio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4M5 13v6h14v-6"/></svg><span>Desafiar um amigo</span></button>
+      <button class="btn btn-calmo" id="rlFim">Terminar</button>
+      ${this.falhas.length ? `<div class="seccao-titulo">Para rever</div><div class="vc-rever">${this.falhas.slice(0, 9).map(e => `<div class="vc-rev" data-conteudo><img src="${Figuras.url(e.fig)}" alt=""><div class="vc-rev-t">${escHTML(e.alvo)}</div><div class="vc-rev-d">${escHTML(e.origem)}</div></div>`).join('')}</div>` : ''}</div>`;
+    window.scrollTo(0, 0);
+    Partilha.preparar();
+    document.getElementById('rlOutra').onclick = () => Rota.podeUsar() ? this.jogar() : Rota.barrar();
+    document.getElementById('rlFim').onclick = () => Rota.ir('inicio');
+    document.getElementById('rlDesafio').onclick = async () => {
+      const texto = `Acertei ${n} palavras de ${OLA_NOME(Estado.destino)[1]} em 60 segundos no Linguai. Consegues mais? ${Partilha.link || 'https://app.linguai.top/'}`;
+      try{ if(navigator.share) return await navigator.share({title:'Linguai', text:texto}); }catch(e){ if(e && e.name === 'AbortError') return; }
+      window.open('https://wa.me/?text=' + encodeURIComponent(texto), '_blank', 'noopener');
+    };
+  }
+};
 
 const Vocabulario = {
   banco:null, pool:[], ordem:[], idx:0, acertos:0, falhadas:[], TOTAL:10, respondeu:false,
