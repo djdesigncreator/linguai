@@ -1,4 +1,4 @@
-<!-- LINGUAI-VERSAO-95 · dia feito não é porta fechada: continuar, repetir, jogar · live -->
+<!-- LINGUAI-VERSAO-97 · 300 lições, mini-teste no fim de cada parte, sem o padrão de triângulos · live -->
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -1237,9 +1237,7 @@ body.em-exercicio .xe{padding-bottom:190px;}
 /* ══ v64 · línguas da nossa terra, avisos e ecrãs mais simples ══ */
 .p-terra{background:#2FBF8F;}
 .bc.p-terra.on .bc-t{font-size:23px;}
-.ter-faixa{height:34px;background:
-  conic-gradient(from 135deg at 50% 0,#FFD12E 90deg,transparent 0) 0 0/34px 17px repeat-x,
-  conic-gradient(from -45deg at 50% 100%,#FF7262 90deg,transparent 0) 17px 17px/34px 17px repeat-x,#0A0A4A;}
+.ter-faixa{display:none;}
 .ter-cab{background:var(--indigo);color:#fff;border-radius:28px;overflow:hidden;margin-bottom:12px;}
 .ter-cab h1{font-size:26px;padding:16px 20px 2px;color:#fff;}.ter-cab p{padding:0 20px 18px;font-size:15.500px;font-weight:500;}.ter-cab p b{color:var(--verde);}
 .ter-ajuda{display:block;width:100%;text-align:left;background:var(--lilas);color:var(--indigo);border-radius:22px;padding:17px 18px;margin-top:14px;font-size:15px;}
@@ -1567,7 +1565,7 @@ input,textarea,[contenteditable],.asst-bolha,#trSaida,.tv-seg,.cv-fala-t,.es-cor
 @media (max-height:640px){.gd{min-height:54px;padding:5px 12px 5px 6px;border-radius:19px;}.gd .masc{width:42px;}.gd-t{font-size:17.5px;}.fg.au .fg-b{padding-top:12px;}.fg.au .fg-b button{min-height:58px;}.au-obj{margin-bottom:9px;}}
 @media (prefers-reduced-motion:reduce){.fg.au.vez > b,.fg.au .chama{animation:none;}}
 .nat{display:flex;align-items:center;gap:13px;width:100%;min-height:68px;background:var(--indigo);color:#fff;border-radius:20px;padding:0 15px 0 0;margin:0 0 12px;overflow:hidden;text-align:left;font-size:14px;font-weight:600;line-height:1.3;}
-.nat > i{align-self:stretch;flex:0 0 34px;background:conic-gradient(from 45deg at 0 50%,#FFD12E 90deg,transparent 0) 0 0/17px 34px repeat-y,conic-gradient(from -135deg at 100% 50%,#FF7262 90deg,transparent 0) 17px 17px/17px 34px repeat-y,#23236E;}
+.nat > i{display:none;}
 .nat span{flex:1;min-width:0;padding:10px 0;}.nat b{display:block;font-family:'Outfit',system-ui,sans-serif;font-size:19px;line-height:1.2;color:var(--verde);}
 .nat svg{width:22px;height:22px;flex:0 0 auto;}
 .nat-in{margin:10px 0;border-radius:24px;}
@@ -1647,7 +1645,7 @@ input,textarea,[contenteditable],.asst-bolha,#trSaida,.tv-seg,.cv-fala-t,.es-cor
 .w-ok{color:#1C7A3E;}.w-mais{color:#9A5B00;}.w-mal{color:#C22B1B;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;}
 .gr-leg{font-size:14.5px;font-weight:500;color:var(--texto-suave);margin-top:4px;}
 .gr-np{background:#fff;border-radius:26px;padding:20px 18px 18px;text-align:center;}.gr-np h3{font-size:22px;}.gr-np p{font-size:16px;line-height:1.45;margin:6px 0 4px;}.gr-np p b{display:block;font-size:19px;}
-.cena{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px 24px 90px;background:var(--c);color:var(--indigo);clip-path:circle(0 at 50% 88%);animation:cenaAbre .42s cubic-bezier(.4,.1,.3,1) forwards;overflow:hidden;}
+.cena{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;background:var(--c);color:var(--indigo);clip-path:circle(0 at 50% 88%);animation:cenaAbre .42s cubic-bezier(.4,.1,.3,1) forwards;overflow:hidden;}
 .cena.fecha{animation:cenaFecha .34s cubic-bezier(.5,0,.8,.4) forwards;}
 @keyframes cenaAbre{to{clip-path:circle(150% at 50% 88%);}}@keyframes cenaFecha{from{clip-path:circle(150% at 50% 12%);}to{clip-path:circle(0 at 50% 12%);}}
 .cena .masc{width:min(58vw,240px);animation:cenaMasc .55s .14s cubic-bezier(.3,1.500,.5,1) backwards;}
@@ -1655,7 +1653,7 @@ input,textarea,[contenteditable],.asst-bolha,#trSaida,.tv-seg,.cv-fala-t,.es-cor
 .cena-b{position:relative;max-width:330px;background:#fff;border-radius:28px;padding:20px 24px;font-family:'Outfit',system-ui,sans-serif;font-size:clamp(22px,6.400vw,27px);font-weight:700;line-height:1.25;text-align:center;text-wrap:balance;animation:pulo .4s .3s cubic-bezier(.3,1.600,.5,1) backwards;}
 .cena-b::before{content:'';position:absolute;left:50%;top:-13px;margin-left:-13px;border:13px solid transparent;border-top:0;border-bottom-color:#fff;}
 .cena-b span{display:inline-block;animation:cenaP .28s calc(.38s + var(--n)*85ms) backwards;}@keyframes cenaP{from{opacity:0;transform:translateY(9px)}}
-.cena-f{position:absolute;left:0;right:0;bottom:0;height:56px;background:conic-gradient(from 45deg at 0 50%,#FFD12E 90deg,transparent 0) 0 0/28px 56px repeat-x,conic-gradient(from -135deg at 100% 50%,#FF7262 90deg,transparent 0) 28px 0/28px 56px repeat-x,#0A0A4A;}
+
 .cena.rapida{gap:14px;padding-bottom:60px;animation-duration:.3s;}.cena.rapida.fecha{animation-duration:.26s;}
 .cena.rapida img{width:132px;height:132px;animation:cenaMasc .4s .08s cubic-bezier(.3,1.700,.5,1) backwards;}
 .cena.rapida b{font-family:'Outfit',system-ui,sans-serif;font-size:27px;font-weight:800;animation:cenaP .25s .16s backwards;}.cena.escura{color:#fff;}
@@ -1676,6 +1674,28 @@ input,textarea,[contenteditable],.asst-bolha,#trSaida,.tv-seg,.cv-fala-t,.es-cor
 .hj-mais button:active{transform:scale(.95);}.hj-mais img{width:36px;height:36px;object-fit:contain;}
 .mi-l.ok span{text-decoration:none!important;}.mi-l .mi-r{flex:0 0 auto;font-size:14px;font-weight:700;color:var(--indigo);background:#E9F0D2;border-radius:99px;padding:7px 12px;}
 @media (max-width:349px){.hj-mais button{font-size:13px;}}
+.pg{display:flex;align-items:center;gap:14px;width:100%;background:#fff;color:var(--indigo);border-radius:28px;padding:15px 18px;margin:9px 0;text-align:left;transition:transform .15s;}
+.pg:active{transform:scale(.98);}.pg-e{flex:0 0 auto;width:62px;height:62px;border-radius:20px;background:#C2A8FF;display:flex;align-items:center;justify-content:center;font-family:'Outfit',system-ui,sans-serif;font-size:25px;font-weight:800;}
+.pg-t{flex:1;min-width:0;}.pg-t b{display:block;font-size:16.5px;font-weight:700;line-height:1.25;}.pg-b{display:block;height:9px;border-radius:9px;background:#E3EACB;margin:8px 0 7px;overflow:hidden;}.pg-b u{display:block;height:100%;border-radius:9px;background:var(--indigo);}
+.pg small{display:block;font-size:14px;font-weight:500;line-height:1.4;}
+.et{display:flex;align-items:baseline;gap:10px;margin:20px 4px 10px;}.et b{font-family:'Outfit',system-ui,sans-serif;font-size:27px;font-weight:800;}.et span{font-size:15px;font-weight:600;}
+.hoje.curto .hoje-b small{-webkit-line-clamp:2;}
+.feito-por{text-align:center;font-size:14px;line-height:1.55;margin:20px 0 4px;}
+.nat > span{padding-left:18px;}
+.cm-b.pres{height:auto;min-height:92px;padding-top:6px;padding-bottom:12px;}
+.tt-cab{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}.tt-cab b{font-size:16px;font-weight:700;}
+.tt h1{font-size:27px;line-height:1.15;margin:2px 0 4px;}.tt-s{font-size:16px;font-weight:500;margin-bottom:14px;}
+.tt-c{display:flex;flex-direction:column;gap:9px;padding-bottom:180px;}
+.tt-f{max-width:84%;align-self:flex-start;background:#fff;border-radius:22px 22px 22px 6px;padding:11px 16px 13px;font-size:18px;font-weight:600;line-height:1.35;text-align:left;color:var(--indigo);animation:cartaSobe .35s cubic-bezier(.3,1.250,.45,1);}
+.tt-f small{display:block;font-size:13.5px;font-weight:700;margin-bottom:2px;opacity:.75;}
+.tt-f.d{align-self:flex-end;border-radius:22px 22px 6px 22px;background:#7FC8FF;}.tt-f.toca{box-shadow:0 0 0 3px var(--indigo);}
+.tt-pe{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:14px 16px calc(14px + env(safe-area-inset-bottom));background:var(--creme,#F2F6E6);display:flex;flex-direction:column;gap:9px;}
+.tt-pe .btn{margin:0;max-width:480px;width:100%;align-self:center;}
+.xe-p{font-size:17px;font-weight:600;line-height:1.4;margin:0 0 10px;}.q-pergunta .xe-t,.q-situacao .xe-t{min-height:56px;}.q-pergunta .masc,.q-situacao .masc{width:58px;}
+.jc{background:#fff;border-radius:28px;padding:18px 18px 8px;margin:10px 0;}.jc h2{font-size:22px;margin-bottom:8px;}
+.jc-l{display:flex;align-items:center;gap:12px;font-size:16.5px;font-weight:600;line-height:1.35;padding:9px 0;animation:cartaSobe .4s calc(.3s + var(--n)*.16s) backwards;}
+.jc-l i{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--verde);display:flex;align-items:center;justify-content:center;}.jc-l svg{width:20px;height:20px;fill:none;stroke:var(--indigo);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;}
+@media (prefers-reduced-motion:reduce){.tt-f,.jc-l{animation:none;}}
 </style>
 </head>
 <body>
@@ -1771,7 +1791,7 @@ try{ if(localStorage.getItem('linguai:token') && !sessionStorage.getItem('lingua
    │  Resend) estão nos segredos das Edge Functions.        │
    └────────────────────────────────────────────────────────┘ */
 // Aparece no fundo do ecrã de entrada, para se saber que versão está aberta
-const VERSAO_APP = '95';
+const VERSAO_APP = '97';
 
 const CFG = {
   google:true,         // entrada com Google (função linguai-google)
@@ -1868,7 +1888,7 @@ const RESERVA = {
   p_traduz:'Tradutor', p_traduz_d:'Fala ou escreve. Nós traduzimos.',
   p_historias:'Histórias', p_historias_d:'Conversas curtas para ouvir e perceber.',
   p_terra:'Línguas da nossa terra', p_terra_d:'Aprende Xichangana (língua bantu).',
-  p_percurso:'As tuas lições', p_percurso_d:'90 lições com voz, do zero ao avançado.',
+  p_percurso:'As tuas lições', p_percurso_d:'300 lições com voz, do zero ao avançado.',
   x_pc_titulo:'As tuas lições', x_pc_para_que:'Para que precisas da língua?',
   x_pc_escolhe:'Escolhe o que quiseres. Criamos as lições para ti.',
   x_pc_montar:'Criar as minhas lições', x_pc_outro:'Criar outras lições',
@@ -2067,6 +2087,8 @@ const EXTRA_PT = {
 };
 Object.assign(RESERVA, {v77_0:"Instala a Linguai", v77_1:"Instalar agora", v77_2:"Fica no teu telemóvel, como o WhatsApp. Abre mais depressa e gasta menos dados.", v77_3:"Ativa as notificações", v77_4:"Ativar notificações", v77_5:"Lembramos-te da lição às 18h e avisamos quando um amigo estiver à tua espera.", v77_6:"Agora não", v77_7:"Percebi", v77_8:"Estudar com amigos", v77_9:"Convida alguém. Cada dia em que os dois estudam conta, e um puxa pelo outro.", v77_10:"Convidar um amigo", v77_11:"Convidar outro amigo", v77_12:"Hoje já estudaram os dois", v77_13:"Hoje ainda ninguém estudou", v77_14:"Avisar", v77_15:"Avisado", v77_16:"Diz em voz alta", v77_17:"Não posso falar agora", v77_18:"Tenta mais uma vez, devagar.", v77_19:"Difícil, não é? Voltamos a ela já a seguir.", v77_20:"Ouve uma história", v77_21:"Conta cada dia em que os dois estudam. Se um faltar, volta ao zero.", v77_22:"Sim, vamos juntos"});
 Object.assign(RESERVA, {v75_0:"Saltar a lição", v75_1:"A abrir a tua primeira lição…", v75_2:"Continuar com Google", v75_3:"Usar o meu email", v75_4:"ou com o teu email", v75_5:"Aprendeste 3 frases. Cria a conta para guardares os teus pontos e continuares.", v75_6:"Tenta outra vez", v75_7:"Porquê?", v75_8:"Partilhar o meu dia", v75_9:"Boa! Agora podes falhar 1 dia sem voltar ao zero.", v75_10:"A folga salvou-te!", v75_11:"Podes falhar 1 dia sem voltar ao zero", v75_12:"Podes falhar 2 dias sem voltar ao zero", v75_13:"Se falhares um dia, voltas ao zero", v75_14:"Como queres pagar?", v75_15:"Toca num para abrir o pagamento.", v75_16:"Último usado", v75_17:"O pagamento não abriu. Tenta outra vez.", v75_18:"Estás sem internet. Liga os dados e tenta outra vez."});
+Object.assign(RESERVA, {v97_0:"Mini-teste", v97_1:"Ouve a conversa. Depois respondes a perguntas sobre ela.", v97_2:"Já percebi. Vamos às perguntas", v97_3:"Ouvir outra vez", v97_4:"O que percebeste?", v97_5:"O que respondes?", v97_6:"Ouvir a conversa", v97_7:"Já consegues:", v97_8:"Passaste no mini-teste!", v97_9:"Ainda falta um bocadinho", v97_10:"Rever esta parte", v97_11:"Mostra o que já sabes e ganha um presente", v97_12:"Abre quando fizeres as 5 lições", v97_13:"Alguém te diz:", v97_14:"Não consegui abrir o mini-teste. Verifica a internet e tenta outra vez.", v97_15:"A preparar o teu mini-teste…", v97_16:"Faz as 5 lições primeiro.", v97_17:"Toca na melhor resposta.", v97_18:"Isto prova que estás a entender, não só a decorar.", v97_19:"Revê esta parte e tenta outra vez. É assim que se aprende.", v97_20:"Fazer o mini-teste", v97_21:"Vê se entendeste", v97_22:"Passaste com"});
+Object.assign(RESERVA, {v96_0:"Tema", v96_1:"Lição", v96_2:"A seguir: lição", v96_3:"Faltam", v96_4:"Já fizeste", v96_5:"Vais muito bem. Continua assim!", v96_6:"Estás a avançar. Repete as frases em voz alta.", v96_7:"Vai com calma. Rever ajuda muito.", v96_8:"Faz a primeira lição e eu digo-te como vais.", v96_9:"Próxima etapa", v96_10:"Acabaste a etapa", v96_11:"Mais 10 lições feitas!", v96_12:"Prova final aberta"});
 Object.assign(RESERVA, {v95_0:"Queres continuar? Faz quantas quiseres.", v95_1:"Próxima lição", v95_2:"Repetir a lição", v95_3:"Jogar 60 segundos", v95_4:"Treinar a voz", v95_5:"Outra vez"});
 Object.assign(RESERVA, {v94_0:"Olá! Vamos a isso? Primeiro ouves, depois dizes tu.", v94_1:"Que bom ver-te! Ouve com calma e repete em voz alta.", v94_2:"Vamos aprender mais um pouco. Eu digo, e tu repetes.", v94_3:"Boa! Vamos ver se ficou na cabeça.", v94_4:"Espera aí. Ainda te lembras desta?", v94_5:"Agora um truque, para não te esqueceres.", v94_6:"Agora vamos jogar! Se errares, eu mostro-te a certa.", v94_7:"Chegou a hora do jogo. Não tenhas medo de errar, eu ajudo.", v94_8:"Agora com imagens. Olha bem e escolhe.", v94_9:"Já vais a meio. Continua assim!", v94_10:"Metade já está feita. Força!", v94_11:"Quase! É esta aqui.", v94_12:"Não faz mal. A certa é esta.", v94_13:"Muito bem, acabaste! Toca em baixo para continuares.", v94_14:"Boa! Mais uma feita. Vamos à próxima?", v94_15:"Foi difícil, mas não faz mal. Vamos rever juntos.", v94_16:"A seguir", v94_17:"Primeiro", v94_18:"Toca na certa.", v94_19:"Assim:", v94_20:"Escreve assim:", v94_21:"quer dizer", v94_22:"diz-se", v94_23:"Prova final"});
 Object.assign(RESERVA, {v93_0:"Ouve a tua voz", v93_1:"Gostaste? Vê a nota. Não gostaste? Apaga e grava outra.", v93_2:"Ver a minha nota", v93_3:"Disseste outra coisa", v93_4:"Não percebi o que disseste", v93_5:"Ouvi isto:", v93_6:"Ouve a frase e tenta de novo.", v93_7:"Fala mais perto do telemóvel e tenta de novo.", v93_8:"Verde saiu bem. Vermelho é para treinar."});
@@ -2482,6 +2504,7 @@ const Ecras = {
           return r ? 'faltam ' + r + (u.plano ? '' : ' de teste') : 'escolhe um plano';
         })()}</p></div>${Mascote.svg('', Jogo.estudouHoje() ? 'data-alegre="1"' : '')}</div>
       ${Estudo.heroi()}
+      ${Professor.progresso()}
       ${Nativas.inicio()}
       <div id="guiaLugar"></div>
       <button class="in-meta" id="barraMeta"><div><b>${pct}%</b><span>${metaFeita ? '✓ ' + t('meta_feita') : t('meta_hoje')}<br>${Jogo.e.xpHoje} de ${meta.xp} pontos</span></div>
@@ -2504,7 +2527,7 @@ const Ecras = {
 
     alvo.querySelector('#btnEstudar').onclick = () => Estudo.agora();
     alvo.querySelectorAll('[data-mais]').forEach(b => b.onclick = () => Estudo.fazer(b.dataset.mais));
-    Guia.pintar();
+    Guia.pintar(); Professor.ligarProgresso(alvo);
     const nt = document.getElementById('natIr'); if(nt) nt.onclick = () => { Som.toque(); const s = Terra.seguinte(); s ? Terra.ver(s, 0) : Terra.abrir(); };
     Missoes.ligar(alvo);
     const boneco = alvo.querySelector('.in-topo .masc');
@@ -2563,7 +2586,8 @@ const Ecras = {
         <button class="btn btn-calmo" id="perfHist" style="margin-top:10px;">Ver o que já estudei</button></div></details>
       <div id="conviteCartao"></div>
       ${Certificado.cartao()}
-      <button class="btn btn-calmo" id="perfSair">Sair da conta</button>`;
+      <button class="btn btn-calmo" id="perfSair">Sair da conta</button>
+      <p class="feito-por">Feito em Moçambique pela <b>DJ Design Creator</b>.<br>Desenvolvido com <b>Claude Code</b>, da Anthropic.</p>`;
 
     Amigos.pintar(); Amigos.buscar(); Amigos.codigo();
     Avisos.ligarCartao();
@@ -2813,13 +2837,14 @@ const Licoes = {
   temasDoNivel(){ const n = this.nivel || 'Iniciante'; return [...Caminho.temas(n), ...Caminho.outros(n)]; },
 
   temaSeguinte(){
-    const n = this.nivel || 'Iniciante', cam = Caminho.temas(n), x = Feitos.proximoPorFazer(n, cam);
-    if(x && !(Professor.adiantado(n) && !Caminho.prova(n))) return {tema:x, pos:Caminho.feitas(n) + 1, total:cam.length};
+    const n = this.nivel || 'Iniciante', cam = Caminho.temas(n), x = Feitos.proximoPorFazer(n, cam), tt = Teste.porFazer(n);
+    if(tt > -1) return {tema:'Mini-teste', teste:tt + 1, pos:Caminho.feitas(n), total:cam.length};
+    if(x && !(Professor.adiantado(n) && !Caminho.prova(n)) && !(Professor.pronto(n) && !Caminho.prova(n) && Professor.podeProva(n))) return {tema:x, pos:Caminho.feitas(n) + 1, total:cam.length};
     if(!Caminho.prova(n) && Professor.podeProva(n)) return {tema:'Prova final', prova:true, pos:cam.length, total:cam.length};
     const o = Caminho.outros(n), y = Feitos.proximoPorFazer(n, o);
     return y ? {tema:y, pos:o.length - Feitos.quantosFaltam(n, o) + 1, total:o.length} : null;
   },
-  seguir(x){ if(x.prova) return Caminho.fazerProva(); Rota.mostrarModulo(); return this.gerar(x.tema); },
+  seguir(x){ if(x.prova) return Caminho.fazerProva(); if(x.teste) return Teste.abrir(this.nivel || Estudo.nivel(), x.teste - 1); Rota.mostrarModulo(); return this.gerar(x.tema); },
 
   // ── 2. Tema ───────────────────────────────────────────
   verTemas(){
@@ -4578,7 +4603,7 @@ const Memoria = {
     L.frases.forEach((f, i) => {
       const a = f.alvo || f.en, o = f.origem || f.pt; if(!a || !o) return;
       let x = l.find(y => y.a === a);
-      if(!x){ x = {a, o, p:f.pronuncia || '', n:nivel, c:0}; if(L.som) x.s = L.som + i + '.mp3'; l.push(x); }
+      if(!x){ x = {a, o, p:f.pronuncia || '', n:nivel, c:0, t:L.tema}; if(L.som) x.s = L.som + i + '.mp3'; l.push(x); }
       else if(errei && errei.has(a)) x.c = 0;
       else if(x.d <= this.dia()) x.c = Math.min(this.PASSOS.length - 1, x.c + 1);
       else return;
@@ -4610,7 +4635,7 @@ const Memoria = {
 const Nuvem = {
   // O telemóvel mudou de dono: o progresso de um não passa para o outro
   dono(id){ try{ const d = localStorage.getItem('linguai:dono'); if(d && d !== id) Object.values(this.CH).forEach(k => localStorage.removeItem(k)); localStorage.setItem('linguai:dono', id); }catch(e){} },
-  CH:{feitos:'linguai:temasFeitos', mem:'linguai:memoria', terra:'linguai:terra', guia:'linguai:guia', prof:'linguai:professor', provas:'linguai:provas', historias:'linguai:historias'},
+  CH:{feitos:'linguai:temasFeitos', mem:'linguai:memoria', terra:'linguai:terra', guia:'linguai:guia', prof:'linguai:professor', provas:'linguai:provas', testes:'linguai:testes', historias:'linguai:historias'},
   t:null, FN:'linguai-licao',
   local(){ const d = {}; for(const k in this.CH) try{ const v = localStorage.getItem(this.CH[k]); if(v) d[k] = JSON.parse(v); }catch(e){} return d; },
   marcar(){ clearTimeout(this.t); this.t = setTimeout(() => this.enviar(), 3500); },
@@ -4682,32 +4707,29 @@ const Caminho = {
   mapa(n, i, u, f, prox, visto){
     const X = this.X, p = k => [X[k] + 37, k * 92 + 46], k5 = u.temas.filter(x => f.has(x)).length;
     const troco = k => { const [a, b] = p(k), [c, d] = p(k + 1); return `<path class="${f.has(u.temas[k]) ? 'f' : ''}" d="M${a} ${b}C${a} ${b + 46} ${c} ${d - 46} ${c} ${d}"/>`; };
-    const est = this.aberto(n, i) ? 'ok' : k5 === 5 ? 'abre' : 'fechado';
+    const nota = Teste.ler(n, i), est = Teste.passou(n, i) ? 'ok' : k5 === 5 ? 'abre' : 'fechado';
     return `<div class="cm"><svg class="cm-l" aria-hidden="true">${[0,1,2,3,4].map(troco).sort((a, b) => a.includes('"f"') - b.includes('"f"')).join('')}</svg>
       ${u.temas.map((x, k) => `<button class="cm-b cu-b2 ${f.has(x) ? 'ok' : x === prox ? 'eu' : ''}" data-tema="${escHTML(x)}" style="--x:${X[k]}px"><i class="cm-n"><img src="${Figuras.url(ROTA_IMG[n][i][k])}" alt="">${f.has(x) ? visto : ''}</i><span>${x}${x === prox ? '<u>Começar</u>' : ''}</span></button>`).join('')}
-      <button class="cm-b pres ${est}" id="caPres" data-p="${i}" style="--x:${X[5]}px"><i class="cm-n"><img src="${Figuras.url('wrapped-gift')}" alt="">${est === 'ok' ? visto : ''}</i><span>${est === 'ok' ? 'Presente aberto' : est === 'abre' ? 'Abre o teu presente' : 'Faz as 5 lições e ganhas um presente'}</span></button></div>`;
+      <button class="cm-b pres ${est}" id="caPres" data-p="${i}" style="--x:${X[5]}px"><i class="cm-n"><img src="${Figuras.url('wrapped-gift')}" alt="">${est === 'ok' ? visto : ''}</i><span>Mini-teste<small>${est === 'ok' ? (nota && nota.pct ? `Passaste com ${nota.pct}%` : 'Vê se entendeste') : est === 'abre' ? 'Mostra o que já sabes e ganha um presente' : 'Abre quando fizeres as 5 lições'}</small>${est === 'abre' ? '<u>Começar</u>' : ''}</span></button></div>`;
   },
-  async presente(n, i){
-    if(this.aberto(n, i)) return;
-    if(!document.querySelector('#caPres.abre')) return Som.toque();
-    Jogo.e.presentes = [...(Jogo.e.presentes || []), this.chave(n, i)];
-    Jogo.verificarDia(); Jogo.e.xp += this.PREMIO; Jogo.e.xpHoje += this.PREMIO; Jogo.guardar();
-    this.abrir();
-    setTimeout(() => { Som.festa(); Mascote.festa(innerWidth / 2, innerHeight / 3); }, 200);
-    await Pop.abrir({t:`Ganhaste ${this.PREMIO} pontos!`, d:'Fizeste as 5 lições desta parte. Continua assim!', cor:'#FFD12E', cara:'feliz', nao:'Boa!'});
+  presente(n, i){
+    const f = new Set(Feitos.lista(n));
+    if(!this.unidades(n)[i].temas.every(x => f.has(x))){ Som.toque(); return Toast.mostrar('Faz as 5 lições primeiro.'); }
+    Som.toque(); return Teste.abrir(n, i);
   },
   unidadeDe(n, tema){ return this.unidades(n).findIndex(u => u.temas.includes(tema)); },
   feitas(n){ const f = new Set(Feitos.lista(n)); return this.temas(n).filter(x => f.has(x)).length; },
   provas(){ try{ return JSON.parse(localStorage.getItem('linguai:provas') || '{}') || {}; }catch(e){ return {}; } },
   prova(n){ return this.provas()[Estado.destino + '|' + n]; },
-  MIN:24,
+  MIN:60,
+  numero(n, tema){ return this.temas(n).indexOf(tema) + 1; },
 
   abrir(){
     Rota.mostrarModulo();
     const n = Estudo.nivel();
     if(!ROTA[n]) return Licoes.verNiveis(() => this.abrir());
     Licoes.nivel = n; document.body.classList.remove('em-exercicio');
-    const us = this.unidades(n), f = new Set(Feitos.lista(n)), tot = 30, ja = this.feitas(n), alvo = document.getElementById('v-modulo');
+    const us = this.unidades(n), f = new Set(Feitos.lista(n)), tot = this.temas(n).length, ja = this.feitas(n), alvo = document.getElementById('v-modulo');
     const prox = us.flatMap(u => u.temas).find(x => !f.has(x)), uProx = us.findIndex(u => u.temas.includes(prox));
     if(this.aberta < 0 || this.nv !== n){ this.aberta = Math.max(0, uProx); this.nv = n; }
     const visto = '<svg viewBox="0 0 24 24"><path d="m6 12.500 4 4 8-9"/></svg>', pv = this.prova(n);
@@ -4716,17 +4738,17 @@ const Caminho = {
       <h1>As tuas lições</h1><p class="ca-n">${ja} de ${tot} lições</p>
       <div class="te-barra"><i style="width:${Math.max(3, ja / tot * 100)}%"></i></div>${Professor.barra()}
       ${prox ? '<p class="pista esq">Toca em Começar para abrir a tua lição.</p>' : ''}
-      ${us.map((u, i) => { const k = u.temas.filter(x => f.has(x)).length, on = i === this.aberta;
-        return `<section class="cu ${on ? 'on' : ''} ${k === 5 ? 'fim' : ''}" style="--c:${this.CORES[i]}">
+      ${us.map((u, i) => { const et = i % 10 ? '' : `<div class="et"><b>${ETAPAS[n][i / 10]}</b><span>${us.slice(i, i + 10).flatMap(x => x.temas).filter(x => f.has(x)).length} de 50 lições</span></div>`, k = u.temas.filter(x => f.has(x)).length, on = i === this.aberta;
+        return `${et}<section class="cu ${on ? 'on' : ''} ${k === 5 ? 'fim' : ''}" style="--c:${this.CORES[i % 6]}">
           <button class="cu-t" data-u="${i}" aria-expanded="${on}"><i>${k === 5 ? visto : i + 1}</i><span><b>${u.t}</b><small>${u.d}</small></span><em>${k}/5</em></button>
           ${on ? this.mapa(n, i, u, f, prox, visto) : ''}</section>`; }).join('')}
       <button class="ca-prova ${ja >= this.MIN ? 'on' : ''}" id="caProva"><b>Prova final</b><span>${pv ? `Passaste com ${pv.pct}%. Podes repetir.` : ja >= this.MIN ? '15 perguntas. Com 80% passas de nível.' : `Abre quando fizeres ${this.MIN} lições.`}</span></button>
-      <button class="btn btn-calmo" id="caMais" style="margin-top:10px;">Escolher outros temas</button>`;
+      ${this.outros(n).length ? '<button class="btn btn-calmo" id="caMais" style="margin-top:10px;">Escolher outros temas</button>' : ''}`;
     window.scrollTo(0, 0);
     document.getElementById('caSair').onclick = () => Rota.ir('praticar');
     const pr = document.getElementById('caPres'); if(pr) pr.onclick = () => this.presente(n, Number(pr.dataset.p));
     const eu = alvo.querySelector('.cm-b.eu'), fundo = eu ? eu.parentElement.getBoundingClientRect().top + ([...eu.parentElement.querySelectorAll('.cm-b')].indexOf(eu) + 1) * 92 : 0; if(fundo > innerHeight - 40) window.scrollTo(0, fundo - innerHeight + 60);      // a lição a fazer fica sempre à vista
-    document.getElementById('caMais').onclick = () => { Licoes.pagina = 0; Licoes.verTemas(); };
+    if(document.getElementById('caMais')) document.getElementById('caMais').onclick = () => { Licoes.pagina = 0; Licoes.verTemas(); };
     document.getElementById('caProva').onclick = () => ja >= this.MIN ? this.fazerProva() : Toast.mostrar(`Faltam ${this.MIN - ja} lições para a prova.`);
     if(prox) Licoes.adiantar(prox);
     alvo.querySelectorAll('[data-u]').forEach(b => b.onclick = () => { const i = Number(b.dataset.u), y = scrollY; Som.toque(); this.aberta = this.aberta === i ? 99 : i; this.abrir(); window.scrollTo(0, y); });
@@ -5822,12 +5844,22 @@ const Estatisticas = {
    Gerados a partir das frases da própria lição.
    Instantâneos, sem custo, e sempre sobre o que acabou de ver.
    ══════════════════════════════════════════════════════════ */
+/* ══ 300 LIÇÕES ══ mais 14 partes por nível. Os temas novos entram no fim de cada lista, em português e inglês. */
+const MAIS = {"Iniciante":{"u":[["Os teus dados","Dizer a idade, o país e a morada.",[52,47,60,61,62],["birthday-cake","telephone","pencil","world-map","house"]],["O calendário","Falar de dias, meses e datas.",[8,54,33,63,64],["calendar","spiral-calendar","sun-behind-rain-cloud","tear-off-calendar","alarm-clock"]],["Dentro de casa","Falar da casa e do que lá fazes.",[32,56,65,49,66],["chair","soap","cooking","old-man","house-with-garden"]],["Cores e objetos","Descrever o que vês e o que vestes.",[25,53,67,68,69],["artist-palette","t-shirt","dress","straight-ruler","basket"]],["Na escola","Falar das aulas e do que aprendes.",[11,24,55,35,70],["school","notebook","man-teacher","backpack","open-book"]],["Corpo e saúde","Dizer o que sentes e o que te dói.",[10,57,20,71,72],["raised-hand","flexed-biceps","pill","face-with-head-bandage","red-apple"]],["À mesa","Comer, beber e cozinhar.",[46,45,34,44,73],["egg","teapot","bread","shopping-cart","pot-of-food"]],["Animais e natureza","Falar do campo, dos animais e do mar.",[5,42,74,75,27],["lion","dog","ear-of-corn","deciduous-tree","beach-with-umbrella"]],["Tempos livres","Contar o que fazes para descansar.",[16,17,21,76,77],["basketball","musical-notes","playground-slide","television","sun"]],["Festas e crianças","Celebrar e brincar.",[18,23,50,78,79],["party-popper","teddy-bear","kite","wrapped-gift","ring"]],["Dinheiro e serviços","Pagar, enviar e negociar preços.",[80,81,82,83,84],["mobile-phone","bank","package","scissors","money-bag"]],["Viajar perto","Comprar bilhete e saber horários.",[85,86,87,88,89],["ticket","taxi","bed","luggage","three-oclock"]],["Telefone e mensagens","Atender, escrever e combinar.",[90,91,92,93,94],["telephone-receiver","speech-balloon","handshake","hourglass-not-done","laptop"]],["Contar coisas","Falar do passado, dos planos e dos sonhos.",[95,96,97,98,99],["spiral-notepad","boy","memo","balance-scale","star"]]],"pt":["Soletrar o nome","Países e nacionalidades","A morada","Marcar uma data","Ontem, hoje e amanhã","Na cozinha","A minha rua","Na loja de roupa","Tamanhos e medidas","Descrever objetos","Aprender uma língua","Dizer o que me dói","Hábitos saudáveis","Cozinhar uma receita simples","Na machamba","Plantas e árvores","Ver televisão","O fim de semana","Dar e receber presentes","Num casamento","Pagar com o telemóvel","No banco pela primeira vez","Enviar uma encomenda","Na barbearia e no salão","Regatear o preço","Comprar um bilhete","Apanhar um táxi","Numa pensão","Fazer a mala","Perguntar horários","Atender o telefone","Mandar uma mensagem","Marcar um encontro","Dizer que estou atrasado","Falar por videochamada","O que fiz ontem","Quando eu era criança","Os meus planos para amanhã","Comparar duas coisas","O meu sonho"],"en":["Spelling your name","Countries and nationalities","Your address","Setting a date","Yesterday, today and tomorrow","In the kitchen","My street","At the clothes shop","Sizes and measurements","Describing objects","Learning a language","Saying what hurts","Healthy habits","Cooking a simple recipe","On the farm","Plants and trees","Watching television","The weekend","Giving and receiving gifts","At a wedding","Paying with your phone","At the bank for the first time","Sending a parcel","At the barber's and the salon","Bargaining for a price","Buying a ticket","Taking a taxi","At a guest house","Packing your bag","Asking about timetables","Answering the phone","Sending a message","Arranging to meet","Saying you are late","Talking on a video call","What I did yesterday","When I was a child","My plans for tomorrow","Comparing two things","My dream"]},"Intermédio":{"u":[["Compras","Escolher, comparar e comprar melhor.",[3,31,49,16,60],["shopping-cart","shopping-bags","laptop","package","balance-scale"]],["Casa nova","Arrendar, mudar e tratar da casa.",[18,45,61,62,63],["key","delivery-truck","door","hammer","house-with-garden"]],["Tratar da saúde","Explicar ao médico e cuidar de ti.",[28,44,12,64,65],["calendar","tooth","flexed-biceps","thermometer","green-salad"]],["Na estrada","Carro, comboio e reservas.",[30,37,50,48,6],["automobile","wrench","vertical-traffic-light","train","hotel"]],["Dinheiro a sério","Banco, seguros e papéis.",[8,19,66,67,68],["bank","shield","coin","money-bag","clipboard"]],["Estudos e carreira","Estudar mais e conseguir trabalho.",[24,15,69,70,71],["graduation-cap","page-facing-up","trophy","desktop-computer","briefcase"]],["Mundo digital","Internet, redes e segurança.",[11,38,72,73,74],["mobile-phone","satellite-antenna","locked","thumbs-up","gear"]],["Cultura e lazer","Cinema, música, comida e livros.",[17,55,43,21,75],["clapper-board","microphone","shrimp","cooking","open-book"]],["Pessoas","Dar conselhos e resolver problemas.",[53,47,76,77,78],["busts-in-silhouette","raising-hands","handshake","speech-balloon","red-heart"]],["A comunidade","Ajudar, organizar e contar de onde vens.",[20,22,79,80,81],["folded-hands","balloon","long-drum","megaphone","palm-tree"]],["Clientes e reuniões","Atender, apresentar e combinar prazos.",[54,82,83,84,85],["identification-card","smiling-face-with-smiling-eyes","glowing-star","stopwatch","man-construction-worker"]],["O teu negócio","Abrir, vender e responder aos clientes.",[86,87,88,89,90],["convenience-store","credit-card","articulated-lorry","receipt","e-mail"]],["Natureza e futuro","Clima, campo, água e energia.",[58,91,92,93,94],["rainbow","seedling","tractor","droplet","crystal-ball"]],["Contar melhor","Relatar, imaginar e defender ideias.",[95,96,97,98,99],["airplane","left-speech-bubble","newspaper","thinking-face","light-bulb"]]],"pt":["Comparar produtos e preços","Falar com o senhorio","Reparações em casa","Os vizinhos","Explicar sintomas","Falar de alimentação saudável","Poupar e gastar","Pedir um empréstimo","Preencher um formulário","Pedir uma bolsa de estudo","Um curso online","O primeiro dia de trabalho","Segurança na internet","Redes sociais","Explicar como funciona","Livros e leitura","Resolver um mal-entendido","Dar conselhos a um amigo","Falar de sentimentos","Tradições e costumes","Participar numa reunião do bairro","Falar da minha terra","Atender um cliente","Apresentar um produto","Negociar um prazo","Dar instruções no trabalho","Abrir um pequeno negócio","Vender pela internet","Falar com fornecedores","Fazer um orçamento","Responder a uma reclamação","Proteger o ambiente","Agricultura e pesca","Água e energia","Previsões para o futuro","Contar uma viagem","Relatar uma conversa","Falar de um acontecimento importante","E se fosse diferente?","Defender uma opinião com exemplos"],"en":["Comparing products and prices","Talking to the landlord","Home repairs","The neighbours","Explaining symptoms","Talking about healthy eating","Saving and spending","Asking for a loan","Filling in a form","Applying for a scholarship","An online course","The first day at work","Internet safety","Social media","Explaining how it works","Books and reading","Clearing up a misunderstanding","Giving advice to a friend","Talking about feelings","Traditions and customs","Taking part in a community meeting","Talking about where I come from","Serving a customer","Presenting a product","Negotiating a deadline","Giving instructions at work","Opening a small business","Selling online","Talking to suppliers","Preparing a quote","Answering a complaint","Protecting the environment","Farming and fishing","Water and energy","Predictions for the future","Telling the story of a trip","Reporting a conversation","Talking about an important event","What if it were different?","Defending an opinion with examples"]},"Avançado":{"u":[["Negócios e mercado","Falar de marcas, mercados e investimento.",[3,20,57,42,46],["chart-increasing","megaphone","clapper-board","money-bag","globe-showing-europe-africa"]],["Contratos e direito","Ler contratos e tratar de conflitos.",[15,53,51,40,60],["classical-building","magnifying-glass-tilted-left","identification-card","balance-scale","woman-judge"]],["Gestão","Crises, riscos e mudança.",[41,58,54,48,61],["fire-extinguisher","gear","warning","link","clipboard"]],["Dados e ciência","Ler números e apresentar estudos.",[17,29,62,63,64],["microscope","bar-chart","chart-decreasing","test-tube","newspaper"]],["Administração pública","Servir o cidadão e escrever com formalidade.",[21,56,65,66,67],["hospital","classical-building","desktop-computer","scroll","office-building"]],["Diplomacia","Negociar e receber outros países.",[12,22,39,68,69],["handshake","world-map","luggage","globe-with-meridians","necktie"]],["Cidades e recursos","Obras, energia e turismo.",[37,43,70,71,72],["cityscape","seedling","high-voltage","beach-with-umbrella","building-construction"]],["Arte e cultura","Comentar filmes, livros e património.",[18,34,73,74,75],["framed-picture","books","movie-camera","long-drum","amphora"]],["Pensar melhor","Ideias, emoções e bons argumentos.",[19,14,24,76,77],["brain","thinking-face","light-bulb","red-heart","puzzle-piece"]],["Ensinar e orientar","Formar pessoas e conduzir debates.",[23,27,78,79,80],["man-teacher","microphone","compass","pen","speech-balloon"]],["Tecnologia","Explicar, proteger e financiar.",[36,81,82,83,84],["locked","gear","shield","rocket","mobile-phone"]],["Escrita profissional","Relatórios, atas e cartas.",[85,86,87,88,89],["page-facing-up","bookmark-tabs","e-mail","spiral-notepad","envelope"]],["O tom certo","Expressões, humor e delicadeza.",[90,91,92,93,94],["feather","owl","top-hat","high-voltage","face-with-tears-of-joy"]],["Falar como um mestre","Discursos, imprensa e pressão.",[95,96,97,98,99],["studio-microphone","red-question-mark","camera","fire","trophy"]]],"pt":["Resolver um litígio","Delegar tarefas","Interpretar gráficos","Apresentar uma investigação","Questionar uma fonte","Serviços públicos digitais","Redigir um ofício formal","Atender o cidadão","Conduzir uma negociação internacional","Receber uma delegação oficial","Energia e recursos naturais","Turismo e desenvolvimento","Obras e infraestruturas","Comentar um filme em profundidade","Música e identidade","Património e memória","Falar de memórias e emoções","Argumentos e falácias","Orientar um formando","Escrever um artigo","Moderar um debate","Explicar um tema técnico","Cibersegurança","Startups e financiamento","O impacto das redes sociais","Escrever um relatório","Resumir um documento","Escrever um email diplomático","Fazer a ata de uma reunião","Escrever uma carta de motivação","Suavizar o que se diz","Expressões idiomáticas do dia a dia","Discordar com elegância","Improvisar uma resposta","Contar uma anedota","Discurso de abertura","Responder a perguntas difíceis","Entrevista à imprensa","Negociar sob pressão","Fazer o balanço de um projeto"],"en":["Settling a dispute","Delegating tasks","Interpreting charts","Presenting research","Questioning a source","Digital public services","Drafting a formal official letter","Serving the public","Leading an international negotiation","Welcoming an official delegation","Energy and natural resources","Tourism and development","Construction and infrastructure","Discussing a film in depth","Music and identity","Heritage and memory","Talking about memories and emotions","Arguments and fallacies","Mentoring a trainee","Writing an article","Moderating a debate","Explaining a technical topic","Cybersecurity","Startups and funding","The impact of social media","Writing a report","Summarising a document","Writing a diplomatic email","Writing the minutes of a meeting","Writing a cover letter","Softening what you say","Everyday idioms","Disagreeing gracefully","Improvising an answer","Telling a joke","Opening speech","Answering difficult questions","Press interview","Negotiating under pressure","Reviewing a project"]}};
+Object.keys(MAIS).forEach(n => {
+  const m = MAIS[n];
+  Object.keys(TEMAS).forEach(l => { TEMAS[l][n] = TEMAS[l][n].concat(m[l] || m.pt); });
+  m.u.forEach(([t, d, ix, img]) => { ROTA[n].push([t, d, ix]); ROTA_IMG[n].push(img); });
+});
+// Cada nível tem duas etapas de 50 lições, pela ordem do quadro europeu de línguas
+const ETAPAS = {'Iniciante':['A1', 'A2'], 'Intermédio':['B1', 'B2'], 'Avançado':['C1', 'C1+']};
+
 /* ══ CENAS ══ entre as partes da lição a mascote aparece e fala com a pessoa. Um toque salta.
    A voz é em português e vive na pasta voz/. Noutras línguas fica só o texto. */
 const Cena = {
   FALAS:{"ini1": "Olá! Vamos a isso? Primeiro ouves, depois dizes tu.", "ini2": "Que bom ver-te! Ouve com calma e repete em voz alta.", "ini3": "Vamos aprender mais um pouco. Eu digo, e tu repetes.", "perg1": "Boa! Vamos ver se ficou na cabeça.", "perg2": "Espera aí. Ainda te lembras desta?", "dica1": "Agora um truque, para não te esqueceres.", "jogo1": "Agora vamos jogar! Se errares, eu mostro-te a certa.", "jogo2": "Chegou a hora do jogo. Não tenhas medo de errar, eu ajudo.", "img1": "Agora com imagens. Olha bem e escolhe.", "meio1": "Já vais a meio. Continua assim!", "meio2": "Metade já está feita. Força!", "erro1": "Quase! É esta aqui.", "erro2": "Não faz mal. A certa é esta.", "fim1": "Muito bem, acabaste! Toca em baixo para continuares.", "fim2": "Boa! Mais uma feita. Vamos à próxima?", "mau1": "Foi difícil, mas não faz mal. Vamos rever juntos."},
   COR:{ini:'#B8F12B', perg:'#FFD12E', dica:'#C2A8FF', jogo:'#FF9F1C', img:'#7FC8FF', meio:'#B8F12B'},
-  ICONE:{ouvir:'headphone', ouvefig:'headphone', ditado:'headphone', falar:'microphone', escrever:'pencil', falta:'pencil', letras:'puzzle-piece', ordenar:'puzzle-piece', pares:'handshake', figura:'framed-picture', nome:'framed-picture', traduzir:'speech-balloon', dizer:'speech-balloon', completar:'puzzle-piece'},
+  ICONE:{ouvir:'headphone', ouvefig:'headphone', ditado:'headphone', falar:'microphone', escrever:'pencil', falta:'pencil', letras:'puzzle-piece', ordenar:'puzzle-piece', pares:'handshake', figura:'framed-picture', nome:'framed-picture', pergunta:'thinking-face', situacao:'speech-balloon', traduzir:'speech-balloon', dizer:'speech-balloon', completar:'puzzle-piece'},
   n:{},
   desligada(){ try{ return localStorage.getItem('linguai:semCenas') === '1'; }catch(e){ return false; } },
   // Uma fala diferente de cada vez: ini → ini1, ini2, ini3, ini1…
@@ -5850,7 +5882,7 @@ const Cena = {
     const k = this.fala(t), txt = this.FALAS[k], c = document.createElement('div'), vista = Estado.vista;
     document.querySelectorAll('.cena').forEach(x => x.remove());
     c.className = 'cena'; c.dataset.semGesto = ''; c.style.setProperty('--c', this.COR[t]); c.setAttribute('role', 'status');
-    c.innerHTML = `${Mascote.svg('fala', 'data-alegre="1"')}<div class="cena-b">${tp(txt).split(' ').map((w, i) => `<span style="--n:${i}">${escHTML(w)}</span>`).join(' ')}</div><i class="cena-f" aria-hidden="true"></i>`;
+    c.innerHTML = `${Mascote.svg('fala', 'data-alegre="1"')}<div class="cena-b">${tp(txt).split(' ').map((w, i) => `<span style="--n:${i}">${escHTML(w)}</span>`).join(' ')}</div>`;
     document.body.appendChild(c);
     let foi = false; const nasceu = Date.now();
     const sai = () => {
@@ -5869,6 +5901,108 @@ const Cena = {
     c.innerHTML = `<img src="${Figuras.url(this.ICONE[e.tipo])}" alt=""><b>${e.titulo || Exercicios.NOME[e.tipo]}</b>`;
     document.body.appendChild(c);
     setTimeout(() => { if(Exercicios.licao === t && Estado.vista === 'modulo') seguir(); c.classList.add('fecha'); setTimeout(() => c.remove(), 280); }, 640);
+  }
+};
+
+/* ══ MINI-TESTE ══ no fim de cada parte. Uma conversa nova, perguntas, situações e frases que nunca viu:
+   mostra à pessoa que está a entender, e não só a repetir. Passar abre o presente. */
+const Teste = {
+  CH:'linguai:testes', PASSA:60,
+  tudo(){ try{ return JSON.parse(localStorage.getItem(this.CH) || '{}') || {}; }catch(e){ return {}; } },
+  ler(n, i){ return this.tudo()[Caminho.chave(n, i)] || null; },
+  guardar(n, i, x){ const t = this.tudo(); t[Caminho.chave(n, i)] = {...(t[Caminho.chave(n, i)] || {}), ...x}; try{ localStorage.setItem(this.CH, JSON.stringify(t)); }catch(e){} Nuvem.marcar(); },
+  passou(n, i){ const x = this.ler(n, i); return !!(x && x.pct >= this.PASSA) || Caminho.aberto(n, i); },
+  // A primeira parte com as 5 lições feitas e o teste por fazer. Se falhou hoje, não insiste: volta amanhã
+  porFazer(n){
+    const f = new Set(Feitos.lista(n));
+    return Caminho.unidades(n).findIndex((u, i) => u.temas.every(x => f.has(x)) && !this.passou(n, i) && (this.ler(n, i) || {}).dia !== Jogo.hoje());
+  },
+  async abrir(n, i){
+    if(!Rota.podeUsar()) return Rota.barrar();
+    Rota.mostrarModulo(); Licoes.nivel = n; Terra.muda = false; document.body.classList.remove('em-exercicio');
+    const vez = this.vez = (this.vez || 0) + 1, u = Caminho.unidades(n)[i];
+    Espera.abrir('v-modulo', ['A preparar o teu mini-teste…']);
+    try{
+      const t = await Rede.noutra('linguai-teste', 'teste', {nivel:n, unidade:i, temas:u.temas, de:Estado.origem, para:Estado.destino});
+      Espera.parar(); if(vez !== this.vez || Estado.vista !== 'modulo') return;
+      if(!t || !t.conversa || t.conversa.length < 3) throw new Error('vazio');
+      this.t = t; this.n = n; this.i = i;
+      const m = (k, x) => { if(t.som) Vozes.m[x] = t.som + k + '.mp3'; };
+      t.conversa.forEach((f, k) => m('c' + k, f.alvo)); t.situacoes.forEach((f, k) => { m('o' + k, f.ouve); m('r' + k, f.certo); }); t.frases.forEach((f, k) => m('f' + k, f.alvo));
+      this.conversa();
+    }catch(e){
+      Espera.parar(); if(vez !== this.vez) return;
+      if(e.estado === 402) return Rota.barrar();
+      this.guardar(n, i, {dia:Jogo.hoje()});           // hoje não prende a pessoa: segue para as lições
+      Caminho.abrir(); Toast.mostrar('Não consegui abrir o mini-teste. Verifica a internet e tenta outra vez.');
+    }
+  },
+  conversa(){
+    const t = this.t, alvo = document.getElementById('v-modulo'), vez = ++this.vez;
+    alvo.innerHTML = `<div class="tt" data-sem-gesto><div class="tt-cab"><button class="ex-sair" id="ttX" aria-label="Sair"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><b>Mini-teste</b></div>
+      <h1 data-conteudo>${escHTML(t.titulo)}</h1><p class="tt-s">Ouve a conversa. Depois respondes a perguntas sobre ela.</p><div class="tt-c" id="ttC" data-conteudo></div></div>
+      <div class="tt-pe"><button class="btn btn-calmo" id="ttOutra" hidden>Ouvir outra vez</button><button class="btn" id="ttVai">Já percebi. Vamos às perguntas</button></div>`;
+    document.body.classList.add('em-exercicio'); window.scrollTo(0, 0);
+    document.getElementById('ttX').onclick = () => { this.vez++; Vozes.calar(); document.body.classList.remove('em-exercicio'); Caminho.abrir(); };
+    document.getElementById('ttVai').onclick = () => { this.vez++; Vozes.calar(); Som.toque(); Exercicios.abrir(this.licao()); };
+    document.getElementById('ttOutra').onclick = () => { Som.toque(); this.conversa(); };
+    const C = document.getElementById('ttC'), toca = k => {
+      if(vez !== this.vez || !C.isConnected) return;
+      C.querySelectorAll('.toca').forEach(x => x.classList.remove('toca'));
+      if(k >= t.conversa.length){ document.getElementById('ttOutra').hidden = false; return; }
+      const f = t.conversa[k], b = document.createElement('button'); b.type = 'button';
+      b.className = 'tt-f toca' + (f.q === 'B' ? ' d' : ''); b.innerHTML = `<small>${f.q === 'B' ? 'João' : 'Ana'}</small>${escHTML(f.alvo)}`;
+      b.onclick = () => Licoes.falar(f.alvo, b);
+      C.appendChild(b); const r = b.getBoundingClientRect(); if(r.bottom > innerHeight - 165) window.scrollBy({top:r.bottom - innerHeight + 175, behavior:'smooth'});
+      Licoes.falar(f.alvo);
+      // passa à fala seguinte quando a voz acaba; sem voz, dá tempo de ler
+      const a = Vozes.a, lim = 1400 + f.alvo.length * 75; let foi = false;
+      const segue = () => { if(!foi){ foi = true; setTimeout(() => toca(k + 1), 350); } };
+      if(a && t.som) a.addEventListener('ended', segue, {once:true});
+      setTimeout(segue, a && t.som ? lim + 2500 : lim);
+    };
+    setTimeout(() => toca(0), 350);
+  },
+  licao(){
+    const t = this.t, X = Exercicios, l = [], lat = Professor.LATINAS.includes(Estado.destino), g = Professor.grau();
+    const per = t.perguntas.map(q => ({tipo:'pergunta', enunciado:q.p, certo:q.certo, opcoes:X.baralhar([q.certo, ...q.erradas]), alvo:q.certo, origem:q.certo, mudo:1}));
+    const sit = t.situacoes.map(q => ({tipo:'situacao', p:q.p, enunciado:q.ouve, ouve:q.ouve, certo:q.certo, opcoes:X.baralhar([q.certo, ...q.erradas]), alvo:q.certo, origem:q.origem || q.certo}));
+    const fra = t.frases.map(f => {
+      const w = f.alvo.trim().split(/\s+/), certo = w.join(' '); let q, k = 0; do q = X.baralhar(w); while(q.join(' ') === certo && ++k < 20);
+      return lat && g > 2 && w.length <= 8 ? {tipo:'escrever', alvo:f.alvo, origem:f.origem, enunciado:f.origem, certo} : {tipo:'ordenar', alvo:f.alvo, origem:f.origem, enunciado:f.origem, certo, pecas:q};
+    });
+    per.forEach(x => l.push(x)); l.push(sit[0], fra[0], sit[1], fra[1], sit[2]);
+    return {tema:'Mini-teste', teste:{n:this.n, i:this.i}, lista:l.filter(Boolean), frases:t.frases.map(f => ({alvo:f.alvo, origem:f.origem}))};
+  },
+  fim(pct, acertos, total){
+    const {n, i} = Exercicios.licao.teste, passou = pct >= this.PASSA, antes = this.ler(n, i), novo = passou && !Caminho.aberto(n, i), u = Caminho.unidades(n)[i];
+    this.guardar(n, i, {pct:Math.max(pct, (antes && antes.pct) || 0), dia:Jogo.hoje()});
+    let xp = Jogo.premiar('exercicio', {acertos, total, tema:'Mini-teste'});
+    if(novo){ Jogo.e.presentes = [...(Jogo.e.presentes || []), Caminho.chave(n, i)]; Jogo.e.xp += Caminho.PREMIO; Jogo.e.xpHoje += Caminho.PREMIO; Jogo.guardar(); xp += Caminho.PREMIO; }
+    Historico.registar({tipo:'teste', titulo:'Mini-teste: ' + u.t, pontuacao:pct, detalhe:acertos + '/' + total});
+    const s = Licoes.temaSeguinte(), k = s && Caminho.numero(n, s.tema), v = '<svg viewBox="0 0 24 24"><path d="m6 12.500 4 4 8-9"/></svg>';
+    const dk = (id, peq, nome, img) => `<div class="dk"><button id="${id}"><img src="${Figuras.url(img)}" alt=""><span><small>${peq}</small><b>${nome}</b></span>${SETA}</button></div>`;
+    document.getElementById('v-modulo').innerHTML = `<div class="xf com-dk">
+      <div class="xf-cab">${Mascote.svg(passou ? 'feliz' : 'aflito')}<div><h1>${passou ? 'Passaste no mini-teste!' : 'Ainda falta um bocadinho'}</h1><p>Acertaste ${acertos} de ${total} · +${xp} pontos</p></div></div>
+      ${passou ? `<div class="jc"><h2>Já consegues:</h2>${(this.t.consegue || []).slice(0, 5).map((x, q) => `<div class="jc-l" style="--n:${q}" data-conteudo><i>${v}</i><span>${escHTML(x)}</span></div>`).join('')}</div><p class="pista esq">Isto prova que estás a entender, não só a decorar.</p>`
+        : '<p class="pista esq">Revê esta parte e tenta outra vez. É assim que se aprende.</p>'}
+      ${Professor.progresso()}
+      ${passou ? '<button class="btn btn-calmo xf-part" id="ttPart"><span>Partilhar o meu dia</span></button>' : '<button class="btn btn-calmo" id="ttRep">Fazer o mini-teste</button>'}
+      <button class="btn btn-calmo" id="ttFim">Terminar por hoje</button>
+      ${(e => e.length ? `<div class="seccao-titulo">Para rever</div>${e.map(x => `<div class="rev-linha" data-conteudo><div class="rev-p">${escHTML(x.pergunta)}</div><div class="rev-r"><span class="es-x">${escHTML(x.dado)}</span> → <span class="es-v">${escHTML(x.certo)}</span></div></div>`).join('')}` : '')(Exercicios.erros.filter(x => x.certo))}</div>
+      ${!passou ? dk('ttRever', 'Primeiro', 'Rever esta parte', 'memo') : s ? dk('ttSeg', k ? 'A seguir: lição ' + k : 'A seguir', s.tema, s.prova ? 'trophy' : Caminho.figura(n, s.tema) || 'open-book') : ''}`;
+    window.scrollTo(0, 0); Professor.ligarProgresso(document.getElementById('v-modulo'));
+    if(passou) setTimeout(() => { Som.festa(); Mascote.festa(innerWidth / 2, 190); }, 260);
+    setTimeout(() => { if(document.querySelector('.xf .jc') || !passou) Cena.diz(Cena.fala(passou ? 'fim' : 'mau')); }, 1300);
+    const liga = (id, f) => { const b = document.getElementById(id); if(b) b.onclick = f; };
+    liga('ttFim', () => Rota.ir('inicio')); liga('ttPart', () => Partilha.abrir()); if(passou) Partilha.preparar();
+    liga('ttRep', () => this.abrir(n, i));
+    liga('ttSeg', () => Rota.podeUsar() ? Licoes.seguir(s) : Rota.barrar());
+    liga('ttRever', () => {
+      if(!Rota.podeUsar()) return Rota.barrar();
+      const o = new Set(u.temas), l = Memoria.lista().filter(x => o.has(x.t));
+      l.length > 5 ? Exercicios.abrir(Memoria.emLicao(Exercicios.baralhar(l).slice(0, 10))) : Licoes.gerar(u.temas[0]);
+    });
   }
 };
 
@@ -5906,6 +6040,19 @@ const Professor = {
     else if(x.c >= 2 && g > 1 && med(ult(2)) < 50){ x.g = g - 1; x.c = 0; diz = {t:'Vamos com calma', d:'As próximas lições vão ser mais fáceis. Depois voltamos a subir.', i:'seedling'}; }
     this.guardar(x); return diz;
   },
+  // 60 lições feitas e boas notas nas últimas: está pronto para a prova
+  pronto(n){ const l = this.ler().notas.filter(y => y.n === n).slice(-10); return Caminho.feitas(n) >= Caminho.MIN && l.length > 4 && l.reduce((a, b) => a + b.p, 0) / l.length >= 75; },
+  // O cartão "como vais": etapa, quantas faltam e uma frase do professor
+  progresso(){
+    const n = Estudo.nivel(); if(!ROTA[n]) return '';
+    const f = new Set(Feitos.lista(n)), ts = Caminho.temas(n), a = ts.slice(0, 50).filter(x => f.has(x)).length, b = ts.slice(50).filter(x => f.has(x)).length, e = a < 50 ? 0 : 1, k = e ? b : a;
+    const ord = Desempenho.ordem, prox = e ? (ord[ord.indexOf(n) + 1] ? ETAPAS[ord[ord.indexOf(n) + 1]][0] : '') : ETAPAS[n][1];
+    const l = this.ler().notas.filter(y => y.n === n).slice(-5), m = l.length ? l.reduce((x, y) => x + y.p, 0) / l.length : -1;
+    const diz = m < 0 ? (a + b ? '' : 'Faz a primeira lição e eu digo-te como vais.') : m >= 85 ? 'Vais muito bem. Continua assim!' : m >= 60 ? 'Estás a avançar. Repete as frases em voz alta.' : 'Vai com calma. Rever ajuda muito.';
+    return `<button class="pg" data-pg><b class="pg-e">${ETAPAS[n][e]}</b><span class="pg-t"><b>${n}: ${k} de 50 lições</b><i class="pg-b"><u style="width:${Math.max(3, k * 2)}%"></u></i>
+      <small>${k < 50 && prox ? `Faltam ${50 - k} para o ${prox}. ` : ''}${diz}</small></span></button>`;
+  },
+  ligarProgresso(raiz){ raiz.querySelectorAll('[data-pg]').forEach(b => b.onclick = () => { Som.toque(); Caminho.abrir(); }); },
   // Dez lições quase sem erros: a prova final vem mais cedo
   adiantado(n){
     const l = this.ler().notas.filter(y => y.n === n).slice(-10);
@@ -5952,9 +6099,9 @@ const Escreve = {
 
 const Exercicios = {
   lista:[], idx:0, acertos:0, erros:[], licao:null, serie:0, maior:0, revisao:false,
-  COR:{falar:'#FF9F1C', traduzir:'#FFD12E', dizer:'#7FC8FF', completar:'#C2A8FF', ouvir:'#0A0A4A', ordenar:'#FF7262', pares:'#7FC8FF', figura:'#B8F12B', nome:'#FFD12E', ouvefig:'#0A0A4A', letras:'#7FC8FF', falta:'#C2A8FF', escrever:'#FFD12E', ditado:'#0A0A4A'},
-  PISTA:{falar:'', traduzir:'Toca na resposta certa.', dizer:'Toca na resposta certa.', completar:'Toca na palavra que falta.', ouvir:'Toca no altifalante para ouvir outra vez. Depois escolhe a frase.', ordenar:'Toca nas palavras, pela ordem certa.', pares:'Toca numa frase e depois na tradução dela.', figura:'Toca na imagem certa.', nome:'Toca na resposta certa.', ouvefig:'Toca no altifalante para ouvir outra vez. Depois escolhe a imagem.', letras:'Toca nas letras, pela ordem certa.', falta:'Escreve só a palavra que falta.', escrever:'Escreve a frase toda.', ditado:'Ouve e escreve a frase toda.'},
-  NOME:{falar:'Diz em voz alta', traduzir:'O que significa?', dizer:'Como se diz?', completar:'Que palavra falta?', ouvir:'O que ouviste?', ordenar:'Põe por ordem', pares:'Junta os pares', figura:'Qual é a imagem?', nome:'Como se diz?', ouvefig:'O que ouviste?', letras:'Forma a palavra', falta:'Que palavra falta?', escrever:'Como se escreve?', ditado:'Escreve o que ouviste'},
+  COR:{falar:'#FF9F1C', traduzir:'#FFD12E', dizer:'#7FC8FF', completar:'#C2A8FF', ouvir:'#0A0A4A', ordenar:'#FF7262', pares:'#7FC8FF', figura:'#B8F12B', nome:'#FFD12E', ouvefig:'#0A0A4A', letras:'#7FC8FF', falta:'#C2A8FF', escrever:'#FFD12E', ditado:'#0A0A4A', pergunta:'#C2A8FF', situacao:'#B8F12B'},
+  PISTA:{falar:'', traduzir:'Toca na resposta certa.', dizer:'Toca na resposta certa.', completar:'Toca na palavra que falta.', ouvir:'Toca no altifalante para ouvir outra vez. Depois escolhe a frase.', ordenar:'Toca nas palavras, pela ordem certa.', pares:'Toca numa frase e depois na tradução dela.', figura:'Toca na imagem certa.', nome:'Toca na resposta certa.', ouvefig:'Toca no altifalante para ouvir outra vez. Depois escolhe a imagem.', letras:'Toca nas letras, pela ordem certa.', falta:'Escreve só a palavra que falta.', escrever:'Escreve a frase toda.', ditado:'Ouve e escreve a frase toda.', pergunta:'Toca na resposta certa.', situacao:'Toca na melhor resposta.'},
+  NOME:{falar:'Diz em voz alta', traduzir:'O que significa?', dizer:'Como se diz?', completar:'Que palavra falta?', ouvir:'O que ouviste?', ordenar:'Põe por ordem', pares:'Junta os pares', figura:'Qual é a imagem?', nome:'Como se diz?', ouvefig:'O que ouviste?', letras:'Forma a palavra', falta:'Que palavra falta?', escrever:'Como se escreve?', ditado:'Escreve o que ouviste', pergunta:'O que percebeste?', situacao:'O que respondes?'},
 
   baralhar(a){
     const c = a.slice();
@@ -5979,6 +6126,11 @@ const Exercicios = {
   montar(licao){
     if(!licao) return false;
     this.licao = licao;
+    if(licao.teste){
+      this.lista = licao.lista; this.total = this.lista.length;
+      this.idx = 0; this.acertos = 0; this.erros = []; this.serie = 0; this.maior = 0; this.revisao = false; this.falhas = 0; this.deNovo = this.copia = null;
+      return this.total > 3;
+    }
     const alvo = f => f.alvo || f.en || '', origem = f => f.origem || f.pt || '';
     const vistas = new Set();
     const fr = (licao.frases || []).filter(f => {
@@ -6047,6 +6199,12 @@ const Exercicios = {
       }
       return e;
     });
+    // Conversa de verdade: alguém pergunta, a pessoa escolhe o que responder (as lições trazem pergunta e resposta seguidas)
+    if(!licao.terra && !licao.prova && !licao.mem){
+      const q = fr.map((f, i) => [f, fr[i + 1]]).filter(([a, b]) => b && /[?？؟]\s*$/.test(alvo(a)) && !/[?？؟]\s*$/.test(alvo(b)));
+      const [a, b] = this.baralhar(q)[0] || [], mal = a ? this.baralhar(fr.filter(x => x !== a && x !== b && !/[?？؟]\s*$/.test(alvo(x)) && !q.some(y => y[1] === x && alvo(y[0]).split(' ')[0] === alvo(a).split(' ')[0]))).slice(0, 2) : [];
+      if(mal.length === 2 && this.lista.length > 5) this.lista[5] = {tipo:'situacao', p:'Alguém te diz:', enunciado:alvo(a), ouve:alvo(a), certo:alvo(b), alvo:alvo(b), origem:origem(b), opcoes:this.baralhar([alvo(b), ...mal.map(alvo)])};
+    }
     // As imagens: abrem a lição e voltam a meio, para o jogo não ser só texto
     if(!licao.terra && !licao.prova){
       const nivel = licao.mem ? 2 : Licoes.nivel === 'Iniciante' || !Licoes.nivel ? 3 : 2, figs = Figuras.escolher(licao, nivel);
@@ -6107,7 +6265,7 @@ const Exercicios = {
         <div class="xe-t"><h2>${e.titulo || this.NOME[e.tipo]}</h2>${Mascote.svg(escuro ? 'fala' : '')}</div>
         ${e.fig && ['nome', 'letras'].includes(e.tipo) ? `<img class="xe-fig" src="${Figuras.url(e.fig)}" alt="">` : escuro ? `<button class="xe-som" id="exSom" aria-label="Ouvir outra vez">${seta}</button>`
           : e.tipo === 'pares' ? ''
-          : `<div class="xe-f" data-conteudo>${texto}</div>${buraco || e.tipo === 'falar' && !e.decor ? `<p data-conteudo>${escHTML(e.origem)}</p>` : ''}${e.decor ? '<p id="exAjuda" data-conteudo hidden></p>' : ''}${e.pron ? `<div><span class="xe-pr" data-conteudo>${escHTML(e.pron)}</span></div>` : ''}${['traduzir', 'falar', 'figura'].includes(e.tipo) && !this.licao.terra ? `<button class="xe-ouve" id="exSom">${seta}${e.decor ? 'Ajuda' : 'Ouvir'}</button>` : ''}`}
+          : `${e.p ? `<p class="xe-p">${escHTML(e.p)}</p>` : ''}<div class="xe-f" data-conteudo>${texto}</div>${buraco || e.tipo === 'falar' && !e.decor ? `<p data-conteudo>${escHTML(e.origem)}</p>` : ''}${e.decor ? '<p id="exAjuda" data-conteudo hidden></p>' : ''}${e.pron ? `<div><span class="xe-pr" data-conteudo>${escHTML(e.pron)}</span></div>` : ''}${['traduzir', 'falar', 'figura', 'situacao'].includes(e.tipo) && !this.licao.terra ? `<button class="xe-ouve" id="exSom">${seta}${e.decor ? 'Ajuda' : 'Ouvir'}</button>` : ''}`}
       </div>
       ${this.PISTA[e.tipo] ? `<p class="pista">${this.PISTA[e.tipo]}</p>` : ''}
       <div id="exOpcoes" class="xo x-${e.tipo}" data-conteudo>${this.corpo(e)}</div>
@@ -6117,7 +6275,7 @@ const Exercicios = {
 
     document.getElementById('exSair').onclick = () => { document.body.classList.remove('em-exercicio'); this.licao.terra ? Terra.abrir() : this.licao.mem ? Rota.ir('inicio') : Caminho.abrir(); };
     const som = document.getElementById('exSom');
-    if(som){ som.onclick = () => { const aj = document.getElementById('exAjuda'); if(aj){ aj.hidden = false; aj.textContent = e.alvo; } Licoes.falar(e.alvo); }; if(escuro || e.tipo === 'figura') setTimeout(() => this.lista[this.idx] === e && !this.fechado && Licoes.falar(e.alvo), 420); }
+    if(som){ som.onclick = () => { const aj = document.getElementById('exAjuda'); if(aj){ aj.hidden = false; aj.textContent = e.alvo; } Licoes.falar(e.ouve || e.alvo); }; if(escuro || e.tipo === 'figura' || e.ouve) setTimeout(() => this.lista[this.idx] === e && !this.fechado && Licoes.falar(e.ouve || e.alvo), 420); }
     if(e.tipo === 'ordenar' || e.tipo === 'letras') this.ligarOrdem(e);
     else if(['falta', 'escrever', 'ditado'].includes(e.tipo)) this.ligarEscrita(e);
     else if(e.tipo === 'falar') this.ligarFala(e);
@@ -6255,7 +6413,7 @@ const Exercicios = {
       if(certo) this.acertos++;
       else{
         this.erros.push(pares || e.tipo === 'falar' ? {e} : {e, pergunta:e.tipo === 'ouvir' || e.fig ? e.origem : e.enunciado, dado:this.dado, certo:e.certo});
-        if(!this.licao.prova) this.lista.push(this.copia = e.outra || {...e});        // volta no fim, para acabar a acertar
+        if(!this.licao.prova && !this.licao.teste) this.lista.push(this.copia = e.outra || {...e});        // volta no fim, para acabar a acertar
       }
     }
     this.serie = certo ? this.serie + 1 : 0;
@@ -6270,9 +6428,9 @@ const Exercicios = {
       if(this.serie > 1){ s.textContent = this.serie + ' seguidas'; s.classList.add('on'); }
       const i = document.querySelector('.xe-barra i'); if(i && !this.revisao) i.style.width = (this.idx + 1) / this.total * 100 + '%';
     }else{ Som.errado(); Mascote.gesto(m, 'nao', 600); Gestos.vibrar([30, 50, 30]); s.classList.remove('on'); s.textContent = this.revisao ? 'Rever' : (this.idx + 1) + '/' + this.total; }
-    if(certo && !pares && e.tipo !== 'traduzir') Licoes.falar(e.alvo);
+    if(certo && !pares && e.tipo !== 'traduzir' && !e.mudo) Licoes.falar(e.alvo);
     if(!certo && !pares){
-      const x = this.idx, dizCerta = () => { if(this.lista[x] === e && this.idx === x && this.fechado) Licoes.falar(e.alvo); };
+      const x = this.idx, dizCerta = () => { if(this.lista[x] === e && this.idx === x && this.fechado && !e.mudo) Licoes.falar(e.alvo); };
       (this.falhas = (this.falhas || 0) + 1) < 3 ? Cena.diz(Cena.fala('erro')).then(k => k && dizCerta()) : dizCerta();
     }
     const outraFrase = !certo && !pares && !e.fig && e.opcoes && e.antes === undefined ? (this.licao.frases || []).map(f => [f.alvo || f.en, f.origem || f.pt]).find(f => f[0] === this.dado || f[1] === this.dado) : null;
@@ -6281,11 +6439,11 @@ const Exercicios = {
     document.getElementById('exReacao').innerHTML = `
       <div class="xr ${certo ? 'boa' : 'ma'}" role="status"><div class="xr-i">${e.fig ? `<img class="xr-fig" src="${Figuras.url(e.fig)}" alt="">` : ''}
         <b>${fala ? (certo ? `${this.serie > 2 ? this.serie + ' seguidas! ' : e.nota >= 75 ? 'Muito bem dito! ' : 'Boa! '}${e.nota} de 100` : 'Difícil, não é? Tenta de novo, devagar.') : certo ? (e.quase ? 'Certo! Escreve-se assim:' : this.serie > 2 ? this.serie + ' seguidas!' : bons[this.idx % 4]) : pares ? 'Quase! Vais ver estes outra vez.' : 'A resposta certa é:'}</b>
-        ${pares ? '' : `<p data-conteudo>${fala ? escHTML(certo ? e.origem : e.alvo) : e.fig ? `${escHTML(e.alvo)} · ${escHTML(e.origem)}` : certo ? escHTML(e.quase ? e.certo : e.tipo === 'traduzir' || e.tipo === 'ditado' || e.antes !== undefined ? e.origem : e.tipo === 'ouvir' ? e.origem : e.alvo) : escHTML(e.certo)}</p>`}
+        ${pares ? '' : `<p data-conteudo>${fala ? escHTML(certo ? e.origem : e.alvo) : e.fig ? `${escHTML(e.alvo)} · ${escHTML(e.origem)}` : certo ? escHTML(e.quase ? e.certo : e.tipo === 'traduzir' || e.tipo === 'ditado' || e.tipo === 'situacao' || e.antes !== undefined ? e.origem : e.tipo === 'ouvir' ? e.origem : e.alvo) : escHTML(e.certo)}</p>`}
         ${outraFrase ? `<p class="xr-mas" data-conteudo>“${escHTML(outraFrase[0])}” = ${escHTML(outraFrase[1])}</p>` : ''}
-        ${certo || pares || fala || e.fig || this.licao.prova || this.licao.terra ? '' : '<button class="xr-pq" id="exPq" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9a3 3 0 1 1 4.500 2.600c-1 .6-1.500 1.200-1.500 2.400M12 17.500v.01"/></svg><span>Porquê?</span></button>'}
-        ${certo || pares || this.licao.prova ? '' : '<button class="btn" id="exOutra">Tentar de novo</button>'}
-        <button class="btn ${certo || pares || this.licao.prova ? '' : 'btn-calmo'}" id="exProx">${mais ? 'Seguinte' : 'Ver resultado'}</button></div></div>`;
+        ${certo || pares || fala || e.fig || e.mudo || this.licao.prova || this.licao.terra ? '' : '<button class="xr-pq" id="exPq" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9a3 3 0 1 1 4.500 2.600c-1 .6-1.500 1.200-1.500 2.400M12 17.500v.01"/></svg><span>Porquê?</span></button>'}
+        ${certo || pares || this.licao.prova || this.licao.teste ? '' : '<button class="btn" id="exOutra">Tentar de novo</button>'}
+        <button class="btn ${certo || pares || this.licao.prova || this.licao.teste ? '' : 'btn-calmo'}" id="exProx">${mais ? 'Seguinte' : 'Ver resultado'}</button></div></div>`;
     const outra = document.getElementById('exOutra');
     if(outra) outra.onclick = () => { Vozes.calar(); this.deNovo = re || this.copia || e; this.ver(); this.guiar(e); };
     const pq = document.getElementById('exPq'), dado = this.dado;
@@ -6300,7 +6458,7 @@ const Exercicios = {
       Vozes.calar();
       if(this.idx >= this.lista.length) return this.resultado();
       const x = this.lista[this.idx], vai = () => this.ver();
-      if(!this.revisao && this.idx === Math.floor(this.total / 2) && !this.licao.prova) return Cena.depois('meio', vai);
+      if(!this.revisao && this.idx === Math.floor(this.total / 2) && !this.licao.prova && !this.licao.teste) return Cena.depois('meio', vai);
       x.tipo !== e.tipo && (!x.fig || Figuras.boa(x)) ? Cena.cortina(x, vai) : vai();
     };
   },
@@ -6310,6 +6468,7 @@ const Exercicios = {
     document.body.classList.remove('em-exercicio');
     const total = this.total, pct = Math.round(this.acertos / total * 100), primeiro = !Jogo.estudouHoje();
     const {mem, prova} = this.licao;
+    if(this.licao.teste) return Teste.fim(pct, this.acertos, total);
     if(!this.licao.terra) Memoria.juntar(this.licao, Licoes.nivel, new Set(this.erros.flatMap(x => x.e.tipo === 'pares' ? x.e.maus || [] : [x.e.alvo])));
     const xp = Jogo.premiar(mem ? 'revisao' : 'exercicio', {acertos:this.acertos, total, tema:this.licao.tema});
     if(prova){ Historico.registar({tipo:'exercicio', titulo:'Prova final', pontuacao:pct, detalhe:this.acertos + '/' + total}); return Caminho.fimProva(prova, pct); }
@@ -6323,19 +6482,19 @@ const Exercicios = {
     const hj = Leque.hoje(), meta = Jogo.metaAtual(), falta = Math.max(0, meta.xp - Jogo.e.xpHoje);
     const ter = this.licao.terra, ta = ter && Terra.seguinte(), alvo = document.getElementById('v-modulo');
     const s = ter ? {tema:ta ? ta.t : 'Rever tudo', pos:Terra.feitas().length + (ta ? 1 : 0), total:TERRA.aulas.length} : Licoes.temaSeguinte();
-    if(s && !ter && !s.prova) Licoes.adiantar(s.tema);
-    const maus = new Set(this.erros.flatMap(x => x.e.tipo === 'pares' ? x.e.maus || [] : x.e.fig ? [] : [x.e.alvo])), falhou = !ter && !mem && pct < 60 && maus.size > 0, passo = ter || falhou ? null : Professor.passo(), outro = falhou || passo;
+    if(s && !ter && !s.prova && !s.teste) Licoes.adiantar(s.tema);
+    const maus = new Set(this.erros.flatMap(x => x.e.tipo === 'pares' ? x.e.maus || [] : x.e.fig ? [] : [x.e.alvo])), falhou = !ter && !mem && pct < 60 && maus.size > 0, passo = ter || falhou || (s && s.teste) ? null : Professor.passo(), outro = falhou || passo;
 
     const dk = (id, peq, nome, img) => `<div class="dk"><button id="${id}">${img ? `<img src="${Figuras.url(img)}" alt="">` : ''}<span><small>${peq}</small><b>${nome}</b></span>${SETA}</button></div>`;
     const seg = falhou ? dk('exRever', 'Primeiro', 'Rever o que falhou', 'memo') : passo ? dk('exPasso', `A seguir · ${passo.pos} de ${passo.total}`, passo.m.n, Professor.IMG[passo.m.id])
-      : s ? dk('exSeguinte', 'A seguir', s.tema, ter ? '' : s.prova ? 'trophy' : Caminho.figura(Licoes.nivel, s.tema) || 'open-book') : '';
+      : s ? dk('exSeguinte', ter || s.prova || !Caminho.numero(Licoes.nivel, s.tema) ? 'A seguir' : `A seguir: lição ${Caminho.numero(Licoes.nivel, s.tema)}`, s.tema, ter ? '' : s.prova ? 'trophy' : s.teste ? 'wrapped-gift' : Caminho.figura(Licoes.nivel, s.tema) || 'open-book') : '';
     alvo.innerHTML = `<div class="xf ${seg ? 'com-dk' : ''}">
       <div class="xf-cab">${Mascote.svg(Mascote.nota(pct))}<div><h1>${titulo}</h1><p>Acertaste ${this.acertos} de ${total}${this.maior > 2 ? ' · ' + this.maior + ' seguidas' : ''}</p></div></div>
       <div class="xf-xp"><b id="xfXp">+${xp}</b><span>pontos</span></div>
       <div class="hoje curto"><div class="hoje-l">${Leque.svg(primeiro ? hj : -1)}</div>
         <h2>${primeiro ? 'Dia feito!' : Jogo.e.sequencia + (Jogo.e.sequencia === 1 ? ' dia seguido' : ' dias seguidos')}</h2>
         <p>${falta ? `Faltam ${falta} pontos para a meta de hoje.` : 'Meta de hoje feita.'}</p></div>
-      ${Professor.cartao(diz)}
+      ${Professor.cartao(diz)}${ter ? '' : Professor.progresso()}
       ${s && outro ? '<button class="btn btn-calmo" id="exSeguinte">Mais uma lição</button>' : s ? ''
           : `<div class="ex-fim"><div class="ex-fim-t">Terminaste o nível ${Licoes.nivel}!</div><div class="ex-fim-d">Estudaste os ${Licoes.temasDoNivel().length} temas deste nível.</div></div>
              <button class="btn" id="exSubir">Passar ao nível seguinte</button><button class="btn btn-calmo" id="exMaisTemas">Estudar mais temas deste nível</button>`}
@@ -6351,6 +6510,7 @@ const Exercicios = {
     if(!ter && s && Rota.podeUsar()) Amanha.pintar(s); else setTimeout(() => Avisos.convidar(), 4200);
     Amanha.ligarUltimas();
 
+    Professor.ligarProgresso(alvo);
     const liga = (id, f) => { const b = document.getElementById(id); if(b) b.onclick = f; };
     liga('exInicio', () => Rota.ir('inicio')); liga('exPart', () => Partilha.abrir()); Partilha.preparar();
     liga('exSubir', () => {
@@ -6578,7 +6738,7 @@ const Estudo = {
   proximo(){
     const l = this.licaoSeguinte(); if(!this.nivel() || l.aberta) return l;
     const ms = Missoes.lista(), m = ms.find(x => !Missoes.feita(x)), pos = ms.filter(x => Missoes.feita(x)).length + 1;
-    return m && m.id !== 'exercicio' ? {missao:m, t:m.n, tema:`Passo ${pos} de ${ms.length} de hoje`} : l;
+    return m && m.id !== 'exercicio' && !(l.seguir && l.seguir.teste) ? {missao:m, t:m.n, tema:`Passo ${pos} de ${ms.length} de hoje`} : l;
   },
   licaoSeguinte(){
     const n = this.acertar(), a = Historico.licaoAberta();
@@ -6586,6 +6746,7 @@ const Estudo = {
     if(!n) return {tema:'Escolhe o teu nível', t:'Começar'};
     Licoes.nivel = n;
     const s = Licoes.temaSeguinte();
+    if(s && s.teste) return {seguir:s, tema:'Vê se entendeste', t:'Fazer o mini-teste'};
     return s ? {seguir:s, tema:s.prova ? 'Passa de nível' : `${s.tema} · ${s.pos} de ${s.total}`, t:s.prova ? 'Fazer a prova final' : Jogo.estudouHoje() ? 'Mais uma' : 'Estudar agora'} : {tema:'Terminaste este nível', t:'Ver as lições'};
   },
   agora(){
@@ -6617,12 +6778,13 @@ const Estudo = {
     if(e.ultimoDia && !e.sequencia) return ['Que bom teres voltado!', 'Cinco minutos chegam para recomeçar.'];
     return ['A tua lição de hoje', 'Leva 5 minutos. Vamos?'];
   },
+  rotulo(tema){ const k = Caminho.numero(this.nivel() || 'Iniciante', tema); return k ? `Lição ${k} · Tema: ${tema}` : ['Prova final', 'Vê se entendeste', 'Passa de nível', 'Terminaste este nível', 'Escolhe o teu nível'].includes(tema) ? tema : `Tema: ${tema}`; },
   heroi(){
     const p = this.proximo(), r = this.recado(p);
-    const feito = Jogo.estudouHoje(), tt = !Rota.podeUsar() ? 'Continuar' : p.missao || !feito ? p.t : p.aberta ? 'Acabar a lição' : p.t === 'Mais uma' ? 'Próxima lição' : p.t;
+    const feito = Jogo.estudouHoje(), tt = !Rota.podeUsar() ? 'Continuar' : p.missao || !feito ? p.t : p.aberta ? 'Continuar a lição' : p.t === 'Mais uma' ? 'Próxima lição' : p.t;
     return `<div class="hoje curto ${feito ? 'feito' : ''}"><div class="hoje-l">${Leque.svg()}</div>
       <h2>${r[0]}</h2><p>${r[1]}</p>
-      <button class="hoje-b" id="btnEstudar">${(g => g ? `<img class="hj-img" src="${Figuras.url(g)}" alt="" onerror="this.remove()">` : '')(p.missao ? Professor.IMG[p.missao.id] : Caminho.figura(this.nivel() || 'Iniciante', p.tema.split(' · ')[0]))}<span><b>${tt}</b><small>${p.tema.split(' · ')[0]}</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6.500 6.500 6.500-6.500 6.500"/></svg></button>${feito && !p.missao && Rota.podeUsar() ? this.mais() : ''}</div>`;
+      <button class="hoje-b" id="btnEstudar">${(g => g ? `<img class="hj-img" src="${Figuras.url(g)}" alt="" onerror="this.remove()">` : '')(p.missao ? Professor.IMG[p.missao.id] : p.seguir && p.seguir.teste ? 'wrapped-gift' : Caminho.figura(this.nivel() || 'Iniciante', p.tema.split(' · ')[0]))}<span><b>${tt}</b><small>${p.missao ? p.tema : this.rotulo(p.tema.split(' · ')[0])}</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6.500 6.500 6.500-6.500 6.500"/></svg></button>${feito && !p.missao && Rota.podeUsar() ? this.mais() : ''}</div>`;
   },
   // Fez tudo o que era para hoje e ainda quer mais: nada fica fechado
   ultima(){ const n = this.nivel(), f = Feitos.lista(n), h = Historico.lista().find(x => x.tipo === 'exercicio' && f.includes(x.titulo)); return h ? h.titulo : f[f.length - 1] || ''; },
